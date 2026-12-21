@@ -1,0 +1,51 @@
+/* Tema IMPERIUM OVERLORD (05/12/2026): uma identidade só para o QG e todas as abas (fonte e cores do BRAIN).
+   html:root vence o :root de cada página sem depender da ordem dos estilos. O Cyberdeck fica de fora. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@500;600;700&display=swap');
+
+html:root{
+  /* paleta BRAIN */
+  --b-bg:#02060d; --b-fg:#dcf2fc; --b-dim:#769bb0; --b-muted:#47687c;
+  --b-cy:#38bdf8; --b-cyhi:#7dd3fc; --b-teal:#2dd4bf; --b-am:#fbbf24; --b-rose:#fb7185;
+  --b-borda:rgba(56,189,248,.16); --b-bordahi:rgba(56,189,248,.46);
+  --b-vidro:rgba(5,13,24,.74); --b-vidro2:rgba(8,22,40,.62);
+  --b-orb:'Orbitron',sans-serif; --b-sans:'Inter',system-ui,sans-serif; --b-mono:'JetBrains Mono',ui-monospace,monospace;
+  /* QG, X1, Dropshipping */
+  --bg:var(--b-bg); --p1:var(--b-vidro); --p2:var(--b-vidro2); --linha:var(--b-borda); --tx:var(--b-fg); --fraco:var(--b-dim);
+  --ac:var(--b-cy); --vivo:var(--b-teal); --ok:var(--b-teal); --warn:var(--b-am); --err:var(--b-rose); --ouro:var(--b-am);
+  --serif:var(--b-orb); --sans:var(--b-sans);
+  /* Edição e Montar */
+  --p:var(--b-vidro); --l:var(--b-borda); --t:var(--b-fg); --m:var(--b-dim); --a:var(--b-cy);
+  /* LAB */
+  --vd:var(--b-teal); --vd2:#0e7490; --ci:var(--b-cyhi); --am:var(--b-am); --vm:var(--b-rose); --dim:var(--b-muted); --ln:var(--b-borda); --fn:var(--b-mono);
+}
+html body{
+  background:radial-gradient(ellipse at 55% 35%, #061526 0%, #02060d 70%) fixed;
+  color:var(--b-fg); font-family:var(--b-sans); -webkit-font-smoothing:antialiased;
+}
+html body::before{ /* grade técnica sutil, igual ao clima do BRAIN */
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+  background-image:linear-gradient(rgba(56,189,248,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,.035) 1px, transparent 1px);
+  background-size:44px 44px; mask-image:radial-gradient(ellipse at center, #000 30%, transparent 85%);
+}
+html body > *{ position:relative; z-index:1; }
+html body h1, html body h2, html body h3, html body h4{ font-family:var(--b-orb); letter-spacing:.04em; }
+::selection{ background:var(--b-cy); color:#02101a; }
+::-webkit-scrollbar{ width:6px; height:6px } ::-webkit-scrollbar-thumb{ background:rgba(56,189,248,.25); border-radius:99px }
+::-webkit-scrollbar-track{ background:transparent }
+code, pre, kbd{ font-family:var(--b-mono); }
+html body input, html body select, html body textarea{
+  background:rgba(2,10,18,.8); color:var(--b-fg); border:1px solid var(--b-borda); border-radius:9px; font-family:var(--b-sans);
+}
+html body input:focus, html body select:focus, html body textarea:focus{ outline:none; border-color:var(--b-cy); box-shadow:0 0 0 3px rgba(56,189,248,.14); }
+html body button{ font-family:var(--b-sans); }
+
+/* cartões em vidro, iguais aos do BRAIN */
+.card, .sala, .vid, .cartao, .painel, .bloco, .caixa{
+  background:var(--b-vidro) !important; border:1px solid var(--b-borda) !important; border-radius:12px !important;
+  backdrop-filter:blur(14px) saturate(140%); box-shadow:0 10px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05);
+  transition:border-color .18s, box-shadow .18s;
+}
+.card:hover, .sala:hover, .cartao:hover{ border-color:var(--b-bordahi) !important; box-shadow:0 0 22px rgba(56,189,248,.12), 0 10px 32px rgba(0,0,0,.45); }
+.kpi{ border-top:1px solid var(--b-borda) !important; }
+.kpi b{ font-family:var(--b-orb) !important; background:linear-gradient(90deg,#fff,#7dd3fc 60%,#2dd4bf); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.tag, .st{ font-family:var(--b-mono); border-radius:99px !important; }

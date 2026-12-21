@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X1 · fechamento</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--p1:#111114;--p2:#18181c;--linha:#26262c;--tx:#ece8e1;--fraco:#8b8780;--ac:#7fd8c9;--ouro:#e3b94f;--ok:#6fbf8a;--warn:#d9b26a;--err:#d9776f;--zap:#1f3b33;--serif:"Playfair Display",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 var(--sans);display:grid;grid-template-columns:1fr 300px;gap:28px;padding:28px 32px;min-height:100vh}
+h1{font:400 44px/1 var(--serif);margin:0 0 6px}.sub{color:var(--fraco);margin:0 0 20px;font-size:15px}
+textarea{width:100%;min-height:190px;background:var(--p1);color:var(--tx);border:1px solid var(--linha);border-radius:14px;padding:16px 18px;font:16px/1.5 var(--sans);resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--ac)}
+.linha{display:flex;gap:12px;margin-top:12px;align-items:center;flex-wrap:wrap}
+input{background:var(--p1);color:var(--tx);border:1px solid var(--linha);border-radius:10px;padding:11px 14px;font:15px var(--sans);width:260px}
+button.ir{background:var(--ouro);color:#1a1405;border:0;border-radius:10px;padding:12px 26px;font:600 16px var(--sans);cursor:pointer}
+button.ir:disabled{opacity:.5;cursor:wait}.dica{color:var(--fraco);font-size:13px}
+.leitura{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0 8px}
+.chip{background:var(--p1);border:1px solid var(--linha);border-radius:12px;padding:12px 14px}.chip b{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--fraco);font-weight:500}
+.chip span{font-size:17px}.t-quente{color:#ef8a6f}.t-morno{color:var(--warn)}.t-frio{color:#9db8ff}
+.passo{background:var(--p2);border-left:3px solid var(--ac);border-radius:8px;padding:12px 16px;margin:10px 0 22px;font-size:16px}
+.resps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.r{background:var(--p1);border:1px solid var(--linha);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.r h3{margin:0;font:500 22px var(--serif);color:var(--ouro)}
+.balao{background:var(--zap);border-radius:12px 12px 12px 3px;padding:11px 14px;font-size:17px;white-space:pre-wrap;cursor:pointer;position:relative}
+.balao:hover{outline:1px solid var(--ac)}.balao.copiado::after{content:"copiado ✓";position:absolute;right:10px;top:-10px;background:var(--ac);color:#06120f;font-size:12px;padding:2px 8px;border-radius:8px}
+.porque{color:var(--fraco);font-size:14px}.copiar{align-self:flex-start;background:none;border:1px solid var(--linha);color:var(--tx);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:14px}
+.conselho{background:var(--p2);border:1px solid var(--linha);border-radius:14px;padding:16px 20px;font-size:17px;margin:20px 0;white-space:pre-wrap}
+.erro{color:var(--err)}
+aside h2{font:400 24px var(--serif);margin:4px 0 12px}.cli{background:var(--p1);border:1px solid var(--linha);border-radius:12px;padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.cli:hover{border-color:var(--ac)}.cli b{font-size:16px}.cli small{display:block;color:var(--fraco);font-size:13px;margin-top:4px}
+.ficha{font-size:13px;color:var(--fraco);margin-top:8px;display:none}.cli.aberto .ficha{display:block}
+@media(max-width:900px){body{grid-template-columns:1fr}.resps,.leitura{grid-template-columns:1fr 1fr}}
+</style><link rel="stylesheet" href="tema-brain.css">
+
+<script>/* demo: dados fixos no lugar da API do QG */(()=>{const G={"/api/x1/clientes": []},P={"/api/x1": {"cliente": "", "leitura": {"temperatura": "morno", "potencial": "alto", "etapa": "objeção", "trava": "adiamento", "proximo_passo": "Trazer o custo de esperar e fechar com um passo pequeno hoje."}, "conselho": "Quem diz \"vou pensar\" quase sempre está pesando o risco, não o preço. O cérebro dá mais peso ao que pode perder do que ao que pode ganhar.", "respostas": [{"titulo": "Resposta 1 · custo de esperar", "texto": "Faz sentido pensar com calma. ‖ Só um ponto: o que muda para você se começar hoje, e o que fica parado a cada semana sem decidir?", "porque": "Desconto temporal: deixa o ganho de agora concreto."}, {"titulo": "Resposta 2 · passo pequeno", "texto": "Tranquilo. ‖ Para te ajudar a decidir, que tal um primeiro passo pequeno ainda hoje, sem compromisso com o resto?", "porque": "Reduz o risco percebido (aversão à perda)."}]}};window.fetch=async(u,o={})=>{u=String(u).split("?")[0];const m=(o.method||"GET").toUpperCase();const d=m==="POST"&&u in P?P[u]:G[u];if(d===undefined)return new Response("{}",{status:404});return new Response(JSON.stringify(d),{status:200,headers:{"content-type":"application/json"}})};})();</script><script>/* 09/12/2026: X1 do demo web. 5 testes grátis; respostas da biblioteca do método (sem servidor, sem chave). */
+(() => {
+  const MAX = 5, CH = 'x1-demo-testes';
+  const usados = () => +(localStorage.getItem(CH) || 0);
+  const R = (titulo, texto, porque) => ({ titulo, texto, porque });
+  const BIB = [
+    [/car[oa]|pre[cç]o|valor|dinheiro|or[cç]amento|desconto|barat/i, { temperatura: 'morno', potencial: 'alto', etapa: 'objeção', trava: 'preço', proximo_passo: 'Trocar a conversa de preço por custo de ficar como está.' },
+      'Quem diz "tá caro" quase nunca está falando do número. Está dizendo que ainda não viu valor suficiente. Não baixe o preço: aumente a clareza do ganho.',
+      [R('Resposta 1 · custo de não fazer', 'Entendo, é um valor que pesa. ‖ Me diz uma coisa: quanto te custa, por mês, continuar do jeito que está hoje?', 'Ancora no prejuízo atual, que é maior que o preço.'),
+       R('Resposta 2 · dividir o ganho', 'Faz sentido olhar com cuidado. ‖ Se isso te trouxer só um cliente a mais, já se pagou. Quer que eu te mostre a conta?', 'Transforma preço em investimento com retorno visível.')]],
+    [/pensar|depois|mais (pra|para) frente|semana que vem|ver com calma|analisar|n[aã]o sei/i, { temperatura: 'morno', potencial: 'alto', etapa: 'objeção', trava: 'adiamento', proximo_passo: 'Trazer o custo de esperar e fechar com um passo pequeno hoje.' },
+      'Quem diz "vou pensar" quase sempre está pesando o risco, não o preço. O cérebro dá mais peso ao que pode perder do que ao que pode ganhar.',
+      [R('Resposta 1 · custo de esperar', 'Faz sentido pensar com calma. ‖ Só um ponto: o que muda para você se começar hoje, e o que fica parado a cada semana sem decidir?', 'Desconto temporal: deixa o ganho de agora concreto.'),
+       R('Resposta 2 · passo pequeno', 'Tranquilo. ‖ Para te ajudar a decidir, que tal um primeiro passo pequeno ainda hoje, sem compromisso com o resto?', 'Reduz o risco percebido (aversão à perda).')]],
+    [/esposa|marido|s[oó]cio|m[aã]e|pai|fam[ií]lia|falar com|consultar/i, { temperatura: 'morno', potencial: 'médio', etapa: 'decisão', trava: 'outro decisor', proximo_passo: 'Levar o decisor para a conversa em vez de deixar o cliente explicar sozinho.' },
+      'Quando outra pessoa decide junto, o cliente vira seu vendedor, e ele não sabe vender o que você vende. Ofereça ajuda para essa conversa.',
+      [R('Resposta 1 · trazer o decisor', 'Claro, decisão assim é bom tomar junto. ‖ Quer que eu explique em 5 minutos para vocês dois? Assim ninguém fica com dúvida.', 'Tira do cliente o peso de convencer o outro.'),
+       R('Resposta 2 · munição', 'Perfeito. ‖ Vou te mandar um resumo curto com o que muda na prática. Qual seria a principal dúvida dela?', 'Antecipa a objeção do decisor que você não vê.')]],
+    [/ag[eê]ncia|j[aá] (tenho|uso|trabalho)|outro fornecedor|concorr/i, { temperatura: 'frio', potencial: 'médio', etapa: 'comparação', trava: 'já tem fornecedor', proximo_passo: 'Não atacar o atual; mostrar o que ele não está recebendo.' },
+      'Quem já tem fornecedor não quer trocar, quer melhorar. Falar mal do concorrente fecha a porta; perguntar o que falta abre.',
+      [R('Resposta 1 · o que falta', 'Que bom que já tem alguém. ‖ Se pudesse mudar uma coisa no resultado de hoje, o que seria?', 'Faz o próprio cliente apontar a lacuna.'),
+       R('Resposta 2 · teste lado a lado', 'Sem problema nenhum. ‖ Que tal testar uma peça comigo junto com o que você já faz? Aí você compara pelo número.', 'Troca discussão por prova.')]],
+    [/confian|golpe|garantia|funciona mesmo|medo|seguro|resultado|prova/i, { temperatura: 'morno', potencial: 'alto', etapa: 'confiança', trava: 'medo de errar', proximo_passo: 'Dar prova e diminuir o risco antes de pedir o sim.' },
+      'Medo de errar trava mais venda que preço. Quem tem medo precisa de prova e de uma saída fácil, não de mais argumento.',
+      [R('Resposta 1 · prova', 'É justo querer ter certeza. ‖ Posso te mostrar o resultado de um cliente parecido com você? É mais fácil ver do que eu falar.', 'Prova social reduz a incerteza.'),
+       R('Resposta 2 · risco menor', 'Entendo total. ‖ Por isso a gente começa pequeno: você vê funcionando antes de ir para o resto.', 'Remove o risco de errar grande.')]],
+    [/tempo|corrid|ocupad|agora n[aã]o d[aá]|sem cabe[cç]a/i, { temperatura: 'morno', potencial: 'médio', etapa: 'objeção', trava: 'falta de tempo', proximo_passo: 'Mostrar que a solução devolve tempo em vez de tomar.' },
+      'Quem diz que não tem tempo está pensando no trabalho de começar. Mostre que o trabalho é seu, não dele.',
+      [R('Resposta 1 · devolve tempo', 'Imagino a correria. ‖ É exatamente por isso: a ideia é tirar coisa da sua mão, não colocar mais.', 'Inverte a objeção em motivo.'),
+       R('Resposta 2 · esforço mínimo', 'Tranquilo. ‖ Da sua parte são 10 minutos. O resto fica comigo. Fica bom amanhã?', 'Deixa o primeiro passo pequeno e com data.')]]
+  ];
+  const PADRAO = [{ temperatura: 'morno', potencial: 'alto', etapa: 'conversa', trava: 'indefinida', proximo_passo: 'Fazer uma pergunta que revele o que realmente trava.' },
+    'Quando a objeção não aparece clara, não adivinhe: pergunte. A trava real quase nunca é a primeira coisa que o cliente fala.',
+    [R('Resposta 1 · revelar a trava', 'Entendi. ‖ Me conta com sinceridade: o que ainda te deixa em dúvida para seguir?', 'Pergunta aberta traz a objeção real.'),
+     R('Resposta 2 · resumir o ganho', 'Perfeito. ‖ Só para alinhar: o que você mais quer resolver com isso agora?', 'Volta o foco para o desejo dele.')]];
+
+  const f0 = window.fetch;
+  window.fetch = async (u, o = {}) => {
+    if (String(u).split('?')[0] === '/api/x1' && (o.method || '').toUpperCase() === 'POST') {
+      let texto = ''; try { texto = JSON.parse(o.body || '{}').texto || ''; } catch (e) {}
+      const [leitura, conselho, respostas] = (BIB.find(([re]) => re.test(texto)) || [null, ...PADRAO]).slice(1);
+      localStorage.setItem(CH, usados() + 1); placar();
+      return new Response(JSON.stringify({ cliente: '', leitura, conselho, respostas }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    return f0(u, o);
+  };
+
+  const css = `#x1demo{margin:0 0 18px;padding:18px 20px;border-radius:14px;background:linear-gradient(90deg,rgba(251,191,36,.14),rgba(251,191,36,.03));box-shadow:inset 0 0 0 1px rgba(251,191,36,.4);font:500 16px/1.55 Montserrat,Inter,sans-serif;color:#fde68a}
+#x1demo b{color:#fbbf24}#x1demo .n{display:inline-block;margin-left:6px;padding:3px 12px;border-radius:20px;background:#fbbf24;color:#1c1203;font-weight:900}
+#x1demo .ex{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}#x1demo .ex button{font:700 13px Montserrat,sans-serif;padding:7px 12px;border-radius:20px;border:0;cursor:pointer;background:rgba(251,191,36,.18);color:#fde68a}
+#x1demo .ex button:hover{background:#fbbf24;color:#1c1203}
+#x1trava{position:fixed;inset:0;z-index:99;display:none;place-items:center;padding:20px;background:radial-gradient(circle,rgba(120,70,0,.55),rgba(5,4,1,.94) 70%);backdrop-filter:blur(6px)}
+#x1trava.on{display:grid}#x1trava>div{max-width:560px;text-align:center;padding:36px 32px;border-radius:22px;background:linear-gradient(160deg,#1c1203,#0a0701);box-shadow:0 0 0 1.5px #fbbf24,0 0 120px rgba(251,191,36,.4);font-family:Montserrat,sans-serif}
+#x1trava small{letter-spacing:.24em;color:#fbbf24;font-weight:800}#x1trava h2{margin:10px 0;font-size:32px;color:#fde68a}#x1trava p{color:#f5e6c4;font-size:17px;line-height:1.6}
+#x1trava span{display:inline-block;margin-top:12px;padding:14px 26px;border-radius:12px;background:linear-gradient(180deg,#fbbf24,#b45309);color:#1c1203;font-weight:900;letter-spacing:.08em}`;
+  function placar() { const n = document.querySelector('#x1demo .n'); if (n) n.textContent = `${Math.max(0, MAX - usados())} de ${MAX}`; }
+  function travar() { document.getElementById('x1trava').classList.add('on'); }
+  document.addEventListener('DOMContentLoaded', () => {
+    document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
+    const sub = document.querySelector('main .sub');
+    sub.insertAdjacentHTML('afterend', `<div id="x1demo"><b>Para aquele cliente difícil de fechar.</b> Cole a fala dele e veja a leitura do cliente e as 2 respostas que destravam a venda. Testes grátis restantes:<span class="n"></span>
+      <div class="ex">${['achei caro, vou pensar', 'preciso falar com minha esposa', 'já tenho agência', 'será que funciona mesmo?', 'agora tô sem tempo'].map(x => `<button type="button">${x}</button>`).join('')}</div></div>`);
+    document.body.insertAdjacentHTML('beforeend', `<div id="x1trava"><div><small>◆ ACESSO VIP ◆</small><h2>Seus 5 testes acabaram</h2><p>Você viu o X1 destravar o cliente difícil. Na versão VIP ele lê a conversa inteira, guarda a ficha de cada cliente e aprende com cada venda fechada.</p><span>🔒 APENAS VIP</span></div></div>`);
+    document.querySelectorAll('#x1demo .ex button').forEach(b => b.onclick = () => { document.getElementById('t').value = 'Cliente: ' + b.textContent; document.getElementById('t').focus(); });
+    const bloqueia = e => { if (usados() >= MAX) { e.stopImmediatePropagation(); e.preventDefault(); travar(); } };
+    document.getElementById('ir').addEventListener('click', bloqueia, true);
+    document.getElementById('t').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) bloqueia(e); }, true);
+    placar(); if (usados() >= MAX) travar();
+  });
+})();
+</script></head><body>
+<main>
+  <h1>X1 · fechamento</h1>
+  <p class="sub">Cole o que quiser: a conversa inteira, só uma fala do cliente ou a sua dúvida. Eu leio o cliente e sugiro até 2 respostas. Quem decide e envia é o senhor.</p>
+  <textarea id="t" placeholder="ex.: [10:14] Cliente: achei meio caro, vou pensar…&#10;ou: como eu respondo quem diz que já tem agência?"></textarea>
+  <div class="linha">
+    <input id="c" placeholder="nome do cliente (opcional, guarda a ficha)">
+    <button class="ir" id="ir">Sugerir respostas</button>
+    <span class="dica">Ctrl+Enter também envia · clique no balão para copiar</span>
+  </div>
+  <div id="saida"></div>
+</main>
+<aside><h2>Clientes</h2><div id="clientes"><p class="dica">As fichas aparecem aqui conforme o senhor usa.</p></div></aside>
+<script>
+const $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function copiar(txt, el) { navigator.clipboard.writeText(txt).then(() => { el.classList.add('copiado'); setTimeout(() => el.classList.remove('copiado'), 1400); }); }
+async function clientes() {
+  const l = await fetch('/api/x1/clientes').then(r => r.json()).catch(() => []);
+  if (!l.length) return;
+  $('#clientes').innerHTML = l.map(f => { const L = f.ultima_leitura || {};
+    return `<div class="cli" data-n="${esc(f.nome)}"><b>${esc(f.nome)}</b><small><span class="t-${esc(L.temperatura)}">${esc(L.temperatura || '')}</span> · ${esc(L.etapa || '')} · ${esc(f.atualizado)}</small>
+      <div class="ficha">${(f.notas || []).slice(-6).reverse().map(n => `<p>${esc(n)}</p>`).join('')}</div></div>`; }).join('');
+  document.querySelectorAll('.cli').forEach(d => d.onclick = () => { d.classList.toggle('aberto'); $('#c').value = d.dataset.n; });
+}
+async function ir() {
+  const texto = $('#t').value.trim(); if (!texto) return $('#t').focus();
+  $('#ir').disabled = true; $('#ir').textContent = 'Pensando…'; $('#saida').innerHTML = '<p class="dica">lendo o cliente e o playbook (uns 10–20 s)…</p>';
+  try {
+    const o = await fetch('/api/x1', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ texto, cliente: $('#c').value }) }).then(r => r.json());
+    if (o.erro) throw new Error(o.erro + (o.bruto ? ' — ' + o.bruto : ''));
+    if (!$('#c').value && o.cliente) $('#c').value = o.cliente;
+    const L = o.leitura; let h = '';
+    if (L) h += `<div class="leitura"><div class="chip"><b>Temperatura</b><span class="t-${esc(L.temperatura)}">${esc(L.temperatura)}</span></div>
+      <div class="chip"><b>Potencial</b><span>${esc(L.potencial)}</span></div><div class="chip"><b>Etapa</b><span>${esc(L.etapa)}</span></div>
+      <div class="chip"><b>Trava</b><span>${esc(L.trava || '—')}</span></div></div><div class="passo">➜ ${esc(L.proximo_passo)}</div>`;
+    if (o.conselho) h += `<div class="conselho">${esc(o.conselho)}</div>`;
+    h += `<div class="resps">${(o.respostas || []).map((r, i) => `<div class="r"><h3>${esc(r.titulo)}</h3>
+      ${String(r.texto).split('‖').map(b => b.trim()).filter(Boolean).map(b => `<div class="balao">${esc(b)}</div>`).join('')}
+      <div class="porque">${esc(r.porque)}</div><button class="copiar" data-i="${i}">copiar tudo</button></div>`).join('')}</div>`;
+    $('#saida').innerHTML = h;
+    document.querySelectorAll('.balao').forEach(b => b.onclick = () => copiar(b.textContent, b));
+    document.querySelectorAll('.copiar').forEach(b => b.onclick = () => copiar(String(o.respostas[b.dataset.i].texto).split('‖').map(x => x.trim()).join('\n\n'), b.parentElement.querySelector('.balao')));
+    clientes();
+  } catch (e) { $('#saida').innerHTML = `<p class="erro">Não consegui: ${esc(e.message)}</p>`; }
+  $('#ir').disabled = false; $('#ir').textContent = 'Sugerir respostas';
+}
+$('#ir').onclick = ir; $('#t').addEventListener('keydown', e => { if (e.key === 'Enter' && e.ctrlKey) ir(); });
+clientes();
+</script></body></html>

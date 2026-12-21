@@ -1,0 +1,47 @@
+/* 19/12/2026: páginas do cérebro de licitação (Contratos, Financeiro, Search) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700&display=swap');
+:root{--bg:#02060d;--fg:#dcf2fc;--dim:#769bb0;--cy:#38bdf8;--teal:#2dd4bf;--am:#fbbf24;--rose:#fb7185;--borda:rgba(56,189,248,.16);--bordahi:rgba(56,189,248,.46);--vidro:rgba(8,22,40,.62)}
+*{box-sizing:border-box}
+body{margin:0;padding:28px 32px;background:var(--bg);color:var(--fg);font:15px/1.5 Inter,system-ui,sans-serif}
+h1{font:700 22px Orbitron,sans-serif;letter-spacing:.08em;margin:0 0 4px;color:var(--cy)}
+.sub{color:var(--dim);margin:0 0 22px}
+.caixa{background:var(--vidro);border:1px solid var(--borda);border-radius:14px;padding:18px;margin-bottom:18px}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;align-items:end}
+label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+input,select,button{font:14px Inter,sans-serif;color:var(--fg);background:#061224;border:1px solid var(--borda);border-radius:9px;padding:9px 11px}
+input:focus,select:focus{outline:none;border-color:var(--bordahi)}
+button{cursor:pointer;background:linear-gradient(180deg,#0e3a5c,#082842);border-color:var(--bordahi);font-weight:600}
+button:hover{filter:brightness(1.2)}
+button.leve{background:transparent;border-color:var(--borda);font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--borda)}
+td{padding:9px 8px;border-bottom:1px solid rgba(56,189,248,.07);vertical-align:top}
+tr:hover td{background:rgba(56,189,248,.04)}
+.num{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
+.t-ok{color:var(--teal);border-color:rgba(45,212,191,.4)}.t-am{color:var(--am);border-color:rgba(251,191,36,.4)}.t-rs{color:var(--rose);border-color:rgba(251,113,133,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--vidro);border:1px solid var(--borda);border-radius:12px;padding:14px}
+.kpi small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.kpi b{display:block;font:600 20px 'JetBrains Mono',monospace;margin-top:4px}
+.subabas{display:flex;gap:8px;margin-bottom:18px}
+.subabas button{background:transparent;border-color:var(--borda);font-weight:500}
+.subabas button.on{background:linear-gradient(180deg,#0e3a5c,#082842);border-color:var(--bordahi);color:var(--cy)}
+.vazio{color:var(--dim);text-align:center;padding:26px}
+.status{color:var(--dim);font-size:13px;margin:10px 0}
+a{color:var(--cy)}
+.segs{font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.segs span{padding:4px 11px;border:1px solid var(--borda);border-radius:99px;cursor:pointer;color:var(--fg);font-size:13px}
+.segs span:hover,.segs span.on{border-color:var(--bordahi);color:var(--cy);background:rgba(56,189,248,.08)}
+.x{background:none;border:0;color:var(--dim);padding:2px 6px}.x:hover{color:var(--rose)}
+/* 19/12/2026: layout das 7 frentes (comum às páginas) */
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.exemplo{font-size:11px;color:var(--am);border:1px dashed rgba(251,191,36,.5);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.frente{display:inline-block;font:600 10px Orbitron,sans-serif;letter-spacing:.14em;color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:6px;padding:3px 8px;margin-bottom:8px}
+h2{font:600 13px Orbitron,sans-serif;letter-spacing:.1em;color:var(--cy);margin:0 0 14px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g21{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.quem{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid}
+.q-arq{color:var(--am);border-color:rgba(251,191,36,.4)}.q-soc{color:var(--cy);border-color:rgba(56,189,248,.4)}.q-ag{color:var(--teal);border-color:rgba(45,212,191,.4)}
+.estrela{color:var(--am);letter-spacing:1px}
+.mini{font-size:12px;color:var(--dim)}
+.alerta{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:9px;margin-bottom:8px;font-size:14px;border:1px solid}
+.al-r{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.06)}.al-a{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.06)}.al-v{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.06)}

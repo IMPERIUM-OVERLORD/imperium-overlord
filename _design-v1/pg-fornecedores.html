@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Fornecedores</title><link rel="stylesheet" href="lic.css"></head>
+<body>
+<div class="topo">
+  <div><span class="frente">FRENTE 2</span><h1>FORNECEDORES</h1>
+  <p class="sub">Quem entrega cada item, com preço e prazo confiáveis, aprovado antes do lance.</p></div>
+  <span class="exemplo">LAYOUT · dados de exemplo</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Fornecedores</small><b>38</b></div>
+  <div class="kpi"><small>Aprovados</small><b style="color:var(--teal)">24</b></div>
+  <div class="kpi"><small>Documentos vencendo</small><b style="color:var(--am)">3</b></div>
+  <div class="kpi"><small>Itens com 3 cotações</small><b>81%</b></div>
+</div>
+
+<div class="caixa filtros">
+  <label>Buscar<input placeholder="nome, CNPJ ou item"></label>
+  <label>Segmento<select><option>Todos</option><option>Alimentação</option><option>Limpeza</option><option>TI</option><option>Manutenção</option></select></label>
+  <label>Região de entrega<select><option>Todas</option><option>Sul</option><option>Sudeste</option></select></label>
+  <label>Situação<select><option>Todas</option><option>Aprovado</option><option>Em avaliação</option><option>Bloqueado</option></select></label>
+  <button>+ Novo fornecedor</button>
+</div>
+
+<div class="g21">
+  <div class="caixa"><h2>CADASTRO</h2>
+    <table><thead><tr><th>Fornecedor</th><th>Segmento</th><th>Entrega</th><th>Prazo</th><th>Pontualidade</th><th>Qualidade</th><th>Situação</th></tr></thead><tbody>
+      <tr><td>Hortifrúti Serra Verde<br><span class="mini">CNPJ 00.000.000/0001-00</span></td><td>Alimentação</td><td>SC, PR</td><td class="num">2 dias</td><td class="estrela">★★★★★</td><td class="estrela">★★★★☆</td><td><span class="tag t-ok">Aprovado</span></td></tr>
+      <tr><td>Clima Total Refrigeração<br><span class="mini">CNPJ 00.000.000/0002-00</span></td><td>Manutenção</td><td>RS</td><td class="num">5 dias</td><td class="estrela">★★★★☆</td><td class="estrela">★★★★★</td><td><span class="tag t-ok">Aprovado</span></td></tr>
+      <tr><td>Química Pura Ltda<br><span class="mini">CNPJ 00.000.000/0003-00</span></td><td>Químicos</td><td>MS, SP</td><td class="num">7 dias</td><td class="estrela">★★★☆☆</td><td class="estrela">★★★★☆</td><td><span class="tag t-am">Em avaliação</span></td></tr>
+      <tr><td>Limpa Mais Distribuidora<br><span class="mini">CNPJ 00.000.000/0004-00</span></td><td>Limpeza</td><td>SP</td><td class="num">3 dias</td><td class="estrela">★★☆☆☆</td><td class="estrela">★★★☆☆</td><td><span class="tag t-rs">Bloqueado</span></td></tr>
+    </tbody></table>
+  </div>
+  <div class="caixa"><h2>COTAÇÃO COMPARADA · Banana prata (kg)</h2>
+    <table><thead><tr><th>Fornecedor</th><th>Preço</th><th>Prazo</th></tr></thead><tbody>
+      <tr><td>Serra Verde <span class="tag t-ok">melhor</span></td><td class="num">R$ 3,90</td><td class="num">2 d</td></tr>
+      <tr><td>Ceasa Norte</td><td class="num">R$ 4,15</td><td class="num">1 d</td></tr>
+      <tr><td>Frutas do Vale</td><td class="num">R$ 4,40</td><td class="num">3 d</td></tr>
+    </tbody></table>
+    <p class="mini" style="margin-top:12px">O melhor preço vai direto para a planilha da aba Propostas.</p>
+  </div>
+</div>
+</body></html>

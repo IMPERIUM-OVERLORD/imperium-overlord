@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IMPERIUM OVERLORD · Central de Licitações</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02060d;--bg2:#061224;--tb:#06111f;--fg:#dcf2fc;--dim:#769bb0;--muted:#4f7084;--cy:#38bdf8;--teal:#2dd4bf;--am:#fbbf24;--rose:#fb7185;--ok:#4ade80;--borda:rgba(56,189,248,.16);--bordahi:rgba(56,189,248,.48);--vidro:rgba(8,22,40,.64)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-thumb{background:rgba(56,189,248,.22);border-radius:99px}
+header.shell{height:50px;display:flex;align-items:flex-end;gap:14px;padding:0 14px;background:#010409}
+.marca{display:flex;align-items:center;gap:10px;height:100%;font:700 15px Orbitron,sans-serif;letter-spacing:.2em;color:#9be7ff;white-space:nowrap;text-shadow:0 0 12px rgba(56,189,248,.5)}
+.pulso{width:9px;height:9px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal);animation:pulso 2s infinite}
+@keyframes pulso{50%{opacity:.35}}
+nav.tabs{display:flex;align-items:flex-end;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+nav.tabs button{position:relative;flex:0 0 auto;height:36px;display:flex;align-items:center;gap:6px;padding:0 11px;border:0;border-radius:10px 10px 0 0;background:none;color:var(--dim);font:500 13px Inter,sans-serif;cursor:pointer}
+nav.tabs button:hover{color:var(--fg);background:rgba(56,189,248,.07)}
+nav.tabs button.on{color:#fff;background:linear-gradient(90deg,var(--c),#fff) top/100% 2px no-repeat,var(--tb);box-shadow:0 -6px 18px -8px var(--c)}
+nav.tabs button+button:not(.on)::before{content:"";position:absolute;left:0;top:11px;height:14px;width:1px;background:rgba(118,155,176,.22)}
+.ico{width:16px;height:16px;opacity:.82}nav.tabs button.on .ico{opacity:1;filter:drop-shadow(0 0 5px var(--c))}
+.ferr{height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--tb);border-bottom:1px solid var(--borda)}
+.end{flex:1;display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 14px;border-radius:99px;background:#02060d;border:1px solid var(--borda);font:13px 'JetBrains Mono',monospace;color:var(--dim);min-width:0}
+.end b{color:var(--fg);font-weight:500}.end .lei{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shell-acoes{display:flex;gap:6px;align-items:center}
+.btn-mini{font:500 12px Inter,sans-serif;padding:5px 10px;border-radius:8px;background:rgba(12,32,52,.7);border:1px solid var(--borda);color:var(--fg);cursor:pointer;white-space:nowrap}
+.btn-mini:hover{border-color:var(--bordahi)}.btn-mini.destaque{border-color:rgba(251,191,36,.45);color:var(--am)}
+.relogio{font:12px 'JetBrains Mono',monospace;color:var(--dim);white-space:nowrap}.relogio span{color:var(--teal);margin-right:8px}
+main{position:absolute;top:96px;left:0;right:0;bottom:0;padding:14px}
+.aba{display:none;height:100%}.aba.on{display:block}
+.aba iframe,.pagina{width:100%;height:100%;border:1px solid var(--borda);border-radius:14px;background:var(--bg);display:block}
+.pagina{overflow:auto;padding:24px 28px;font-size:14.5px}
+.pagina h1{font:700 22px Orbitron,sans-serif;letter-spacing:.08em;margin:0 0 4px;color:var(--cy)}
+.pagina h2{font:600 12.5px Orbitron,sans-serif;letter-spacing:.1em;color:var(--cy);margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sub{color:var(--dim);margin:0 0 18px;font-size:13.5px}
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.frente{display:inline-block;font:600 10px Orbitron,sans-serif;letter-spacing:.14em;color:var(--teal);border:1px solid rgba(45,212,191,.35);border-radius:6px;padding:3px 8px;margin-bottom:6px}
+.badge-modo{font:500 11px 'JetBrains Mono',monospace;color:var(--teal);border:1px solid rgba(45,212,191,.4);background:rgba(45,212,191,.06);border-radius:99px;padding:4px 11px;white-space:nowrap}
+.caixa{background:var(--vidro);border:1px solid var(--borda);border-radius:14px;padding:16px;margin-bottom:16px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--vidro);border:1px solid var(--borda);border-radius:12px;padding:13px}
+.kpi small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em;display:block}
+.kpi b{display:block;font:600 19px 'JetBrains Mono',monospace;margin-top:4px;color:var(--fg)}
+.filtros{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:11px;align-items:end}
+.pagina label{display:flex;flex-direction:column;gap:4px;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.pagina label.inline{flex-direction:row;align-items:center;gap:8px;text-transform:none;font-size:13px;color:var(--fg);cursor:pointer}
+.pagina input,.pagina select,.pagina button{font:13.5px Inter,sans-serif;color:var(--fg);background:var(--bg2);border:1px solid var(--borda);border-radius:9px;padding:8px 10px}
+.pagina input[type=checkbox]{width:15px;height:15px;padding:0;accent-color:var(--cy)}
+.pagina input:focus,.pagina select:focus{outline:none;border-color:var(--bordahi)}
+.pagina button{cursor:pointer;background:linear-gradient(180deg,#0e3a5c,#082842);border-color:var(--bordahi);font-weight:600}
+.pagina button:hover{filter:brightness(1.18)}.pagina button.leve{background:transparent;border-color:var(--borda);font-weight:500}
+.pagina button.ok{background:linear-gradient(180deg,#0f4c46,#09312d);border-color:rgba(45,212,191,.5);color:#99f6e4}
+.pagina button.alerta{background:linear-gradient(180deg,#573b0b,#3a2606);border-color:rgba(251,191,36,.5);color:#fde68a}
+.pagina button.perigo{background:linear-gradient(180deg,#5c1627,#3c0d18);border-color:rgba(251,113,133,.5);color:#fecdd3}
+.pagina button.sm{padding:5px 9px;font-size:12px;border-radius:7px}.pagina button:disabled{opacity:.45;cursor:not-allowed}
+.x{background:none!important;border:0!important;color:var(--dim)!important;padding:2px 6px!important}.x:hover{color:var(--rose)!important}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em;padding:8px;border-bottom:1px solid var(--borda)}
+td{padding:8px;border-bottom:1px solid rgba(56,189,248,.07);vertical-align:middle}
+tr:hover td{background:rgba(56,189,248,.04)}
+.num{font-family:'JetBrains Mono',monospace;white-space:nowrap}.mini{font-size:12px;color:var(--dim)}.vazio{color:var(--dim);text-align:center;padding:22px}
+a{color:var(--cy);text-decoration:none}a:hover{text-decoration:underline}
+.tag{display:inline-block;padding:2px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid;white-space:nowrap}
+.t-ok{color:var(--teal);border-color:rgba(45,212,191,.42);background:rgba(45,212,191,.07)}.t-am{color:var(--am);border-color:rgba(251,191,36,.42);background:rgba(251,191,36,.07)}
+.t-rs{color:var(--rose);border-color:rgba(251,113,133,.42);background:rgba(251,113,133,.07)}.t-cy{color:var(--cy);border-color:rgba(56,189,248,.42);background:rgba(56,189,248,.07)}.t-dim{color:var(--dim);border-color:var(--borda)}
+.subabas{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.subabas button{background:transparent;border-color:var(--borda);font-weight:500}
+.subabas button.on{background:linear-gradient(180deg,#0e3a5c,#082842);border-color:var(--bordahi);color:var(--cy);font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.g21{display:grid;grid-template-columns:2fr 1fr;gap:14px}.g12{display:grid;grid-template-columns:320px 1fr;gap:14px}
+.alerta{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;margin-bottom:8px;font-size:13px;border:1px solid}
+.al-r{border-color:rgba(251,113,133,.35);background:rgba(251,113,133,.07);color:#fecdd3}.al-a{border-color:rgba(251,191,36,.35);background:rgba(251,191,36,.07);color:#fde68a}.al-v{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.07);color:#99f6e4}
+.segs{font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.segs span{padding:4px 10px;border:1px solid var(--borda);border-radius:99px;cursor:pointer;color:var(--fg);font-size:12.5px}
+.segs span:hover,.segs span.on{border-color:var(--bordahi);color:var(--cy);background:rgba(56,189,248,.1)}
+.ciclo{display:flex;align-items:stretch;margin-bottom:16px;flex-wrap:wrap}
+.passo{flex:1;min-width:115px;background:var(--vidro);border:1px solid var(--borda);padding:13px 8px;position:relative;text-align:center;cursor:pointer}
+.passo:hover{border-color:var(--bordahi);background:rgba(56,189,248,.07)}
+.passo:first-child{border-radius:12px 0 0 12px}.passo:last-child{border-radius:0 12px 12px 0}
+.passo b{display:block;font:600 11px Orbitron,sans-serif;letter-spacing:.08em;color:var(--cy);margin-bottom:3px}.passo span{font-size:12px;color:var(--dim)}
+.passo .n{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--bg);border:1px solid var(--bordahi);border-radius:99px;font:600 10px 'JetBrains Mono';padding:1px 7px;color:var(--cy)}
+.linha-f{display:grid;grid-template-columns:24px 1.3fr .9fr 1.5fr 100px 75px;gap:10px;align-items:center;padding:9px 6px;border-bottom:1px solid rgba(56,189,248,.07)}
+.nos{display:flex;gap:4px;flex-wrap:wrap}.no{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:700}
+.n-ag{background:rgba(45,212,191,.18);color:var(--teal)}.n-soc{background:rgba(56,189,248,.18);color:var(--cy)}.n-arq{background:rgba(251,191,36,.18);color:var(--am)}
+.auto{height:6px;background:rgba(56,189,248,.12);border-radius:9px;overflow:hidden}.auto i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--teal))}
+.quem{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid}
+.q-arq{color:var(--am);border-color:rgba(251,191,36,.4)}.q-soc{color:var(--cy);border-color:rgba(56,189,248,.4)}.q-ag{color:var(--teal);border-color:rgba(45,212,191,.4)}
+.big{font:700 38px 'JetBrains Mono',monospace;color:var(--teal);line-height:1}
+.quadro{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.col{background:var(--vidro);border:1px solid var(--borda);border-radius:14px;padding:12px;min-height:260px}
+.col h3{margin:0 0 10px;font:600 11.5px Orbitron,sans-serif;letter-spacing:.1em;display:flex;justify-content:space-between;color:var(--dim)}.col h3 b{color:var(--fg)}
+.card,.prop{background:var(--bg2);border:1px solid var(--borda);border-radius:11px;padding:11px;margin-bottom:9px;cursor:pointer}
+.card:hover,.prop:hover{border-color:var(--bordahi)}.card.on,.prop.on{border-color:var(--cy);box-shadow:0 0 0 1px rgba(56,189,248,.3) inset}
+.card .org,.prop .org{font-size:12px;color:var(--dim)}.card .obj,.prop .obj{font-weight:600;margin:4px 0 7px;font-size:13.5px}
+.card .linha,.prop .pe{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}.card .linha b{color:var(--fg);font-family:'JetBrains Mono',monospace}
+.barra{height:5px;background:rgba(56,189,248,.12);border-radius:9px;margin-top:8px;overflow:hidden}.barra i{display:block;height:100%;border-radius:9px}
+.chk{list-style:none;margin:0;padding:0}.chk li{display:flex;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid rgba(56,189,248,.07);font-size:13px;cursor:pointer}
+.chk .i{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;font-size:11.5px;flex:none;font-weight:700}
+.i.ok{background:rgba(45,212,191,.18);color:var(--teal)}.i.no{background:rgba(251,113,133,.18);color:var(--rose)}.i.at{background:rgba(251,191,36,.18);color:var(--am)}
+.risco{padding:8px 11px;border-left:3px solid var(--rose);background:rgba(251,113,133,.06);border-radius:0 9px 9px 0;margin-bottom:7px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.risco.m{border-color:var(--am);background:rgba(251,191,36,.06)}
+.etapas{display:flex;margin:4px 0 18px}.etapa{flex:1;text-align:center;font-size:11.5px;color:var(--dim);position:relative;padding-top:24px;cursor:pointer}
+.etapa::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:rgba(56,189,248,.15)}
+.etapa i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:17px;height:17px;border-radius:50%;background:var(--bg2);border:2px solid rgba(56,189,248,.3);z-index:1}
+.etapa.feita i{background:var(--teal);border-color:var(--teal)}.etapa.feita::before{background:var(--teal)}.etapa.agora i{background:var(--bg);border-color:var(--am);box-shadow:0 0 0 4px rgba(251,191,36,.15)}.etapa.agora{color:var(--am);font-weight:600}
+.resumo4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.lance{background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(56,189,248,.06));border:1px solid rgba(45,212,191,.42);border-radius:12px;padding:13px}
+.lance small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.lance b{display:block;font:600 19px 'JetBrains Mono',monospace;color:var(--teal);margin-top:4px}
+.docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-top:12px}
+.doc-chk{font-size:12.5px;padding:8px 10px;border:1px solid var(--borda);border-radius:9px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;background:var(--bg2)}
+.funil{display:flex;flex-direction:column;gap:7px}.f-et{display:grid;grid-template-columns:125px 1fr 90px 140px;gap:10px;align-items:center;font-size:13px}
+.f-bar{height:25px;border-radius:7px;background:linear-gradient(90deg,rgba(56,189,248,.58),rgba(45,212,191,.36));display:flex;align-items:center;padding-left:10px;font:600 12px 'JetBrains Mono',monospace;min-width:32px}
+.perda{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(56,189,248,.07);font-size:13px;gap:10px}
+.perda i{display:block;height:6px;border-radius:9px;background:var(--rose);margin-top:5px}.estrela{color:var(--am);letter-spacing:1px}
+#modal-regras{position:fixed;inset:0;background:rgba(1,4,9,.78);backdrop-filter:blur(6px);z-index:50;display:none;align-items:center;justify-content:center;padding:20px}
+#modal-regras.on{display:flex}.modal-box{width:min(660px,100%);max-height:90vh;overflow:auto;background:#05101e;border:1px solid var(--bordahi);border-radius:16px;padding:22px}
+#toast-wrap{position:fixed;bottom:18px;right:18px;z-index:60;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toast{background:#061628;border:1px solid var(--bordahi);border-left:3px solid var(--teal);color:var(--fg);padding:10px 14px;border-radius:10px;font:500 13px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+@media (max-width:1050px){.quadro,.g3,.resumo4{grid-template-columns:1fr 1fr}.g2,.g21,.g12{grid-template-columns:1fr}.end .lei{display:none}}
+@media (max-width:700px){.quadro,.g3,.resumo4{grid-template-columns:1fr}.linha-f{grid-template-columns:24px 1fr 1fr}.f-et{grid-template-columns:95px 1fr 80px}.f-et .mini{display:none}}
+</style>
+</head>
+<body>
+
+<header class="shell">
+  <div class="marca"><span class="pulso"></span>IMPERIUM OVERLORD</div>
+  <nav class="tabs" aria-label="Abas">
+    <button data-aba="arquiteto" style="--c:#fbbf24" class="on"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="1" height="1" fill="#ffffff" opacity=".85"/><rect x="4" y="0" width="1" height="1" fill="#ffffff" opacity=".85"/><rect x="3" y="1" width="1" height="1" fill="#fbbf24"/><rect x="4" y="1" width="1" height="1" fill="#fbbf24"/><rect x="2" y="2" width="1" height="1" fill="#fbbf24"/><rect x="5" y="2" width="1" height="1" fill="#fbbf24"/><rect x="2" y="3" width="1" height="1" fill="#fbbf24"/><rect x="5" y="3" width="1" height="1" fill="#fbbf24"/><rect x="1" y="4" width="6" height="1" fill="#fbbf24"/><rect x="1" y="5" width="1" height="1" fill="#fbbf24"/><rect x="6" y="5" width="1" height="1" fill="#fbbf24"/><rect x="0" y="6" width="1" height="1" fill="#fbbf24"/><rect x="7" y="6" width="1" height="1" fill="#fbbf24"/><rect x="0" y="7" width="1" height="1" fill="#fbbf24"/><rect x="7" y="7" width="1" height="1" fill="#fbbf24"/></svg><span>Arquiteto</span></button>
+    <button data-aba="empresa" style="--c:#fbbf24"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="1" width="8" height="6" fill="#fbbf24"/><rect x="3" y="2" width="2" height="2" fill="#ffffff" opacity=".85"/><rect x="2" y="5" width="1" height="1" fill="#ffffff" opacity=".85"/><rect x="5" y="5" width="1" height="1" fill="#ffffff" opacity=".85"/></svg><span>Empresa</span></button>
+    <button data-aba="search" style="--c:#a78bfa"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="0" width="4" height="1" fill="#a78bfa"/><rect x="0" y="1" width="1" height="3" fill="#a78bfa"/><rect x="5" y="1" width="1" height="3" fill="#a78bfa"/><rect x="2" y="1" width="2" height="1" fill="#fff" opacity=".85"/><rect x="1" y="4" width="4" height="1" fill="#a78bfa"/><rect x="4" y="5" width="2" height="1" fill="#a78bfa"/><rect x="6" y="6" width="2" height="2" fill="#a78bfa"/></svg><span>Search</span></button>
+    <button data-aba="editais" style="--c:#38bdf8"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="0" width="5" height="1" fill="#38bdf8"/><rect x="0" y="1" width="1" height="6" fill="#38bdf8"/><rect x="6" y="2" width="1" height="5" fill="#38bdf8"/><rect x="2" y="2" width="2" height="1" fill="#fff" opacity=".85"/><rect x="2" y="4" width="3" height="1" fill="#fff" opacity=".85"/><rect x="0" y="7" width="7" height="1" fill="#38bdf8"/></svg><span>Editais</span></button>
+    <button data-aba="fornecedores" style="--c:#fb923c"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="1" width="5" height="4" fill="#fb923c"/><rect x="5" y="3" width="3" height="2" fill="#fb923c"/><rect x="1" y="2" width="3" height="2" fill="#fff" opacity=".85"/><rect x="0" y="5" width="8" height="1" fill="#fb923c"/><rect x="1" y="7" width="1" height="1" fill="#fb923c"/><rect x="6" y="7" width="1" height="1" fill="#fb923c"/></svg><span>Fornecedores</span></button>
+    <button data-aba="propostas" style="--c:#2dd4bf"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="1" fill="#2dd4bf"/><rect x="0" y="1" width="1" height="5" fill="#2dd4bf"/><rect x="7" y="1" width="1" height="5" fill="#2dd4bf"/><rect x="1" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="6" y="1" width="1" height="1" fill="#fff" opacity=".85"/><rect x="3" y="3" width="2" height="1" fill="#fff" opacity=".85"/><rect x="0" y="6" width="8" height="1" fill="#2dd4bf"/></svg><span>Propostas</span></button>
+    <button data-aba="documentos" style="--c:#60a5fa"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="0" width="6" height="1" fill="#60a5fa"/><rect x="0" y="1" width="8" height="6" fill="#60a5fa"/><rect x="3" y="4" width="2" height="2" fill="#fff" opacity=".85"/><rect x="1" y="7" width="6" height="1" fill="#60a5fa"/></svg><span>Documentos</span></button>
+    <button data-aba="comercial" style="--c:#f472b6"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="0" width="8" height="1" fill="#f472b6"/><rect x="1" y="1" width="6" height="1" fill="#f472b6"/><rect x="2" y="2" width="4" height="1" fill="#f472b6"/><rect x="3" y="3" width="2" height="4" fill="#f472b6"/><rect x="3" y="7" width="2" height="1" fill="#fff" opacity=".85"/></svg><span>Comercial</span></button>
+    <button data-aba="contratos" style="--c:#fb7185"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="0" y="0" width="6" height="1" fill="#fb7185"/><rect x="0" y="1" width="1" height="6" fill="#fb7185"/><rect x="5" y="1" width="1" height="3" fill="#fb7185"/><rect x="2" y="2" width="2" height="1" fill="#fff" opacity=".85"/><rect x="0" y="6" width="4" height="1" fill="#fb7185"/><rect x="5" y="5" width="3" height="2" fill="#fff" opacity=".85"/></svg><span>Contratos</span></button>
+    <button data-aba="financeiro" style="--c:#4ade80"><svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="2" y="0" width="4" height="1" fill="#4ade80"/><rect x="1" y="1" width="6" height="1" fill="#fff" opacity=".85"/><rect x="2" y="2" width="4" height="1" fill="#4ade80"/><rect x="1" y="3" width="6" height="1" fill="#fff" opacity=".85"/><rect x="2" y="4" width="4" height="1" fill="#4ade80"/><rect x="1" y="5" width="6" height="1" fill="#fff" opacity=".85"/><rect x="2" y="6" width="4" height="1" fill="#4ade80"/></svg><span>Financeiro</span></button>
+  </nav>
+</header>
+
+<div class="ferr">
+  <div class="end">
+    <span>imperium://<b id="rota">arquiteto</b></span>
+    <span class="lei">Lei 14.133/2021 · LC 123/2006 · Ctrl+1..9 / Ctrl+0</span>
+  </div>
+  <div class="shell-acoes">
+    <button class="btn-mini destaque" id="btnAbrirRegras">⚙ Regras do Arquiteto</button>
+    <button class="btn-mini" id="btnExportarTudo">⬇ Backup</button>
+    <button class="btn-mini" id="btnResetDemo">↺ Reset Demo</button>
+  </div>
+  <div class="relogio" id="relogio"></div>
+</div>
+
+<main>
+  <section id="aba-arquiteto" class="aba on"><iframe id="frame-arquiteto" title="Arquiteto"></iframe></section>
+  <section id="aba-empresa" class="aba"><div id="view-empresa" class="pagina"></div></section>
+  <section id="aba-search" class="aba"><div id="view-search" class="pagina"></div></section>
+  <section id="aba-editais" class="aba"><div id="view-editais" class="pagina"></div></section>
+  <section id="aba-fornecedores" class="aba"><div id="view-fornecedores" class="pagina"></div></section>
+  <section id="aba-propostas" class="aba"><div id="view-propostas" class="pagina"></div></section>
+  <section id="aba-documentos" class="aba"><div id="view-documentos" class="pagina"></div></section>
+  <section id="aba-comercial" class="aba"><div id="view-comercial" class="pagina"></div></section>
+  <section id="aba-contratos" class="aba"><div id="view-contratos" class="pagina"></div></section>
+  <section id="aba-financeiro" class="aba"><div id="view-financeiro" class="pagina"></div></section>
+</main>
+
+<div id="modal-regras" role="dialog" aria-modal="true">
+  <div class="modal-box pagina" style="height:auto;border:0;padding:22px;overflow:visible">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div><span class="frente">GOVERNANÇA · ARQUITETO (THIAGO)</span><h1 style="font-size:18px;margin:0">REGRAS DO CÉREBRO</h1></div>
+      <button class="leve sm" id="btnFecharRegras">✕ Fechar</button>
+    </div>
+    <p class="sub" style="margin-bottom:14px">Estas regras travam o piso de lance em <b>Propostas</b> e definem a régua de aprovação em <b>Editais</b>.</p>
+    <form id="form-regras" class="filtros" style="grid-template-columns:1fr 1fr">
+      <label>Margem Mínima Travada (%)<input name="margemMinima" type="number" step="0.1" min="1" max="60" required></label>
+      <label>Corte de Aderência (0–100)<input name="corteAderencia" type="number" min="30" max="95" required></label>
+      <label>Despesas Indiretas / Adm (%)<input name="despesasAdm" type="number" step="0.1" min="0" max="30" required></label>
+      <label>Custo Financeiro (% ao mês)<input name="custoCapitalMes" type="number" step="0.1" min="0" max="15" required></label>
+      <label>Alíquota Empresa 1 · Simples (%)<input name="aliq1" type="number" step="0.1" min="0" max="40" required></label>
+      <label>Alíquota Empresa 2 · Presumido (%)<input name="aliq2" type="number" step="0.1" min="0" max="40" required></label>
+      <label>Alíquota Empresa 3 · Real (%)<input name="aliq3" type="number" step="0.1" min="0" max="40" required></label>
+      <label>Meta Mensal Homologada (R$)<input name="metaMensal" type="number" step="10000" min="0" required></label>
+      <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+        <button type="button" class="leve" id="btnCancelarRegras">Cancelar</button>
+        <button type="submit" class="ok">Salvar e Recalcular</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div id="toast-wrap" aria-live="polite"></div>
+
+<script type="text/plain" id="tpl-arquiteto">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#02060d;--fg:#dcf2fc;--dim:#769bb0;--muted:#47687c;--cy:#38bdf8;--cy-hi:#7dd3fc;--teal:#2dd4bf;--am:#fbbf24;--borda:rgba(56,189,248,.16);--borda-hi:rgba(56,189,248,.46);--vidro:rgba(5,13,24,.8);--orb:'Orbitron',sans-serif;--sans:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;--col:268px;--gap:14px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 55% 45%,#061526 0%,#02060d 72%);color:var(--fg);font:14px/1.5 var(--sans);overflow:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:rgba(56,189,248,.22);border-radius:99px}
+#g{position:fixed;inset:0}
+.vidro{background:var(--vidro);border:1px solid var(--borda);border-radius:14px;backdrop-filter:blur(16px);box-shadow:0 12px 36px rgba(0,0,0,.55)}
+button{font:500 13px var(--sans);color:var(--fg);background:rgba(12,32,52,.68);border:1px solid rgba(56,189,248,.2);border-radius:8px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+button:hover{border-color:var(--borda-hi);background:rgba(20,54,84,.88)}button.on{background:linear-gradient(135deg,rgba(14,116,144,.78),rgba(56,189,248,.32));border-color:var(--cy)}
+#hud{position:fixed;top:var(--gap);left:var(--gap);z-index:6;padding:12px 14px;width:var(--col)}
+.hud-top{display:flex;align-items:center;justify-content:space-between}.marca{display:flex;align-items:center;gap:9px}
+.pulso-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+#hud h1{margin:0;font:700 19px/1 var(--orb);letter-spacing:.14em;color:var(--cy-hi)}
+#stats{margin:8px 0;display:flex;flex-wrap:wrap;gap:5px;font:500 11.5px var(--mono);color:var(--dim)}
+.kpi{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.13);border-radius:6px;padding:3px 6px}.kpi b{color:var(--fg)}
+.eeg-wrap{background:rgba(2,8,16,.65);border:1px solid rgba(56,189,248,.14);border-radius:8px;padding:4px 6px 2px}
+#eeg{display:block;width:100%;height:28px}#eegtxt{margin-top:3px;display:flex;justify-content:space-between;font:600 10px var(--orb);color:var(--muted)}#eegtxt span:last-child{color:var(--teal)}
+#topo{position:fixed;top:var(--gap);right:var(--gap);left:calc(var(--gap)*2 + var(--col));z-index:8;display:flex;gap:8px;align-items:center;justify-content:flex-end;flex-wrap:wrap;pointer-events:none}
+#topo>*{pointer-events:auto}#busca{position:relative;width:250px}
+#q{width:100%;padding:7px 12px;background:rgba(5,13,24,.9);color:var(--fg);border:1px solid var(--borda);border-radius:10px;font:13px var(--mono)}
+#res{position:absolute;top:38px;left:0;right:0;max-height:50vh;overflow:auto;display:none;padding:6px}#res.on{display:block}
+#res .it{padding:6px 8px;border-radius:7px;cursor:pointer;display:flex;gap:8px;align-items:center;font-size:13px}#res .it:hover{background:rgba(56,189,248,.15)}
+#barra{display:flex;gap:5px;padding:5px 8px;align-items:center;flex-wrap:wrap}#barra button{padding:5px 8px;font-size:12px}
+#filtros{position:fixed;top:var(--topo-f,172px);bottom:var(--gap);left:var(--gap);width:var(--col);z-index:6;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,opacity .2s}
+#filtros.recolhido{transform:translateX(calc(-100% - 20px));opacity:0;pointer-events:none}
+#bFiltrosAbrir{position:fixed;top:var(--topo-f,172px);left:var(--gap);z-index:6;display:none;font:600 12px var(--orb)}#filtros.recolhido + #bFiltrosAbrir{display:inline-flex}
+.f-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;border-bottom:1px solid rgba(56,189,248,.1)}
+.f-head span{font:700 11.5px var(--orb);letter-spacing:.14em;color:var(--cy-hi)}.f-scroll{flex:1;overflow:auto;padding:10px 14px}
+#filtros h3{margin:12px 0 6px;font:700 10.5px var(--orb);letter-spacing:.12em;color:var(--dim);display:flex;justify-content:space-between;align-items:center}
+.fl{display:flex;align-items:center;gap:8px;padding:3px 5px;border-radius:6px;cursor:pointer;font-size:13px}.fl:hover{background:rgba(56,189,248,.07)}
+.fl .n{margin-left:auto;color:var(--muted);font:500 11.5px var(--mono)}.bolinha{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}
+#painel{position:fixed;top:68px;right:var(--gap);bottom:24px;width:390px;z-index:7;overflow:hidden;display:flex;flex-direction:column;transform:translateX(calc(100% + 28px));transition:transform .3s}
+#painel.on{transform:none}#pc{overflow:auto;padding:18px 20px;flex:1}#x{position:absolute;top:12px;right:12px;width:28px;height:28px;padding:0;justify-content:center}
+#painel .reg{font:700 11.5px var(--orb);letter-spacing:.14em}#painel h2{margin:6px 0;font:700 18px var(--orb);color:#fff}
+#painel .por-que{font-size:13px;color:var(--dim);border-left:2px solid var(--cy);padding-left:10px;margin:10px 0}
+#painel h3{font:700 11.5px var(--orb);letter-spacing:.12em;color:var(--cy-hi);margin:14px 0 6px}
+#painel pre{white-space:pre-wrap;font:12.5px/1.5 var(--mono);background:rgba(2,10,18,.8);border:1px solid var(--borda);padding:10px;border-radius:9px}
+.sin{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px}.sin:hover{background:rgba(56,189,248,.12)}
+#ao-vivo{position:fixed;right:var(--gap);top:68px;z-index:5;display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:none}
+#ao-vivo div{background:rgba(5,16,30,.8);border:1px solid var(--borda);border-left:2px solid var(--teal);border-radius:8px;padding:4px 8px;font:11px var(--mono)}
+#estado{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;z-index:20;background:#02060d;color:var(--cy-hi);font:600 14px var(--orb);letter-spacing:.2em}
+#estado.fora{display:none}.spinner{width:34px;height:34px;border-radius:50%;border:2px solid rgba(56,189,248,.15);border-top-color:var(--cy);animation:gira 1s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}
+#dica{position:fixed;right:var(--gap);bottom:var(--gap);font:11px var(--mono);color:var(--muted);z-index:4;background:rgba(2,8,16,.6);padding:3px 8px;border-radius:6px;pointer-events:none}
+@media (max-width:900px){#filtros,#bFiltrosAbrir{display:none!important}#topo{left:var(--gap)}#painel{width:calc(100% - 28px)}}
+</style>
+</head>
+<body>
+<div id="estado"><div class="spinner"></div><div>DESPERTANDO O CÉREBRO…</div></div>
+<div id="g"></div>
+<header id="hud" class="vidro">
+  <div class="hud-top"><div class="marca"><span class="pulso-dot"></span><h1>CÉREBRO</h1></div></div>
+  <div id="stats">—</div>
+  <div class="eeg-wrap"><canvas id="eeg" width="236" height="28"></canvas><div id="eegtxt"><span>EEG · TELEMETRIA</span><span>ONLINE</span></div></div>
+</header>
+<div id="topo">
+  <div id="busca"><input id="q" placeholder="Buscar área ou regra…"><div id="res" class="vidro"></div></div>
+  <nav id="barra" class="vidro">
+    <button data-layout="anatomico">Anatômico</button><button data-layout="livre">Livre</button>
+    <button id="bNomes" class="on">Nomes</button><button id="bAjuste">Ajustar</button>
+    <button id="bInspirar">🎲 Regra</button><button id="bGirar" class="on">⟳ Girar</button>
+    <button id="bExpandir">⊕ Expandir</button><button id="bGlobal">Global</button>
+  </nav>
+</div>
+<aside id="filtros" class="vidro">
+  <div class="f-head"><span>FILTROS NEURAIS</span><button id="bFiltrosFechar" style="padding:2px 7px;font-size:11px">◀</button></div>
+  <div class="f-scroll">
+    <h3>ÁREAS DA LICITAÇÃO</h3><div id="fReg"></div>
+    <h3>FASE DO PROCESSO (AO VIVO)</h3><div id="fFase"></div>
+    <h3>REGRAS ATIVAS DO ARQUITETO</h3><div id="fRegras" style="font-size:12px;color:var(--dim);line-height:1.6"></div>
+  </div>
+</aside>
+<button id="bFiltrosAbrir" class="vidro">FILTROS ▶</button>
+<div id="ao-vivo"></div>
+<aside id="painel" class="vidro"><button id="x">✕</button><div id="pc"></div></aside>
+<div id="dica">clique = ativar · shift+clique = caminho · arraste = girar · E = expandir · Esc = global</div>
+
+<script>
+window.SUBN = {
+  "regiao:prefrontal": [{"t":"Meta mensal homologada","d":"Meta financeira definida pelo Arquiteto. O esforço comercial prioriza editais de maior retorno."},{"t":"Corte: Aderência >= 70","d":"Objeto (30) + Habilitação (25) + Logística (20) + Financeiro (15) + ME/EPP (10)."},{"t":"Protocolo VAI / NÃO VAI","d":"Toda decisão é registrada na aba Editais com motivo obrigatório."},{"t":"Alçada de risco","d":"Multas > 20%, prazo inexequível ou pagamento > 45 dias exigem revisão."}],
+  "regiao:recompensa": [{"t":"Padrões que vencem","d":"Segmentos e órgãos com maior taxa de vitória recebem prioridade na busca diária."},{"t":"Atas SRP de alto giro","d":"Registro de preços com maior conversão em Ordens de Fornecimento."},{"t":"Lances campeões","d":"Cada vitória arquiva margem real e distância para o 2º colocado."},{"t":"Lição das derrotas","d":"Toda perda registra motivo estruturado para corrigir filtro ou fornecedor."}],
+  "regiao:orbitofrontal": [{"t":"Trava de Piso inviolável","d":"Lance mínimo com custo, impostos, custo financeiro, Adm e margem mínima do Arquiteto."},{"t":"Custo financeiro do prazo","d":"Prazo longo de pagamento do órgão entra no BDI antes do lance."},{"t":"Regime por CNPJ","d":"Empresas 1 (Simples), 2 (Presumido) e 3 (Real) aplicam alíquotas próprias."},{"t":"Margem real × planejada","d":"Fechamento mensal no Financeiro confronta lucro previsto com recebido."}],
+  "regiao:premotor": [{"t":"Planilha e BDI automático","d":"Puxa a menor cotação aprovada da Frente 2 (Fornecedores)."},{"t":"Checklist sem erro no portal","d":"Conferência de proposta assinada, catálogo, declarações e certidões."},{"t":"Mínimo 3 cotações por item","d":"Nenhum preço sobe sem comparação de ao menos 3 fornecedores."},{"t":"Envio antecipado","d":"Meta: proposta protocolada com 24h de antecedência da sessão."}],
+  "regiao:social": [{"t":"Histórico de pagadores","d":"Mapeia órgãos que pagam em dia vs. órgãos que atrasam."},{"t":"Impugnações (3 dias úteis)","d":"Cláusula restritiva gera protocolo até 3 dias úteis antes da abertura (Art. 164)."},{"t":"Intenção e razões de recurso","d":"Monitoramento imediato após vencedor + razões em 3 dias úteis."},{"t":"Concorrentes recorrentes","d":"Registro de descontos médios praticados por cada competidor."}],
+  "regiao:linguagem": [{"t":"Leitura estruturada do edital","d":"Separa objeto, lotes, habilitação jurídica, fiscal, técnica e econômica."},{"t":"Radar de restrição","d":"Identifica exigência ilegal (marca sem justificativa, ISO abusiva)."},{"t":"Conferência de atestados","d":"Cruza quantitativo exigido (ex.: 50%) com o acervo do cofre."},{"t":"Penalidades e reajuste","d":"Verifica IPCA/INPC e equilíbrio econômico-financeiro."}],
+  "regiao:hipocampo": [{"t":"Memória de preços por item","d":"Histórico de preços unitários homologados para referência rápida."},{"t":"Desconto médio","d":"Curva de deságio em Pregão Eletrônico, Concorrência e Dispensa."},{"t":"Histórico de cotações","d":"Preços e fretes registrados por fornecedor."},{"t":"Registro pós-disputa","d":"Toda licitação encerrada deixa registro permanente."}],
+  "regiao:talamo": [{"t":"Painel único do Arquiteto","d":"Consolidação das 7 frentes: oportunidades, valor em jogo, vitórias e caixa."},{"t":"Priorização por sessão","d":"Editais com sessão em 3–7 dias sobem para o topo da fila."},{"t":"Distribuição multi-CNPJ","d":"Alocação inteligente entre Empresas 1, 2 e 3."}],
+  "regiao:modopadrao": [{"t":"Novos segmentos e UFs","d":"Expansão planejada de nichos lucrativos e logística."},{"t":"Dispensas eletrônicas","d":"Contratações diretas (Art. 75, Lei 14.133/2021) para giro rápido."},{"t":"Órgãos compradores","d":"Prospecção de órgãos com compras recorrentes."}],
+  "regiao:hipotalamo": [{"t":"Alerta certidão: 15 dias","d":"Aviso preventivo antes do vencimento de CNDs."},{"t":"Alerta impugnação: 3d úteis","d":"Contagem regressiva legal antes da abertura."},{"t":"Alerta contrato: 60 dias","d":"Sinalização antecipada para renovação ou aditivo."},{"t":"Alerta saldo Ata < 20%","d":"Evita pedidos acima do saldo da Ata SRP."}],
+  "regiao:cerebelo": [{"t":"Busca diária no PNCP","d":"Varredura estruturada com filtros e pontuação de aderência."},{"t":"Autonomia das 7 frentes","d":"Redução contínua de etapas manuais via regras e agentes."},{"t":"Backup JSON completo","d":"Exportação e restauração instantânea do cérebro."}],
+  "regiao:tronco": [{"t":"Cofre multi-CNPJ","d":"Documentação pronta para Empresa 1, 2 e 3. Meta: zero inabilitações."},{"t":"Teto LC 123/2006 (R$ 4,8 mi)","d":"Controle de faturamento acumulado para uso seguro de ME/EPP."},{"t":"Balanço e índices","d":"Controle de ILC, ILG, ISG e patrimônio líquido."}],
+  "regiao:medula": [{"t":"PNCP (API oficial)","d":"Consulta ao vivo de editais abertos no Portal Nacional."},{"t":"Compras.gov.br","d":"Pregões e dispensas eletrônicas federais."},{"t":"BLL · Licitanet · PCP","d":"Portais municipais e estaduais monitorados."}]
+};
+</script>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.187.0';
+import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.80.2?deps=three@0.187.0';
+import SpriteText from 'https://esm.sh/three-spritetext@1?deps=three@0.187.0';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = 2.2;
+let LIVE_SNAP = { fases:{}, contratos:0, faturas:0, config:{ margemMinima:12, corteAderencia:70, despesasAdm:5, custoCapitalMes:1.5 } };
+window.addEventListener('message', e => { if (e.data?.type === 'IMPERIUM_SYNC') { LIVE_SNAP = e.data.payload; renderLive(); } });
+function renderLive() {
+  const f = LIVE_SNAP.fases || {}, c = LIVE_SNAP.config || {};
+  $('#fFase').innerHTML = [
+    ['Prospecção (Search)','#38bdf8',f.prospeccao||0],['Triagem / Análise','#60a5fa',(f.triagem||0)+(f.analise||0)],
+    ['Vai / Proposta','#2dd4bf',(f.vai||0)+(f.proposta||0)],['Disputa','#fbbf24',f.disputa||0],
+    ['Contratos vigentes','#4ade80',LIVE_SNAP.contratos||0],['Faturas abertas','#fb7185',LIVE_SNAP.faturas||0]
+  ].map(([n,cor,v]) => `<div class="fl"><span class="bolinha" style="background:${cor}"></span><span>${esc(n)}</span><span class="n">${v}</span></div>`).join('');
+  $('#fRegras').innerHTML = `• Margem mínima: <b style="color:var(--teal)">${c.margemMinima??12}%</b><br>• Corte aderência: <b style="color:var(--cy)">&ge; ${c.corteAderencia??70}</b><br>• Adm: <b>${c.despesasAdm??5}%</b> · Capital: <b>${c.custoCapitalMes??1.5}%/mês</b>`;
+}
+const regioes = [
+  {id:"prefrontal",nome:"Córtex pré-frontal",dominio:"Estratégia",cor:"#ffffff",pos:[70,30,0],papel:"Decide em quais licitações entrar (VAI / NÃO VAI) e até onde ir."},
+  {id:"recompensa",nome:"Sistema de recompensa",dominio:"Licitações ganhas",cor:"#ffd700",pos:[25,-5,22],papel:"O que venceu, por quanto e lições das disputas."},
+  {id:"orbitofrontal",nome:"Córtex orbitofrontal",dominio:"Financeiro",cor:"#3dffb0",pos:[72,-28,0],papel:"Custo, BDI, margem mínima e piso travado do lance."},
+  {id:"premotor",nome:"Córtex pré-motor",dominio:"Propostas",cor:"#00c2ff",pos:[30,58,0],papel:"Monta proposta, cotações e envio dentro do prazo."},
+  {id:"social",nome:"Cérebro social",dominio:"Órgãos e pregoeiros",cor:"#7cff4f",pos:[-15,-12,62],papel:"Impugnações, recursos, órgãos pagadores e concorrentes."},
+  {id:"linguagem",nome:"Broca e Wernicke",dominio:"Editais",cor:"#ff4f7b",pos:[18,8,64],papel:"Lê o edital, separa exigências, atestados e riscos."},
+  {id:"hipocampo",nome:"Hipocampo",dominio:"Histórico de preços",cor:"#ff5cf0",pos:[-12,-22,-30],papel:"Atas SRP, preços praticados e memória de cotações."},
+  {id:"talamo",nome:"Tálamo",dominio:"Central (Arquiteto)",cor:"#4fd8ff",pos:[0,0,0],papel:"Painel central que integra todas as 7 frentes."},
+  {id:"modopadrao",nome:"Modo padrão",dominio:"Novos mercados",cor:"#e8d9b0",pos:[-40,42,0],papel:"Novos segmentos, UFs e dispensas eletrônicas."},
+  {id:"hipotalamo",nome:"Hipotálamo",dominio:"Prazos e certidões",cor:"#ff8a3d",pos:[28,-48,0],papel:"Alertas de 15d (CNDs), 3d úteis (impugnação) e 60d (contratos)."},
+  {id:"cerebelo",nome:"Cerebelo",dominio:"Automações",cor:"#b07cff",pos:[-82,-52,0],papel:"Busca diária no PNCP, cálculos e backups."},
+  {id:"tronco",nome:"Tronco encefálico",dominio:"Habilitação",cor:"#8fb3c9",pos:[-36,-88,0],papel:"Cofre multi-CNPJ e teto ME/EPP (LC 123/2006)."},
+  {id:"medula",nome:"Medula e nervos",dominio:"Portais",cor:"#00ffd5",pos:[-36,-150,0],papel:"PNCP, Compras.gov, BLL, Licitanet e PCP."}
+];
+const pares = [['prefrontal','talamo',8],['linguagem','prefrontal',5],['orbitofrontal','prefrontal',5],['premotor','talamo',4],['linguagem','premotor',4],['orbitofrontal','recompensa',4],['hipocampo','orbitofrontal',5],['medula','talamo',5],['medula','cerebelo',4],['cerebelo','linguagem',5],['tronco','talamo',4],['hipotalamo','tronco',4],['social','linguagem',3],['modopadrao','prefrontal',3],['prefrontal','recompensa',4],['talamo','recompensa',5],['talamo','hipocampo',5]];
+const REG = Object.fromEntries(regioes.map(r => [r.id, r]));
+let nodes = new Map(), links = [], adj = new Map(), sel = null, ativ = null, caminho = null, EXPANDIDO = false;
+const ABERTOS = new Set(), ocultoReg = new Set();
+let layout = 'anatomico', semNomes = false, girar = true, parado = Date.now() - 25000, G;
+
+regioes.forEach(r => nodes.set('regiao:'+r.id, { id:'regiao:'+r.id, title:r.nome, domain:r.dominio, regiao:r.id, hub:true, description:r.papel, type:'Domain' }));
+links = pares.map(([a,b,p],i) => ({ id:'f-'+i, source:'regiao:'+a, target:'regiao:'+b, source_id:'regiao:'+a, target_id:'regiao:'+b, peso:p, type:'RELATED_TO' }));
+function refazerAdj() {
+  adj = new Map();
+  for (const l of links) for (const [a,b] of [[l.source_id,l.target_id],[l.target_id,l.source_id]]) { if (!adj.has(a)) adj.set(a,[]); adj.get(a).push({v:b,l}); }
+}
+refazerAdj();
+
+const subTot = Object.values(window.SUBN).reduce((s,a)=>s+a.length,0);
+$('#stats').innerHTML = `<span class="kpi"><b>${regioes.length}</b> regiões</span><span class="kpi"><b>${subTot}</b> regras</span><span class="kpi"><b>${links.length}</b> conexões</span>`;
+
+const GEO_D = new THREE.IcosahedronGeometry(1,1), GEO_S = new THREE.SphereGeometry(1,14,10);
+const corReg = n => (REG[n.regiao]||{}).cor || '#38bdf8';
+function objNo(n) {
+  const g = new THREE.Group(), cor = new THREE.Color(corReg(n)), t = n.hub ? 6 : 2.2;
+  const m = new THREE.Mesh(n.hub ? GEO_D : GEO_S, new THREE.MeshPhongMaterial({ color:cor, emissive:cor, emissiveIntensity:.4, transparent:true, opacity:.95 }));
+  m.scale.setScalar(t); g.add(m);
+  const subQ = (window.SUBN[n.id]||[]).length;
+  const lab = new SpriteText(n.hub ? `${(REG[n.regiao]?.dominio||n.title).toUpperCase()}${subQ?' ⊕ '+subQ:''}` : n.title);
+  lab.textHeight = n.hub ? 5 : 3; lab.color = n.hub ? '#fff' : '#dcf2fc'; lab.fontFace = n.hub ? 'Orbitron,sans-serif' : 'Inter,sans-serif';
+  lab.backgroundColor = 'rgba(4,12,24,.82)'; lab.padding = [2,1]; lab.borderRadius = 2; lab.center.set(.5, -1.6);
+  lab.material.depthWrite = false; lab.visible = !semNomes; g.add(lab);
+  n.__m = m; n.__lab = lab; return g;
+}
+
+const casca = new THREE.Group();
+(() => {
+  let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const pos = [], cor = [], cA = new THREE.Color('#38bdf8'), cB = new THREE.Color('#2dd4bf');
+  for (let n = 0; n < 9000; n++) {
+    const u = rnd()*2-1, t = rnd()*Math.PI*2, r = Math.sqrt(1-u*u);
+    let dx = r*Math.cos(t), dy = u < -.25 ? -.25+(u+.25)*.45 : u, dz = r*Math.sin(t);
+    const x = (dx*98+6)*S, y = (dy*70+10)*S, z = (Math.abs(dz*78)<9 && dy*70>-10 ? (Math.sign(dz)||1)*10 : dz*78)*S;
+    pos.push(x,y,z); const k = cA.clone().lerp(cB,(y/S+60)/140).multiplyScalar(.65); cor.push(k.r,k.g,k.b);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos,3)); g.setAttribute('color', new THREE.Float32BufferAttribute(cor,3));
+  casca.add(new THREE.Points(g, new THREE.PointsMaterial({ size:1.6, vertexColors:true, transparent:true, opacity:.55, depthWrite:false, blending:THREE.AdditiveBlending })));
+})();
+
+const nodeVis = n => n && !ocultoReg.has(n.regiao);
+const linkVis = l => nodeVis(nodes.get(l.source_id)) && nodeVis(nodes.get(l.target_id));
+function dadosVis() { return { nodes:[...nodes.values()].filter(nodeVis), links:links.filter(linkVis) }; }
+function refrescar() {
+  const f = caminho ? new Map(caminho.nos.map(k=>[k,1])) : ativ ? ativ.nos : null;
+  for (const n of nodes.values()) if (n.__m) {
+    const on = !f || (f.get(n.id)||0) > 0;
+    n.__m.material.opacity = on ? .95 : .08; n.__lab.visible = !semNomes && on;
+  }
+  G.linkVisibility(l => (caminho||ativ) ? (caminho?caminho.links:ativ.links).has(l) : true)
+   .linkWidth(l => ((caminho||ativ) && (caminho?caminho.links:ativ.links).has(l)) ? 2 : .5)
+   .linkDirectionalParticles(l => ((caminho||ativ) && (caminho?caminho.links:ativ.links).has(l)) ? 3 : 0);
+}
+function aplicarLayout(re=true) {
+  for (const n of nodes.values()) {
+    if (n.hub && layout==='anatomico') { const p = REG[n.regiao].pos; n.fx=p[0]*S; n.fy=p[1]*S; n.fz=p[2]*S; }
+    else { n.fx=n.fy=n.fz=undefined; }
+  }
+  casca.visible = layout==='anatomico';
+  G.d3Force('link').distance(l => l.origem==='sub'?30:70).strength(l => l.origem==='sub'?.8:.03);
+  $$('[data-layout]').forEach(b=>b.classList.toggle('on',b.dataset.layout===layout));
+  if (re) G.d3ReheatSimulation();
+}
+function selecionar(id) {
+  const n = nodes.get(id); if (!n) return;
+  sel = id; caminho = null;
+  const a = new Map([[id,1]]), ls = new Set(); let fr = [id];
+  for (let h=1;h<=2;h++) { const nx=[]; for (const u of fr) for (const {v,l} of adj.get(u)||[]) { if (!linkVis(l)) continue; ls.add(l); if (!a.has(v)) { a.set(v,.6); nx.push(v); } } fr=nx; }
+  ativ = { nos:a, links:ls }; refrescar();
+  const subs = (window.SUBN[n.id]||[]).map((s,i)=>`<div class="sin" data-ir="${esc(n.id+'#'+i)}"><span class="bolinha" style="background:${corReg(n)}"></span>● ${esc(s.t)}</div>`).join('');
+  $('#pc').innerHTML = `<div class="reg" style="color:${corReg(n)}">${esc((REG[n.regiao]?.dominio||'').toUpperCase())}</div><h2>${esc(n.title)}</h2><p class="por-que">${esc(n.description||REG[n.regiao]?.papel||'')}</p>${subs?`<h3>REGRAS & PROCESSOS</h3>${subs}`:''}`;
+  $('#painel').classList.add('on');
+  if (n.x!=null) G.cameraPosition({x:n.x,y:n.y,z:n.z+(n.hub?290:180)}, n, 900);
+}
+function global() { sel=null; ativ=null; caminho=null; $('#painel').classList.remove('on'); refrescar(); }
+function alternarSub(id) {
+  const p = nodes.get(id), list = window.SUBN[id]; if (!p||!list) return;
+  if (ABERTOS.has(id)) {
+    ABERTOS.delete(id);
+    for (const k of [...nodes.keys()]) if (k.startsWith(id+'#')) nodes.delete(k);
+    links = links.filter(l => !l.source_id.startsWith(id+'#') && !l.target_id.startsWith(id+'#'));
+  } else {
+    ABERTOS.add(id);
+    list.forEach((s,i) => {
+      const k = `${id}#${i}`, th = i*2.4, y = 1-2*(i+.5)/list.length, rr = Math.sqrt(1-y*y);
+      nodes.set(k, { id:k, title:s.t, domain:p.domain, regiao:p.regiao, description:s.d, type:'Knowledge', x:(p.x||0)+Math.cos(th)*rr*28, y:(p.y||0)+y*28, z:(p.z||0)+Math.sin(th)*rr*28 });
+      links.push({ id:'sub-'+k, source:id, target:k, source_id:id, target_id:k, origem:'sub' });
+    });
+  }
+  refazerAdj(); G.graphData(dadosVis()); refrescar();
+}
+
+$('#fReg').innerHTML = regioes.map(r => `<label class="fl"><input type="checkbox" data-reg="${r.id}" checked><span class="bolinha" style="background:${r.cor}"></span>${esc(r.dominio)}</label>`).join('');
+document.addEventListener('change', e => {
+  const cb = e.target.closest('[data-reg]'); if (!cb) return;
+  cb.checked ? ocultoReg.delete(cb.dataset.reg) : ocultoReg.add(cb.dataset.reg);
+  G.graphData(dadosVis()); refrescar();
+});
+document.addEventListener('click', e => {
+  const ir = e.target.closest('[data-ir]');
+  if (ir) { const k = ir.dataset.ir, m = k.split('#')[0]; if (k.includes('#') && !ABERTOS.has(m)) alternarSub(m); selecionar(k); $('#res').classList.remove('on'); }
+});
+$('#q').addEventListener('input', e => {
+  const q = e.target.value.trim().toLowerCase(); if (!q) { $('#res').classList.remove('on'); return; }
+  const out = [];
+  for (const n of nodes.values()) if ((n.title+' '+n.domain).toLowerCase().includes(q)) out.push(n);
+  for (const [m,arr] of Object.entries(window.SUBN)) arr.forEach((s,i)=>{ if ((s.t+' '+s.d).toLowerCase().includes(q)) out.push({id:`${m}#${i}`,title:s.t,domain:nodes.get(m)?.domain||'',regiao:nodes.get(m)?.regiao||'talamo'}); });
+  $('#res').innerHTML = out.slice(0,20).map(n => `<div class="it" data-ir="${esc(n.id)}"><span class="bolinha" style="background:${corReg(n)}"></span><span>${esc(n.title)}<br><small style="color:var(--dim)">${esc(n.domain)}</small></span></div>`).join('') || '<div style="padding:8px;color:var(--dim)">Nada encontrado.</div>';
+  $('#res').classList.add('on');
+});
+$$('[data-layout]').forEach(b=>b.onclick=()=>{layout=b.dataset.layout;aplicarLayout();});
+$('#bNomes').onclick=()=>{semNomes=!semNomes;$('#bNomes').classList.toggle('on',!semNomes);refrescar();};
+$('#bGirar').onclick=()=>{girar=!girar;$('#bGirar').classList.toggle('on',girar);};
+$('#bGlobal').onclick=global;$('#x').onclick=global;
+$('#bAjuste').onclick=()=>{if(EXPANDIDO)$('#bExpandir').click();global();G.cameraPosition({x:0,y:0,z:600},{x:0,y:0,z:0},800);};
+$('#bExpandir').onclick=()=>{EXPANDIDO=!EXPANDIDO;Object.keys(window.SUBN).forEach(id=>{if(EXPANDIDO!==ABERTOS.has(id))alternarSub(id);});$('#bExpandir').classList.toggle('on',EXPANDIDO);$('#bExpandir').textContent=EXPANDIDO?'⊖ Recolher':'⊕ Expandir';};
+$('#bInspirar').onclick=()=>{const ms=Object.keys(window.SUBN),m=ms[Math.floor(Math.random()*ms.length)],i=Math.floor(Math.random()*window.SUBN[m].length);if(!ABERTOS.has(m))alternarSub(m);setTimeout(()=>selecionar(`${m}#${i}`),400);};
+$('#bFiltrosFechar').onclick=()=>$('#filtros').classList.add('recolhido');
+$('#bFiltrosAbrir').onclick=()=>$('#filtros').classList.remove('recolhido');
+
+['pointerdown','wheel','keydown'].forEach(ev=>addEventListener(ev,()=>{parado=Date.now();if(G)G.controls().autoRotate=false;},{passive:true}));
+setInterval(()=>{if(G){const c=G.controls();c.autoRotate=girar&&!sel&&Date.now()-parado>25000;c.autoRotateSpeed=.25;}},500);
+
+const eeg=[], cx=$('#eeg').getContext('2d'); let atv=0;
+setInterval(()=>{
+  eeg.push((Math.random()-.5)*.16+(atv>0?Math.sin(Date.now()/60)*Math.min(1,atv):0)); atv*=.9;
+  cx.clearRect(0,0,236,28); cx.strokeStyle='rgba(56,189,248,.12)'; cx.beginPath(); cx.moveTo(0,14); cx.lineTo(236,14); cx.stroke();
+  const pts=eeg.slice(-118); cx.beginPath();
+  pts.forEach((v,i)=>{const x=236-(pts.length-i)*2,y=14-Math.max(-1,Math.min(1,v))*11;i?cx.lineTo(x,y):cx.moveTo(x,y);});
+  cx.strokeStyle='#38bdf8'; cx.lineWidth=1.5; cx.stroke();
+},120);
+
+const posF=()=>document.documentElement.style.setProperty('--topo-f',Math.round($('#hud').getBoundingClientRect().bottom+12)+'px');
+new ResizeObserver(posF).observe($('#hud')); posF();
+
+renderLive();
+G = ForceGraph3D({ controlType:'orbit' })($('#g'))
+  .backgroundColor('#02060d').showNavInfo(false)
+  .nodeId('id').nodeThreeObject(objNo).nodeThreeObjectExtend(false)
+  .linkColor(() => '#38bdf8').linkDirectionalParticleWidth(2).linkDirectionalParticleSpeed(.008)
+  .onNodeClick(n => { if (n.hub && window.SUBN[n.id]) alternarSub(n.id); selecionar(n.id); })
+  .onBackgroundClick(() => { if (sel) global(); })
+  .cooldownTicks(160).warmupTicks(30);
+const sc = G.scene();
+sc.add(casca); sc.add(new THREE.AmbientLight('#274060', 1.6));
+const l1 = new THREE.PointLight('#7dd3fc', 2.4, 0, 0); l1.position.set(120,220,320); sc.add(l1);
+aplicarLayout(false); G.graphData(dadosVis());
+G.cameraPosition({x:0,y:0,z:600},{x:0,y:0,z:0},0);
+window.addEventListener('resize', () => G.width(innerWidth).height(innerHeight));
+$('#estado').classList.add('fora');
+setInterval(() => { const ls = G.graphData().links; if (ls.length) { G.emitParticle(ls[Math.floor(Math.random()*ls.length)]); atv += .35; } }, 1800);
+<\/script>
+</body>
+</html>
+</script>
+
+<script>
+(() => {
+  const STORAGE_KEY = 'imperium.v2.state';
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const brl = v => (isNaN(v) || v == null) ? '—' : Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
+  const dtBR = d => d ? d.split('-').reverse().join('/') : '—';
+  const hojeISO = () => new Date().toISOString().slice(0, 10);
+  const addDias = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 8);
+  const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  function toast(msg) {
+    const d = document.createElement('div'); d.className = 'toast'; d.textContent = msg;
+    $('#toast-wrap').appendChild(d); setTimeout(() => d.remove(), 4000);
+  }
+  function prazoImpugnacao(aberturaISO) {
+    if (!aberturaISO) return '—';
+    const d = new Date(aberturaISO.slice(0, 10) + 'T12:00:00');
+    let u = 3; while (u > 0) { d.setDate(d.getDate() - 1); if (d.getDay() !== 0 && d.getDay() !== 6) u--; }
+    return dtBR(d.toISOString().slice(0, 10));
+  }
+
+  function defaultState() {
+    return {
+      config: { margemMinima: 12, corteAderencia: 70, despesasAdm: 5, custoCapitalMes: 1.5, aliq1: 6.0, aliq2: 11.33, aliq3: 14.5, metaMensal: 800000 },
+      empresas: [
+        { id:'1', nome:'Empresa 1', cnpj:'11.222.333/0001-01', regime:'Simples Nacional', enq:'EPP', teto:4800000, fatAnual:2150000 },
+        { id:'2', nome:'Empresa 2', cnpj:'22.333.444/0001-02', regime:'Lucro Presumido', enq:'ME', teto:4800000, fatAnual:1420000 },
+        { id:'3', nome:'Empresa 3', cnpj:'33.444.555/0001-03', regime:'Lucro Real', enq:'Normal', teto:null, fatAnual:5900000 }
+      ],
+      frentes: [
+        { n:1, nome:'Oportunidades', aba:'search', agente:'Agente Radar', etapas:['A','A','A','A','A','S'] },
+        { n:2, nome:'Fornecedores', aba:'fornecedores', agente:'Agente Compras', etapas:['A','A','A','S','S'] },
+        { n:3, nome:'Análise de editais', aba:'editais', agente:'Agente Leitor', etapas:['A','A','A','A','S','S','T'] },
+        { n:4, nome:'Formação de preços', aba:'propostas', agente:'Agente Preço', etapas:['A','A','A','S','T'] },
+        { n:5, nome:'Assessoria documental', aba:'documentos', agente:'Agente Cofre', etapas:['A','A','A','A','S'] },
+        { n:6, nome:'Gestão comercial', aba:'comercial', agente:'Agente Funil', etapas:['A','A','A','S','S','T'] },
+        { n:7, nome:'Execução contratual', aba:'contratos', agente:'Agente Contrato', etapas:['A','A','A','A','S','S','S','T'] }
+      ],
+      editais: [
+        { id:'ed1', orgao:'Prefeitura de Nova Serra / SC', objeto:'Merenda escolar: fornecimento de hortifrúti', modalidade:'Pregão Eletrônico', srp:true, meEpp:true, valor:680000, abertura:addDias(6), fase:'vai', decisao:'VAI', motivo:'Aderência 91. Fornecedores em SC/PR e atestado cobre 100% do volume.', scores:{obj:28,hab:25,log:18,fin:12,comp:8}, checklist:[{txt:'Objeto e lotes compatíveis',st:'ok'},{txt:'Habilitação jurídica e declarações',st:'ok'},{txt:'Certidões fiscais e trabalhista',st:'ok'},{txt:'Atestado técnico 50%',st:'ok'},{txt:'Balanço patrimonial e índices',st:'ok'},{txt:'Visita técnica dispensada',st:'ok'},{txt:'Garantia não exigida',st:'ok'},{txt:'Prazo entrega 5d úteis',st:'ok'},{txt:'Penalidades padrão',st:'ok'},{txt:'Pagamento até 30 dias',st:'ok'}], riscos:[] },
+        { id:'ed2', orgao:'Instituto Federal / PR', objeto:'Serviços continuados de suporte de TI e service desk', modalidade:'Concorrência Eletrônica', srp:false, meEpp:false, valor:2100000, abertura:addDias(14), fase:'analise', decisao:'Pendente', motivo:'', scores:{obj:26,hab:16,log:18,fin:12,comp:4}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Habilitação jurídica',st:'ok'},{txt:'Certidões fiscais',st:'ok'},{txt:'Atestado 50%: temos 40%',st:'at'},{txt:'Capital social mínimo 10%',st:'ok'},{txt:'Visita técnica obrigatória',st:'at'},{txt:'Garantia de 5%',st:'at'},{txt:'Início em 5 dias (apertado)',st:'at'},{txt:'Exigência ISO 27001 item 9.4',st:'no'},{txt:'Pagamento 30 dias',st:'ok'}], riscos:[{txt:'Exigência de ISO 27001 restringe competição: impugnar até '+prazoImpugnacao(addDias(14)),nivel:'alto'},{txt:'Multa de 20% por atraso, acima do usual.',nivel:'medio'}] },
+        { id:'ed3', orgao:'Prefeitura de Vale Alto / SP', objeto:'Limpeza, asseio e conservação predial', modalidade:'Pregão Eletrônico', srp:false, meEpp:false, valor:1240000, abertura:addDias(11), fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:25,hab:20,log:16,fin:13,comp:6}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico (conferir)',st:'at'},{txt:'Balanço patrimonial',st:'ok'}], riscos:[{txt:'Validar CCT vigente na planilha.',nivel:'medio'}] },
+        { id:'ed4', orgao:'Tribunal Regional / RS', objeto:'Manutenção preventiva e corretiva de ar-condicionado', modalidade:'Pregão Eletrônico', srp:false, meEpp:true, valor:420000, abertura:addDias(5), fase:'vai', decisao:'VAI', motivo:'Aderência 87. Órgão ótimo pagador.', scores:{obj:27,hab:22,log:18,fin:12,comp:8}, checklist:[{txt:'CREA/TRT e atestado ok',st:'ok'},{txt:'Certidões em dia',st:'ok'}], riscos:[] },
+        { id:'ed5', orgao:'Governo do Estado / BA', objeto:'Obra de pavimentação asfáltica', modalidade:'Concorrência', srp:false, meEpp:false, valor:3500000, abertura:addDias(20), fase:'descartados', decisao:'NÃO VAI', motivo:'Sem atestado compatível e fora da região logística.', scores:{obj:10,hab:5,log:5,fin:10,comp:2}, checklist:[], riscos:[] }
+      ],
+      fornecedores: [
+        { id:'f1', razao:'Hortifrúti Serra Verde Ltda', cnpj:'14.520.100/0001-10', seg:'Alimentação', ufs:'SC, PR', prazo:2, cndVal:addDias(90), pont:5, qual:4, status:'Aprovado' },
+        { id:'f2', razao:'Ceasa Norte Distribuidora', cnpj:'23.810.220/0001-44', seg:'Alimentação', ufs:'SC, PR, RS', prazo:1, cndVal:addDias(45), pont:4, qual:4, status:'Aprovado' },
+        { id:'f3', razao:'Frutas do Vale Atacado', cnpj:'31.902.450/0001-88', seg:'Alimentação', ufs:'SC', prazo:3, cndVal:addDias(10), pont:4, qual:3, status:'Em avaliação' },
+        { id:'f4', razao:'Clima Total Refrigeração', cnpj:'42.111.890/0001-22', seg:'Manutenção', ufs:'RS, SC', prazo:5, cndVal:addDias(120), pont:4, qual:5, status:'Aprovado' },
+        { id:'f5', razao:'Limpa Mais Distribuidora', cnpj:'55.309.770/0001-65', seg:'Limpeza', ufs:'SP', prazo:4, cndVal:addDias(-5), pont:2, qual:3, status:'Bloqueado' }
+      ],
+      cotacoes: [
+        { id:'cot1', editalId:'ed1', item:'Banana prata (kg)', qtd:18000, ofertas:[{fornecedorId:'f1',preco:3.70,frete:0.20,prazo:2},{fornecedorId:'f2',preco:3.90,frete:0.25,prazo:1},{fornecedorId:'f3',preco:4.10,frete:0.30,prazo:3}] },
+        { id:'cot2', editalId:'ed1', item:'Tomate selecionado (kg)', qtd:12500, ofertas:[{fornecedorId:'f1',preco:4.95,frete:0.25,prazo:2},{fornecedorId:'f2',preco:5.15,frete:0.25,prazo:1},{fornecedorId:'f3',preco:5.40,frete:0.30,prazo:3}] }
+      ],
+      propostas: [
+        { id:'pr1', editalId:'ed1', titulo:'Merenda escolar: hortifrúti · PE 041/2026', orgao:'Prefeitura de Nova Serra / SC', empresaId:'1', etapa:'Revisão', estimadoOrgao:680000, prazoPagDias:30, margemPlanejada:18,
+          itens:[{nome:'Banana prata (kg)',qtd:18000,custoUnit:3.90},{nome:'Tomate selecionado (kg)',qtd:12500,custoUnit:5.20},{nome:'Alface crespa (un.)',qtd:40000,custoUnit:1.80},{nome:'Batata inglesa (kg)',qtd:22000,custoUnit:4.10}],
+          docs:[{nome:'Proposta assinada',ok:true},{nome:'Planilha BDI',ok:true},{nome:'Declaração ME/EPP',ok:true},{nome:'Catálogo técnico',ok:false},{nome:'Atestado técnico',ok:true},{nome:'Certidões em dia',ok:true}] },
+        { id:'pr2', editalId:'ed4', titulo:'Manutenção ar-condicionado · PE 19/2026', orgao:'Tribunal Regional / RS', empresaId:'2', etapa:'Enviada', estimadoOrgao:420000, prazoPagDias:30, margemPlanejada:16,
+          itens:[{nome:'Manutenção preventiva (equip.)',qtd:240,custoUnit:450},{nome:'Peças e insumos (lote)',qtd:1,custoUnit:145000}],
+          docs:[{nome:'Proposta assinada',ok:true},{nome:'Planilha BDI',ok:true},{nome:'Declaração ME/EPP',ok:true},{nome:'Registro CREA',ok:true},{nome:'Atestado técnico',ok:true},{nome:'Certidões em dia',ok:true}] }
+      ],
+      documentos: [
+        { id:'d1', emp:'1', nome:'CND Federal (Receita/PGFN)', grupo:'Fiscal', emissao:addDias(-60), validade:addDias(120), obs:'Regular' },
+        { id:'d2', emp:'1', nome:'Certidão FGTS (CRF)', grupo:'Fiscal', emissao:addDias(-20), validade:addDias(10), obs:'Vence em <= 15d' },
+        { id:'d3', emp:'1', nome:'Certidão Trabalhista (CNDT)', grupo:'Trabalhista', emissao:addDias(-50), validade:addDias(130), obs:'Regular' },
+        { id:'d4', emp:'1', nome:'Certidão Municipal', grupo:'Fiscal', emissao:addDias(-95), validade:addDias(-4), obs:'Emitir nova guia' },
+        { id:'d5', emp:'1', nome:'Certidão de Falência', grupo:'Econômica', emissao:addDias(-15), validade:addDias(45), obs:'TJ estadual' },
+        { id:'d6', emp:'1', nome:'Balanço Patrimonial 2025', grupo:'Econômica', emissao:'2026-04-30', validade:'2027-04-30', obs:'ILC 2,4 · ILG 2,1' },
+        { id:'d7', emp:'1', nome:'Contrato Social Consolidado', grupo:'Jurídica', emissao:'2025-03-12', validade:'', obs:'Sem vencimento' },
+        { id:'d8', emp:'1', nome:'Atestado Técnico · Merenda Escolar', grupo:'Técnica', emissao:'2026-06-18', validade:'', obs:'Acervo: 65 ton/ano' },
+        { id:'d9', emp:'1', nome:'Cadastro SICAF', grupo:'Cadastros', emissao:addDias(-10), validade:addDias(170), obs:'Níveis I–VI ok' },
+        { id:'d10', emp:'2', nome:'CND Federal (Empresa 2)', grupo:'Fiscal', emissao:addDias(-30), validade:addDias(150), obs:'Regular' },
+        { id:'d11', emp:'3', nome:'Balanço Patrimonial (Empresa 3)', grupo:'Econômica', emissao:'2026-04-30', validade:'2027-04-30', obs:'Lucro Real' }
+      ],
+      historicoComercial: [
+        { id:'h1', orgao:'Prefeitura de Nova Serra / SC', objeto:'Gêneros alimentícios secos', nossoPreco:342000, precoVencedor:342000, vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Melhor cotação + ME/EPP', licao:'Cotar com 10d de antecedência garante 4% de margem extra.', desconto:-14 },
+        { id:'h2', orgao:'Prefeitura de Lagoa Clara / GO', objeto:'Material de escritório', nossoPreco:88150, precoVencedor:79400, vencedor:'Concorrente A', resultado:'Perdida', motivo:'Preço acima do vencedor', licao:'Só entrar com frete CIF direto do distribuidor.', desconto:-18 },
+        { id:'h3', orgao:'Câmara Municipal de Pinheiros / SP', objeto:'Equipamentos de áudio', nossoPreco:156000, precoVencedor:149000, vencedor:'Concorrente B', resultado:'Perdida', motivo:'Atestado insuficiente', licao:'Somar atestados antes da sessão.', desconto:-12 },
+        { id:'h4', orgao:'SAAE de Bela Vista / MS', objeto:'Produtos químicos ETA', nossoPreco:225000, precoVencedor:225000, vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Margem protegida no piso', licao:'Manter custo financeiro de 30d no BDI.', desconto:-11 },
+        { id:'h5', orgao:'Hospital Regional Sul / PR', objeto:'Higiene hospitalar', nossoPreco:410000, precoVencedor:365000, vencedor:'Concorrente C', resultado:'Perdida', motivo:'Preço acima do vencedor', licao:'Buscar fábrica direta neste segmento.', desconto:-22 },
+        { id:'h6', orgao:'Prefeitura de Porto Verde / SC', objeto:'Uniformes escolares', nossoPreco:198000, precoVencedor:185000, vencedor:'Concorrente A', resultado:'Perdida', motivo:'Inabilitação por documento', licao:'Alerta de 15d obrigatório.', desconto:-16 }
+      ],
+      orgaosStats: [
+        { orgao:'Prefeitura de Nova Serra / SC', editaisAno:14, ganhos:3, pag:'em dia' },
+        { orgao:'Tribunal Regional / RS', editaisAno:9, ganhos:2, pag:'em dia' },
+        { orgao:'SAAE de Bela Vista / MS', editaisAno:6, ganhos:1, pag:'atrasa 30 d' }
+      ],
+      contratos: [
+        { id:'c1', emp:'1', numero:'12/2026', tipo:'Ata SRP', orgao:'Prefeitura de Nova Serra / SC', objeto:'Gêneros alimentícios secos', valorTotal:342000, valorConsumido:285000, inicio:'2026-03-01', fim:addDias(42), reajuste:'IPCA' },
+        { id:'c2', emp:'1', numero:'31/2026', tipo:'Contrato', orgao:'Tribunal Regional / RS', objeto:'Manutenção predial preventiva', valorTotal:389900, valorConsumido:195000, inicio:'2026-04-15', fim:addDias(180), reajuste:'INPC' },
+        { id:'c3', emp:'2', numero:'07/2026', tipo:'Ata SRP', orgao:'SAAE de Bela Vista / MS', objeto:'Produtos químicos para ETA', valorTotal:225000, valorConsumido:192000, inicio:'2026-02-01', fim:addDias(35), reajuste:'IPCA' },
+        { id:'c4', emp:'3', numero:'44/2026', tipo:'Contrato', orgao:'Instituto Federal / PR', objeto:'Infraestrutura de rede e TI', valorTotal:1980000, valorConsumido:640000, inicio:'2026-06-01', fim:addDias(520), reajuste:'IGP-M' }
+      ],
+      faturas: [
+        { id:'fat1', emp:'1', nf:'NF 0142', cliente:'Prefeitura de Nova Serra / SC', contrato:'12/2026', valor:48200, custoReal:39100, emissao:addDias(-35), vencimento:addDias(-10), dataPag:addDias(-12), pago:true },
+        { id:'fat2', emp:'1', nf:'NF 0151', cliente:'Tribunal Regional / RS', contrato:'31/2026', valor:32490, custoReal:25900, emissao:addDias(-22), vencimento:addDias(-3), dataPag:'', pago:false },
+        { id:'fat3', emp:'2', nf:'NF 0158', cliente:'SAAE de Bela Vista / MS', contrato:'07/2026', valor:18750, custoReal:15100, emissao:addDias(-10), vencimento:addDias(20), dataPag:'', pago:false },
+        { id:'fat4', emp:'3', nf:'NF 0160', cliente:'Instituto Federal / PR', contrato:'44/2026', valor:61300, custoReal:49650, emissao:addDias(-40), vencimento:addDias(-15), dataPag:addDias(-14), pago:true }
+      ]
+    };
+  }
+
+  let STATE;
+  try { STATE = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {}); }
+  catch { STATE = defaultState(); }
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); } catch {}
+    syncArquiteto();
+  }
+
+  const UI = { editalSelId:STATE.editais[0]?.id||null, cotSelId:STATE.cotacoes[0]?.id||null, propSelId:STATE.propostas[0]?.id||null, docEmp:'1', contEmp:'1', finEmp:'', searchCache:[], searchSent:new Set(), lanceSimulado:'' };
+  const getAliquota = empId => empId === '1' ? (+STATE.config.aliq1||6) : empId === '2' ? (+STATE.config.aliq2||11.33) : (+STATE.config.aliq3||14.5);
+
+  function calcPrecoProposta(prop) {
+    const cfg = STATE.config;
+    const custoTotal = (prop.itens || []).reduce((s, it) => s + (+it.qtd || 0) * (+it.custoUnit || 0), 0);
+    const aliq = getAliquota(prop.empresaId);
+    const custoFin = (+cfg.custoCapitalMes || 0) * ((+prop.prazoPagDias || 30) / 30);
+    const adm = +cfg.despesasAdm || 0;
+    const mPlan = +prop.margemPlanejada || 15;
+    const mMin = +cfg.margemMinima || 12;
+    const sPlan = (aliq + custoFin + adm + mPlan) / 100;
+    const sMin = (aliq + custoFin + adm + mMin) / 100;
+    const fatorPlan = sPlan < 0.9 ? 1 / (1 - sPlan) : 2.5;
+    const fatorMin = sMin < 0.9 ? 1 / (1 - sMin) : 2.2;
+    return { custoTotal, aliq, custoFin, adm, bdiPct:(fatorPlan-1)*100, precoTotal:custoTotal*fatorPlan, pisoMinimo:custoTotal*fatorMin };
+  }
+
+  function syncArquiteto() {
+    const f = $('#frame-arquiteto'); if (!f?.contentWindow) return;
+    f.contentWindow.postMessage({
+      type:'IMPERIUM_SYNC',
+      payload:{
+        fases:{
+          prospeccao:UI.searchCache.length||3,
+          triagem:STATE.editais.filter(e=>e.fase==='triagem').length,
+          analise:STATE.editais.filter(e=>e.fase==='analise').length,
+          vai:STATE.editais.filter(e=>e.fase==='vai').length,
+          proposta:STATE.propostas.filter(p=>!['Disputa','Resultado'].includes(p.etapa)).length,
+          disputa:STATE.propostas.filter(p=>p.etapa==='Disputa').length
+        },
+        contratos:STATE.contratos.filter(c=>c.fim>=hojeISO()).length,
+        faturas:STATE.faturas.filter(x=>!x.pago).length,
+        config:STATE.config
+      }
+    }, '*');
+  }
+
+  // Inicializa iframe 3D do Arquiteto
+  const arqFrame = $('#frame-arquiteto');
+  arqFrame.srcdoc = $('#tpl-arquiteto').textContent.replace(/<\\\/script>/g, '</script>');
+  arqFrame.onload = () => setTimeout(syncArquiteto, 800);
+
+  // Navegação
+  const bts = $$('nav.tabs button');
+  let abaAtual = 'arquiteto';
+  function abrirAba(k) {
+    const b = bts.find(x => x.dataset.aba === k) || bts[0];
+    abaAtual = b.dataset.aba;
+    bts.forEach(x => x.classList.toggle('on', x === b));
+    $$('.aba').forEach(s => s.classList.toggle('on', s.id === 'aba-' + abaAtual));
+    $('#rota').textContent = abaAtual;
+    history.replaceState(null, '', '#' + abaAtual);
+    renderAba(abaAtual);
+  }
+  bts.forEach(b => b.onclick = () => abrirAba(b.dataset.aba));
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && /^[0-9]$/.test(e.key)) {
+      e.preventDefault(); const idx = e.key === '0' ? 9 : +e.key - 1; if (bts[idx]) abrirAba(bts[idx].dataset.aba);
+    }
+  });
+
+  function renderAba(id) {
+    if (id === 'arquiteto') syncArquiteto();
+    else if (id === 'empresa') renderEmpresa();
+    else if (id === 'search') renderSearch();
+    else if (id === 'editais') renderEditais();
+    else if (id === 'fornecedores') renderFornecedores();
+    else if (id === 'propostas') renderPropostas();
+    else if (id === 'documentos') renderDocumentos();
+    else if (id === 'comercial') renderComercial();
+    else if (id === 'contratos') renderContratos();
+    else if (id === 'financeiro') renderFinanceiro();
+  }
+
+  // Modal Regras do Arquiteto
+  function abrirModalRegras() {
+    const f = $('#form-regras');
+    Object.entries(STATE.config).forEach(([k, v]) => { if (f[k]) f[k].value = v; });
+    $('#modal-regras').classList.add('on');
+  }
+  $('#btnAbrirRegras').onclick = abrirModalRegras;
+  $('#btnFecharRegras').onclick = $('#btnCancelarRegras').onclick = () => $('#modal-regras').classList.remove('on');
+  $('#form-regras').onsubmit = e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    Object.keys(d).forEach(k => STATE.config[k] = +d[k]);
+    saveState(); $('#modal-regras').classList.remove('on');
+    toast('Regras do Arquiteto atualizadas em todo o sistema!');
+    renderAba(abaAtual);
+  };
+  $('#btnExportarTudo').onclick = () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(STATE, null, 2)], { type:'application/json' }));
+    a.download = `imperium-backup-${hojeISO()}.json`; a.click();
+    toast('Backup JSON exportado.');
+  };
+  $('#btnResetDemo').onclick = () => {
+    if (!confirm('Restaurar todos os dados iniciais de demonstração?')) return;
+    STATE = defaultState(); saveState(); toast('Dados de demonstração restaurados.'); renderAba(abaAtual);
+  };
+
+  // ── ABA 2 · EMPRESA ──
+  function renderEmpresa() {
+    const root = $('#view-empresa');
+    let tot = 0, ag = 0, soc = 0, arq = 0;
+    STATE.frentes.forEach(f => f.etapas.forEach(e => { tot++; if (e==='A') ag++; else if (e==='S') soc++; else arq++; }));
+    const aut = Math.round((ag / tot) * 100);
+    root.innerHTML = `
+      <div class="topo">
+        <div><span class="frente">VISÃO GERAL · GOVERNANÇA</span><h1>EMPRESA AUTOSSUFICIENTE</h1>
+        <p class="sub">As 7 frentes como linhas de produção: o Arquiteto define regras, os agentes automatizam e o Sócio opera a disputa.</p></div>
+        <span class="badge-modo">AUTONOMIA ATUAL: ${aut}%</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Etapas no ciclo</small><b>${tot}</b></div>
+        <div class="kpi"><small>Feitas por agentes</small><b style="color:var(--teal)">${ag}</b></div>
+        <div class="kpi"><small>Operação (Sócio)</small><b style="color:var(--cy)">${soc}</b></div>
+        <div class="kpi"><small>Calibragem (Arquiteto)</small><b style="color:var(--am)">${arq}</b></div>
+        <div class="kpi"><small>Autonomia</small><b style="color:var(--teal)">${aut}%</b></div>
+      </div>
+      <h2>O CICLO PONTA A PONTA (CLIQUE PARA NAVEGAR)</h2>
+      <div class="ciclo">
+        <div class="passo" data-go="search"><span class="n">1</span><b>ACHAR</b><span>PNCP & aderência</span></div>
+        <div class="passo" data-go="editais"><span class="n">2</span><b>DECIDIR</b><span>VAI / NÃO VAI</span></div>
+        <div class="passo" data-go="fornecedores"><span class="n">3</span><b>COTAR</b><span>mín. 3 cotações</span></div>
+        <div class="passo" data-go="propostas"><span class="n">4</span><b>PRECIFICAR</b><span>BDI e piso</span></div>
+        <div class="passo" data-go="documentos"><span class="n">5</span><b>HABILITAR</b><span>cofre CNPJ</span></div>
+        <div class="passo" data-go="contratos"><span class="n">6</span><b>EXECUTAR</b><span>entregar e faturar</span></div>
+        <div class="passo" data-go="comercial"><span class="n">7</span><b>APRENDER</b><span>preço e lição</span></div>
+      </div>
+      <div class="g21">
+        <div class="caixa">
+          <h2>LINHAS DE PRODUÇÃO · QUEM FAZ CADA ETAPA</h2>
+          <div class="linha-f mini" style="border-bottom:1px solid var(--borda)"><span>#</span><span>FRENTE</span><span>AUTONOMIA</span><span>ETAPAS</span><span>PROGRESSO</span><span></span></div>
+          ${STATE.frentes.map(f => {
+            const p = Math.round((f.etapas.filter(x=>x==='A').length / f.etapas.length)*100);
+            const nos = f.etapas.map(x => `<span class="no ${x==='A'?'n-ag':x==='S'?'n-soc':'n-arq'}">${x}</span>`).join('');
+            return `<div class="linha-f"><span style="color:var(--teal);font-weight:600">${f.n}</span><span><b>${esc(f.nome)}</b><br><span class="mini">${esc(f.agente)}</span></span><span>${p}%</span><div class="nos">${nos}</div><div class="auto"><i style="width:${p}%"></i></div><button class="leve sm" data-go="${f.aba}">Abrir →</button></div>`;
+          }).join('')}
+          <p class="mini" style="margin:10px 0 0;display:flex;gap:8px;flex-wrap:wrap"><span class="quem q-ag">A · Agente IA</span><span class="quem q-soc">S · Sócio</span><span class="quem q-arq">T · Arquiteto (Thiago)</span></p>
+        </div>
+        <div>
+          <div class="caixa" style="text-align:center"><h2>DEPENDÊNCIA HUMANA</h2><div class="big">${soc+arq}</div><p class="mini">de ${tot} etapas dependem de vocês · Meta: 10</p></div>
+          <div class="caixa"><h2>REGRAS DO ARQUITETO <button class="leve sm" id="empEditRegras">Editar</button></h2>
+            <div class="mini" style="line-height:1.9">• Margem mínima travada: <b style="color:var(--teal)">${STATE.config.margemMinima}%</b><br>• Corte aderência: <b style="color:var(--cy)">&ge; ${STATE.config.corteAderencia}</b><br>• Adm: <b>${STATE.config.despesasAdm}%</b> · Capital: <b>${STATE.config.custoCapitalMes}%/mês</b><br>• Meta mensal: <b class="num">${brl(STATE.config.metaMensal)}</b></div>
+          </div>
+        </div>
+      </div>
+      <h2>ESTRUTURA MULTI-CNPJ & TETO ME/EPP (LC 123/2006)</h2>
+      <div class="g3">
+        ${STATE.empresas.map(emp => {
+          const vcs = STATE.contratos.filter(c=>c.emp===emp.id && c.fim>=hojeISO());
+          const valC = vcs.reduce((s,c)=>s+c.valorTotal,0);
+          const pct = emp.teto ? Math.min(100, Math.round((emp.fatAnual/emp.teto)*100)) : 0;
+          return `<div class="caixa" style="margin-bottom:0">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:var(--cy)">${esc(emp.nome)}</b><span class="tag ${emp.enq==='Normal'?'t-dim':'t-ok'}">${esc(emp.enq)} · ${esc(emp.regime)}</span></div>
+            <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${getAliquota(emp.id)}%</b></div>
+            <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span>Contratos ativos (${vcs.length})</span><b class="num">${brl(valC)}</b></div>
+            ${emp.teto ? `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--dim)"><span>Teto R$ 4,8 mi</span><b class="num" style="color:${pct>=80?'var(--am)':'var(--teal)'}">${pct}% (${brl(emp.fatAnual)})</b></div><div class="auto" style="margin-top:4px"><i style="width:${pct}%;background:${pct>=80?'var(--am)':'var(--teal)'}"></i></div>` : `<div class="mini" style="margin-top:8px">Faturamento anual: <b class="num">${brl(emp.fatAnual)}</b></div>`}
+          </div>`;
+        }).join('')}
+      </div>`;
+    $$('[data-go]', root).forEach(el => el.onclick = () => abrirAba(el.dataset.go));
+    $('#empEditRegras', root).onclick = abrirModalRegras;
+  }
+
+  // ── ABA 3 · SEARCH (PNCP REAL) ──
+  const SEARCH_EXEMPLOS = [
+    { pncpId:'ex-1', orgao:'PREFEITURA DE VALE ALTO', municipio:'Vale Alto', uf:'SP', objeto:'Contratação de empresa para limpeza, asseio e conservação predial', modalidade:'Pregão - Eletrônico', srp:false, meEpp:false, valor:1240000, abertura:addDias(11)+'T09:00:00', link:'#', aderencia:84 },
+    { pncpId:'ex-2', orgao:'INSTITUTO FEDERAL DO PARANÁ', municipio:'Curitiba', uf:'PR', objeto:'Serviços continuados de suporte de TI e service desk', modalidade:'Concorrência - Eletrônica', srp:false, meEpp:false, valor:2100000, abertura:addDias(14)+'T10:00:00', link:'#', aderencia:76 },
+    { pncpId:'ex-3', orgao:'SAAE DE BELA VISTA', municipio:'Bela Vista', uf:'MS', objeto:'Registro de preços para produtos químicos de tratamento de água', modalidade:'Pregão - Eletrônico', srp:true, meEpp:true, valor:540000, abertura:addDias(8)+'T08:30:00', link:'#', aderencia:79 }
+  ];
+  if (!UI.searchCache.length) UI.searchCache = [...SEARCH_EXEMPLOS];
+  function calcAdPNCP(it, q) {
+    let sc = 52;
+    if (q && norm(it.objeto).includes(norm(q))) sc += 18;
+    if (it.srp) sc += 8; if (it.meEpp) sc += 10;
+    if ((it.valor||0) >= 80000 && (it.valor||0) <= 2500000) sc += 7;
+    if (['SC','PR','RS','SP','MG','MS'].includes(it.uf)) sc += 5;
+    return Math.min(98, sc);
+  }
+  function renderSearch() {
+    const root = $('#view-search');
+    const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+    const corte = +STATE.config.corteAderencia || 70, itens = UI.searchCache;
+    const ja = id => UI.searchSent.has(id) || STATE.editais.some(e => e.pncpId === id);
+    root.innerHTML = `
+      <div class="topo">
+        <div><span class="frente">FRENTE 1 · OPORTUNIDADES</span><h1>SEARCH · EDITAIS (PNCP)</h1>
+        <p class="sub">Editais com proposta aberta na API oficial do PNCP (www.pncp.gov.br), pontuados por aderência.</p></div>
+        <span class="badge-modo">API PNCP OFICIAL</span>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>Listados</small><b>${itens.length}</b></div>
+        <div class="kpi"><small>Aderência &ge; ${corte}</small><b style="color:var(--teal)">${itens.filter(x=>x.aderencia>=corte).length}</b></div>
+        <div class="kpi"><small>ME/EPP ou SRP</small><b style="color:var(--cy)">${itens.filter(x=>x.meEpp||x.srp).length}</b></div>
+        <div class="kpi"><small>No funil Editais</small><b style="color:var(--am)">${STATE.editais.length}</b></div>
+      </div>
+      <form class="caixa filtros" id="f-search">
+        <label>Palavra-chave<input name="q" placeholder="limpeza, TI, alimentos"></label>
+        <label>UF<select name="uf"><option value="">Todos</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
+        <label>Modalidade<select name="mod"><option value="">Todas</option><option value="6">Pregão eletrônico</option><option value="4">Concorrência eletrônica</option><option value="8">Dispensa</option><option value="12">Credenciamento</option></select></label>
+        <label>Esfera<select name="esfera"><option value="">Todas</option><option value="M">Municipal</option><option value="E">Estadual</option><option value="F">Federal</option></select></label>
+        <label>SRP<select name="srp"><option value="">Tanto faz</option><option value="1">Só SRP</option><option value="0">Sem SRP</option></select></label>
+        <label>Propostas até<input name="ate" type="date" value="${addDias(30)}" required></label>
+        <label>Valor mín. (R$)<input name="vmin" type="number" min="0" step="5000"></label>
+        <label>Valor máx. (R$)<input name="vmax" type="number" min="0" step="5000"></label>
+        <label class="inline" style="padding-bottom:6px"><input type="checkbox" name="me">Só ME/EPP/SRP</label>
+        <button type="submit">Buscar no PNCP</button>
+        <div class="segs" style="grid-column:1/-1">Segmentos: ${['limpeza','TI','obras','saúde','alimentação','veículos','combustível','material de escritório','uniformes','segurança'].map(s=>`<span data-s="${s}">${s}</span>`).join('')}</div>
+      </form>
+      <div class="caixa">
+        <div class="mini" id="sr-status" style="margin-bottom:10px">Clique em <b>Buscar no PNCP</b> para consultar editais reais ao vivo ou envie os exemplos abaixo para testar o fluxo.</div>
+        <table><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Estimado</th><th>Proposta até</th><th>Aderência</th><th>Ações</th></tr></thead>
+        <tbody>${itens.map((c,i) => `<tr>
+          <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.municipio)} / ${esc(c.uf)}</span></td>
+          <td>${esc(c.objeto)} ${c.srp?'<span class="tag t-cy">SRP</span>':''} ${c.meEpp?'<span class="tag t-ok">ME/EPP</span>':''}</td>
+          <td>${esc(c.modalidade)}</td><td class="num">${brl(c.valor)}</td>
+          <td class="num">${c.abertura ? new Date(c.abertura).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}) : '—'}</td>
+          <td><span class="tag ${c.aderencia>=corte?'t-ok':c.aderencia>=55?'t-am':'t-rs'}">${c.aderencia}/100</span></td>
+          <td class="num" style="display:flex;gap:5px">${c.link&&c.link!=='#'?`<a href="${esc(c.link)}" target="_blank"><button type="button" class="leve sm">PNCP ↗</button></a>`:''}<button type="button" class="${ja(c.pncpId)?'leve':'ok'} sm" data-enviar="${i}" ${ja(c.pncpId)?'disabled':''}>${ja(c.pncpId)?'Enviado ✓':'+ Editais'}</button></td>
+        </tr>`).join('')}</tbody></table>
+      </div>`;
+    $$('.segs span', root).forEach(sp => sp.onclick = () => { $('[name=q]', root).value = sp.dataset.s; $$('.segs span', root).forEach(x=>x.classList.toggle('on',x===sp)); });
+    root.onclick = e => {
+      const b = e.target.closest('[data-enviar]'); if (!b) return;
+      const c = UI.searchCache[+b.dataset.enviar]; if (!c) return;
+      const novo = { id:uid('ed'), pncpId:c.pncpId, orgao:`${c.orgao} / ${c.uf}`, objeto:c.objeto, modalidade:c.modalidade, srp:!!c.srp, meEpp:!!c.meEpp, valor:+c.valor||0, abertura:(c.abertura||addDias(10)).slice(0,10), fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:Math.round(c.aderencia*.3),hab:Math.round(c.aderencia*.25),log:Math.round(c.aderencia*.2),fin:Math.round(c.aderencia*.15),comp:Math.round(c.aderencia*.1)}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico',st:'at'},{txt:'Balanço e índices',st:'ok'}], riscos:[] };
+      STATE.editais.unshift(novo); UI.searchSent.add(c.pncpId); UI.editalSelId = novo.id; saveState();
+      toast('Edital enviado para Triagem na aba Editais!'); renderSearch();
+    };
+    $('#f-search', root).onsubmit = async e => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target)), onlyMe = !!$('[name=me]', root).checked, st = $('#sr-status', root);
+      const ate = fd.ate.replaceAll('-', ''), API = 'https://www.pncp.gov.br/api/consulta/v1/contratacoes/proposta', achados = [];
+      let totP = 1;
+      for (let pag = 1; pag <= 4 && pag <= totP; pag++) {
+        st.textContent = `Buscando no PNCP… página ${pag}…`;
+        const p = new URLSearchParams({ dataFinal:ate, pagina:pag, tamanhoPagina:50 });
+        if (fd.uf) p.set('uf', fd.uf); if (fd.mod) p.set('codigoModalidadeContratacao', fd.mod);
+        try {
+          const r = await fetch(`${API}?${p}`); if (r.status === 204) break; if (!r.ok) throw new Error('HTTP '+r.status);
+          const d = await r.json(); totP = d.totalPaginas || 1;
+          for (const c of (d.data||[])) {
+            const v = c.valorTotalEstimado ?? 0, o = c.orgaoEntidade||{}, u = c.unidadeOrgao||{};
+            const meF = !!c.srp || /me\/epp|exclusiv/i.test(c.objetoCompra||'');
+            if ((!fd.q || norm(c.objetoCompra+' '+o.razaoSocial).includes(norm(fd.q))) && (!fd.srp || String(+!!c.srp)===fd.srp) && (!fd.esfera || o.esferaId===fd.esfera) && (!fd.vmin || v>=+fd.vmin) && (!fd.vmax || v<=+fd.vmax) && (!onlyMe || meF)) {
+              const obj = { pncpId:`${o.cnpj}-${c.anoCompra}-${c.sequencialCompra}`, orgao:o.razaoSocial||'Órgão', municipio:u.municipioNome||'', uf:u.ufSigla||'', objeto:c.objetoCompra||'', modalidade:c.modalidadeNome||'Pregão', srp:!!c.srp, meEpp:meF, valor:v, abertura:c.dataEncerramentoProposta||'', link:`https://www.pncp.gov.br/app/editais/${o.cnpj}/${c.anoCompra}/${c.sequencialCompra}` };
+              obj.aderencia = calcAdPNCP(obj, fd.q); achados.push(obj);
+            }
+          }
+        } catch (err) { st.textContent = `Erro ao consultar PNCP (${err.message}).`; return; }
+      }
+      UI.searchCache = achados.sort((a,b)=>b.aderencia-a.aderencia); renderSearch();
+      $('#sr-status', $('#view-search')).textContent = `${achados.length} edital(is) encontrado(s) no PNCP.`; syncArquiteto();
+    };
+  }
+
+  // ── ABA 4 · EDITAIS (KANBAN + AUDITORIA + VAI/NÃO VAI) ──
+  const scoreTotal = ed => ['obj','hab','log','fin','comp'].reduce((s,k)=>s+(+(ed.scores?.[k])||0),0);
+  function renderEditais() {
+    const root = $('#view-editais'), eds = STATE.editais, corte = +STATE.config.corteAderencia || 70;
+    const cols = { triagem:eds.filter(e=>e.fase==='triagem'), analise:eds.filter(e=>e.fase==='analise'), vai:eds.filter(e=>e.fase==='vai'), descartados:eds.filter(e=>e.fase==='descartados') };
+    if (!eds.find(e=>e.id===UI.editalSelId)) UI.editalSelId = eds[0]?.id || null;
+    const sel = eds.find(e=>e.id===UI.editalSelId);
+    const card = e => {
+      const sc = scoreTotal(e), cor = sc>=corte?'var(--teal)':sc>=55?'var(--am)':'var(--rose)';
+      return `<div class="card ${e.id===UI.editalSelId?'on':''}" data-sel-ed="${e.id}">
+        <div class="org">${esc(e.orgao)}</div><div class="obj">${esc(e.objeto)}</div>
+        <div class="linha"><span>Estimado</span><b>${brl(e.valor)}</b></div>
+        <div class="linha"><span>Abertura</span><b>${dtBR(e.abertura)}</b></div>
+        <div class="linha" style="margin-top:4px"><span>Aderência</span><b style="color:${cor}">${sc}/100</b></div>
+        ${e.decisao&&e.decisao!=='Pendente'?`<div style="margin-top:6px"><span class="tag ${e.decisao==='VAI'?'t-ok':e.decisao==='NÃO VAI'?'t-rs':'t-am'}">${esc(e.decisao)}</span></div>`:''}
+        <div class="barra"><i style="width:${sc}%;background:${cor}"></i></div>
+      </div>`;
+    };
+    const ficha = sel ? (() => {
+      const sc = scoreTotal(sel), s = sel.scores||{}, ic = {ok:'✓',at:'!',no:'✕'};
+      return `<div class="caixa" style="margin-top:16px;border-color:var(--bordahi)">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <div><span class="frente">AUDITORIA DO EDITAL</span><h2 style="font-size:15px;margin:2px 0">${esc(sel.objeto)}</h2>
+          <div class="mini">${esc(sel.orgao)} · ${esc(sel.modalidade)} · Abertura: <b>${dtBR(sel.abertura)}</b> · Impugnação até (3d úteis): <b style="color:var(--am)">${prazoImpugnacao(sel.abertura)}</b></div></div>
+          <div style="display:flex;gap:8px;align-items:center"><span class="tag ${sc>=corte?'t-ok':'t-rs'}" style="font-size:13px;padding:4px 10px">Aderência ${sc}/100</span><button class="leve sm" data-del-ed="${sel.id}">✕</button></div>
+        </div>
+        <div class="g21">
+          <div>
+            <h2>CHECKLIST DO EDITAL (CLIQUE P/ ALTERNAR)</h2>
+            <ul class="chk">${(sel.checklist||[]).map((c,i)=>`<li data-chk="${i}"><span class="i ${c.st}">${ic[c.st]||'✓'}</span><span>${esc(c.txt)}</span><span class="mini" style="margin-left:auto">${c.st==='ok'?'OK':c.st==='at'?'Atenção':'Impeditivo'}</span></li>`).join('')||'<li class="mini">Sem itens.</li>'}</ul>
+            <form id="f-add-chk" style="display:flex;gap:8px;margin-top:8px"><input name="txt" placeholder="+ Novo item do edital..." required style="flex:1"><button class="leve sm">Adicionar</button></form>
+          </div>
+          <div>
+            <h2>ADERÊNCIA PONDERADA (0–100)</h2>
+            <div class="caixa" style="padding:10px;margin-bottom:12px">
+              <label>Objeto (0–30): <b>${s.obj||0}</b><input type="range" min="0" max="30" data-sc="obj" value="${s.obj||0}"></label>
+              <label>Habilitação (0–25): <b>${s.hab||0}</b><input type="range" min="0" max="25" data-sc="hab" value="${s.hab||0}"></label>
+              <label>Logística (0–20): <b>${s.log||0}</b><input type="range" min="0" max="20" data-sc="log" value="${s.log||0}"></label>
+              <label>Financeiro (0–15): <b>${s.fin||0}</b><input type="range" min="0" max="15" data-sc="fin" value="${s.fin||0}"></label>
+              <label>ME/EPP/SRP (0–10): <b>${s.comp||0}</b><input type="range" min="0" max="10" data-sc="comp" value="${s.comp||0}"></label>
+            </div>
+            <h2>RISCOS IDENTIFICADOS</h2>
+            ${(sel.riscos||[]).map((r,i)=>`<div class="risco ${r.nivel==='medio'?'m':''}"><span>${esc(r.txt)}</span><button class="x" data-del-r="${i}">✕</button></div>`).join('')||'<div class="mini" style="margin-bottom:8px">Nenhum risco registrado.</div>'}
+            <form id="f-add-risco" style="display:flex;gap:6px"><input name="txt" placeholder="Risco..." required style="flex:1"><select name="nivel"><option value="alto">Alto</option><option value="medio">Médio</option></select><button class="leve sm">+</button></form>
+          </div>
+        </div>
+        <div class="caixa" style="margin:14px 0 0;background:rgba(2,10,18,.65)">
+          <h2>PROTOCOLO DE DECISÃO DO SÓCIO</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
+            <label style="flex:1;min-width:220px">Motivo obrigatório<input id="ed-motivo" value="${esc(sel.motivo||'')}" placeholder="Ex.: Aderência >= 70, atestado validado e margem ok"></label>
+            <button type="button" class="ok" data-dec="VAI">✓ VAI</button>
+            <button type="button" class="alerta" data-dec="VAI COM IMPUGNAÇÃO">! VAI C/ IMPUGNAÇÃO</button>
+            <button type="button" class="perigo" data-dec="NÃO VAI">✕ NÃO VAI</button>
+            <button type="button" id="btnCriarProp" style="margin-left:auto">→ Montar Proposta</button>
+          </div>
+        </div>
+      </div>`;
+    })() : '';
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 3 · ANÁLISE & DECISÃO</span><h1>EDITAIS</h1><p class="sub">Da triagem à decisão formal (VAI / NÃO VAI / VAI COM IMPUGNAÇÃO) com motivo registrado.</p></div><button id="btnNovoEd">+ Novo Edital Manual</button></div>
+      <form id="f-novo-ed" class="caixa filtros" style="display:none">
+        <label>Órgão / UF<input name="orgao" required placeholder="Prefeitura de ..."></label>
+        <label>Objeto<input name="objeto" required></label>
+        <label>Modalidade<select name="modalidade"><option>Pregão Eletrônico</option><option>Concorrência Eletrônica</option><option>Dispensa Eletrônica</option></select></label>
+        <label>Valor (R$)<input name="valor" type="number" min="0" required></label>
+        <label>Abertura<input name="abertura" type="date" value="${addDias(10)}" required></label>
+        <button class="ok">Salvar em Triagem</button>
+      </form>
+      <div class="kpis">
+        <div class="kpi"><small>Triagem</small><b>${cols.triagem.length}</b></div>
+        <div class="kpi"><small>Em análise</small><b>${cols.analise.length}</b></div>
+        <div class="kpi"><small>Vai participar</small><b style="color:var(--teal)">${cols.vai.length}</b></div>
+        <div class="kpi"><small>Com impugnação</small><b style="color:var(--am)">${eds.filter(e=>e.decisao==='VAI COM IMPUGNAÇÃO').length}</b></div>
+        <div class="kpi"><small>Valor em jogo</small><b>${brl([...cols.analise,...cols.vai].reduce((s,e)=>s+(+e.valor||0),0))}</b></div>
+      </div>
+      <div class="quadro">
+        <div class="col"><h3>TRIAGEM <b>${cols.triagem.length}</b></h3>${cols.triagem.map(card).join('')||'<div class="vazio">—</div>'}</div>
+        <div class="col"><h3>EM ANÁLISE <b>${cols.analise.length}</b></h3>${cols.analise.map(card).join('')||'<div class="vazio">—</div>'}</div>
+        <div class="col"><h3>VAI PARTICIPAR <b>${cols.vai.length}</b></h3>${cols.vai.map(card).join('')||'<div class="vazio">—</div>'}</div>
+        <div class="col"><h3>DESCARTADOS <b>${cols.descartados.length}</b></h3>${cols.descartados.map(card).join('')||'<div class="vazio">—</div>'}</div>
+      </div>${ficha}`;
+
+    $('#btnNovoEd', root).onclick = () => { const f=$('#f-novo-ed',root); f.style.display = f.style.display==='none'?'grid':'none'; };
+    $('#f-novo-ed', root).onsubmit = e => {
+      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+      const n = { id:uid('ed'), orgao:d.orgao, objeto:d.objeto, modalidade:d.modalidade, valor:+d.valor, abertura:d.abertura, fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:22,hab:18,log:15,fin:10,comp:6}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico',st:'at'}], riscos:[] };
+      STATE.editais.unshift(n); UI.editalSelId = n.id; saveState(); toast('Edital adicionado.'); renderEditais();
+    };
+    $$('[data-sel-ed]', root).forEach(c => c.onclick = () => { UI.editalSelId = c.dataset.selEd; renderEditais(); });
+    if (!sel) return;
+    $$('[data-chk]', root).forEach(li => li.onclick = () => { const it = sel.checklist[+li.dataset.chk]; it.st = it.st==='ok'?'at':it.st==='at'?'no':'ok'; if (sel.fase==='triagem') sel.fase='analise'; saveState(); renderEditais(); });
+    $$('[data-sc]', root).forEach(r => r.onchange = () => { sel.scores[r.dataset.sc]=+r.value; if (sel.fase==='triagem') sel.fase='analise'; saveState(); renderEditais(); });
+    $('#f-add-chk', root).onsubmit = e => { e.preventDefault(); sel.checklist.push({txt:e.target.txt.value.trim(),st:'at'}); saveState(); renderEditais(); };
+    $('#f-add-risco', root).onsubmit = e => { e.preventDefault(); sel.riscos.push({txt:e.target.txt.value.trim(),nivel:e.target.nivel.value}); saveState(); renderEditais(); };
+    $$('[data-del-r]', root).forEach(b => b.onclick = () => { sel.riscos.splice(+b.dataset.delR,1); saveState(); renderEditais(); });
+    $('[data-del-ed]', root).onclick = () => { if(!confirm('Remover edital?'))return; STATE.editais = STATE.editais.filter(x=>x.id!==sel.id); UI.editalSelId=STATE.editais[0]?.id||null; saveState(); renderEditais(); };
+    $$('[data-dec]', root).forEach(b => b.onclick = () => {
+      const m = $('#ed-motivo', root).value.trim(); if (!m) { toast('Registre o motivo obrigatório.'); return; }
+      sel.decisao = b.dataset.dec; sel.motivo = m; sel.fase = sel.decisao==='NÃO VAI'?'descartados':'vai'; saveState(); toast('Decisão salva: '+sel.decisao); renderEditais();
+    });
+    $('#btnCriarProp', root).onclick = () => {
+      let pr = STATE.propostas.find(p => p.editalId === sel.id);
+      if (!pr) {
+        pr = { id:uid('pr'), editalId:sel.id, titulo:sel.objeto.slice(0,46), orgao:sel.orgao, empresaId:'1', etapa:'Rascunho', estimadoOrgao:sel.valor, prazoPagDias:30, margemPlanejada:16, itens:[{nome:'Item principal',qtd:1,custoUnit:Math.round((sel.valor||100000)*0.65)}], docs:[{nome:'Proposta assinada',ok:false},{nome:'Planilha BDI',ok:false},{nome:'Declaração ME/EPP',ok:true},{nome:'Certidões em dia',ok:true}] };
+        STATE.propostas.unshift(pr); saveState(); toast('Proposta criada!');
+      }
+      UI.propSelId = pr.id; abrirAba('propostas');
+    };
+  }
+
+  // ── ABA 5 · FORNECEDORES (CADASTRO + COTAÇÃO MÍN 3) ──
+  function renderFornecedores() {
+    const root = $('#view-fornecedores'), fs = STATE.fornecedores;
+    if (!STATE.cotacoes.find(c=>c.id===UI.cotSelId)) UI.cotSelId = STATE.cotacoes[0]?.id||null;
+    const cot = STATE.cotacoes.find(c=>c.id===UI.cotSelId);
+    const pct3 = STATE.cotacoes.length ? Math.round((STATE.cotacoes.filter(c=>c.ofertas.length>=3).length / STATE.cotacoes.length)*100) : 0;
+    const nomeF = id => fs.find(f=>f.id===id)?.razao || 'Fornecedor';
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 2 · FORNECEDORES</span><h1>FORNECEDORES & COTAÇÕES</h1><p class="sub">Qualificação de fornecedores e cotação comparada (mínimo 3 ofertas por item) antes da disputa.</p></div><button id="btnNForn">+ Novo Fornecedor</button></div>
+      <div class="kpis">
+        <div class="kpi"><small>Fornecedores</small><b>${fs.length}</b></div>
+        <div class="kpi"><small>Aprovados</small><b style="color:var(--teal)">${fs.filter(f=>f.status==='Aprovado').length}</b></div>
+        <div class="kpi"><small>CND vencendo (&le;15d)</small><b style="color:var(--am)">${fs.filter(f=>f.cndVal<=addDias(15)).length}</b></div>
+        <div class="kpi"><small>Itens c/ 3+ cotações</small><b style="color:${pct3===100?'var(--teal)':'var(--am)'}">${pct3}%</b></div>
+      </div>
+      <form id="f-nforn" class="caixa filtros" style="display:none">
+        <label>Razão Social<input name="razao" required></label><label>CNPJ<input name="cnpj" required></label>
+        <label>Segmento<input name="seg" required></label><label>UFs<input name="ufs" required></label>
+        <label>Prazo (d)<input name="prazo" type="number" min="1" value="5"></label><label>Validade CND<input name="cndVal" type="date" value="${addDias(60)}"></label>
+        <button class="ok">Salvar</button>
+      </form>
+      <div class="g21">
+        <div class="caixa"><h2>CADASTRO</h2>
+          <table><thead><tr><th>Fornecedor</th><th>Seg.</th><th>UFs</th><th>Prazo</th><th>Pont.</th><th>Qual.</th><th>Situação</th><th></th></tr></thead>
+          <tbody>${fs.map(f=>`<tr><td><b>${esc(f.razao)}</b><br><span class="mini">${esc(f.cnpj)} · CND ${dtBR(f.cndVal)}</span></td><td>${esc(f.seg)}</td><td>${esc(f.ufs)}</td><td class="num">${f.prazo}d</td><td class="estrela">${'★'.repeat(f.pont)}</td><td class="estrela">${'★'.repeat(f.qual)}</td><td><select data-stf="${f.id}" style="padding:4px;font-size:12px"><option ${f.status==='Aprovado'?'selected':''}>Aprovado</option><option ${f.status==='Em avaliação'?'selected':''}>Em avaliação</option><option ${f.status==='Bloqueado'?'selected':''}>Bloqueado</option></select></td><td><button class="x" data-delf="${f.id}">✕</button></td></tr>`).join('')}</tbody></table>
+        </div>
+        <div class="caixa"><h2>COTAÇÃO COMPARADA (MÍN. 3)</h2>
+          <div style="display:flex;gap:6px;margin-bottom:10px"><select id="selCot" style="flex:1">${STATE.cotacoes.map(c=>`<option value="${c.id}" ${c.id===UI.cotSelId?'selected':''}>${esc(c.item)} (${c.ofertas.length})</option>`).join('')}</select><button type="button" class="leve sm" id="btnNCot">+ Item</button></div>
+          ${cot ? (() => {
+            const ord = [...cot.ofertas].map((o,i)=>({...o,i,tot:(+o.preco||0)+(+o.frete||0)})).sort((a,b)=>a.tot-b.tot);
+            return `<div class="alerta ${ord.length>=3?'al-v':'al-a'}">${ord.length>=3?`✓ ${ord.length} cotações comparadas`:`! Faltam ${3-ord.length} cotação(ões) (mín. 3)`}</div>
+              <table><thead><tr><th>Fornecedor</th><th>Unit+Frete</th><th>Prazo</th><th></th></tr></thead><tbody>${ord.map((o,idx)=>`<tr><td>${esc(nomeF(o.fornecedorId))} ${idx===0?'<span class="tag t-ok">melhor</span>':''}</td><td class="num">${brl(o.tot)}</td><td class="num">${o.prazo}d</td><td><button class="x" data-delof="${o.i}">✕</button></td></tr>`).join('')}</tbody></table>
+              <form id="f-of" class="filtros" style="grid-template-columns:1fr 1fr;margin-top:10px">
+                <label style="grid-column:1/-1">Fornecedor<select name="fornecedorId">${fs.filter(x=>x.status!=='Bloqueado').map(x=>`<option value="${x.id}">${esc(x.razao)}</option>`).join('')}</select></label>
+                <label>Preço Unit.<input name="preco" type="number" step="0.01" required></label><label>Frete<input name="frete" type="number" step="0.01" value="0" required></label>
+                <label>Prazo (d)<input name="prazo" type="number" min="1" value="3" required></label><button class="leve">+ Cotar</button>
+              </form>
+              ${ord[0]?`<button type="button" class="ok" id="btnEnvProp" style="width:100%;margin-top:10px">→ Enviar ${brl(ord[0].tot)} p/ Propostas</button>`:''}`;
+          })() : '<div class="vazio">Sem itens.</div>'}
+        </div>
+      </div>`;
+    $('#btnNForn', root).onclick = () => { const f=$('#f-nforn',root); f.style.display=f.style.display==='none'?'grid':'none'; };
+    $('#f-nforn', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.fornecedores.unshift({id:uid('f'),razao:d.razao,cnpj:d.cnpj,seg:d.seg,ufs:d.ufs,prazo:+d.prazo,cndVal:d.cndVal,pont:4,qual:4,status:'Aprovado'}); saveState(); toast('Fornecedor salvo.'); renderFornecedores(); };
+    $$('[data-stf]', root).forEach(s => s.onchange = () => { const f=fs.find(x=>x.id===s.dataset.stf); if(f){f.status=s.value;saveState();renderFornecedores();} });
+    $$('[data-delf]', root).forEach(b => b.onclick = () => { if(!confirm('Excluir?'))return; STATE.fornecedores=fs.filter(x=>x.id!==b.dataset.delf); saveState(); renderFornecedores(); });
+    $('#selCot', root).onchange = e => { UI.cotSelId = e.target.value; renderFornecedores(); };
+    $('#btnNCot', root).onclick = () => { const it = prompt('Nome do item para cotar:'); if(!it)return; const c={id:uid('cot'),item:it.trim(),qtd:1,ofertas:[]}; STATE.cotacoes.unshift(c); UI.cotSelId=c.id; saveState(); renderFornecedores(); };
+    if (cot) {
+      $('#f-of', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); cot.ofertas.push({fornecedorId:d.fornecedorId,preco:+d.preco,frete:+d.frete,prazo:+d.prazo}); saveState(); renderFornecedores(); };
+      $$('[data-delof]', root).forEach(b => b.onclick = () => { cot.ofertas.splice(+b.dataset.delof,1); saveState(); renderFornecedores(); });
+      const bEnv = $('#btnEnvProp', root);
+      if (bEnv) bEnv.onclick = () => {
+        const best = [...cot.ofertas].map(o=>(+o.preco||0)+(+o.frete||0)).sort((a,b)=>a-b)[0];
+        const pr = STATE.propostas.find(p=>p.id===UI.propSelId)||STATE.propostas[0];
+        if (!pr) return toast('Crie uma proposta primeiro.');
+        const ex = pr.itens.find(x=>norm(x.nome)===norm(cot.item));
+        if (ex) ex.custoUnit = best; else pr.itens.push({nome:cot.item,qtd:cot.qtd||1,custoUnit:best});
+        UI.propSelId = pr.id; saveState(); toast(`Custo ${brl(best)} enviado para Propostas!`); abrirAba('propostas');
+      };
+    }
+  }
+
+  // ── ABA 6 · PROPOSTAS (BDI + TRAVA DE PISO + SIMULADOR) ──
+  const ETAPAS_PROP = ['Rascunho','Planilha','Revisão','Enviada','Disputa','Resultado'];
+  function renderPropostas() {
+    const root = $('#view-propostas'), props = STATE.propostas;
+    if (!props.find(p=>p.id===UI.propSelId)) UI.propSelId = props[0]?.id || null;
+    const sel = props.find(p=>p.id===UI.propSelId);
+    const medM = props.length ? (props.reduce((s,p)=>s+(+p.margemPlanejada||0),0)/props.length).toFixed(1) : '0';
+
+    const detHtml = sel ? (() => {
+      const calc = calcPrecoProposta(sel);
+      const etIdx = ETAPAS_PROP.indexOf(sel.etapa);
+      const simVal = parseFloat(UI.lanceSimulado);
+      let simAlert = '';
+      if (!isNaN(simVal) && simVal > 0) {
+        if (simVal < calc.pisoMinimo) {
+          simAlert = `<div class="alerta al-r"><b>✕ LANCE BLOQUEADO!</b> ${brl(simVal)} está ${brl(calc.pisoMinimo - simVal)} abaixo do piso travado pelo Arquiteto (${brl(calc.pisoMinimo)}). Alterar o piso exige decisão do Arquiteto.</div>`;
+        } else {
+          const mReal = ((1 - (calc.custoTotal / simVal) - (calc.aliq + calc.custoFin + calc.adm)/100) * 100).toFixed(1);
+          simAlert = `<div class="alerta al-v"><b>✓ LANCE AUTORIZADO</b> · Acima do piso (${brl(calc.pisoMinimo)}). Margem líquida estimada: <b>${mReal}%</b>.</div>`;
+        }
+      }
+      return `<div class="caixa">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+          <h2 style="margin:0">${esc(sel.titulo)} · ${esc(sel.orgao)}</h2>
+          <div style="display:flex;gap:6px"><button class="ok sm" id="btnHomologar">✓ Homologado → Gerar Contrato</button><button class="leve sm" id="btnRegCom">Registrar no Comercial</button><button class="leve sm" data-del-pr="${sel.id}">✕</button></div>
+        </div>
+        <div class="etapas">${ETAPAS_PROP.map((et,i)=>`<div class="etapa ${i<etIdx?'feita':i===etIdx?'agora':''}" data-et="${et}"><i></i>${et}</div>`).join('')}</div>
+        <div class="filtros" style="margin-bottom:14px">
+          <label>Empresa (CNPJ)<select id="prEmp">${STATE.empresas.map(e=>`<option value="${e.id}" ${e.id===sel.empresaId?'selected':''}>${esc(e.nome)} (${getAliquota(e.id)}%)</option>`).join('')}</select></label>
+          <label>Prazo Pag. Órgão (dias)<input id="prPrazo" type="number" min="0" value="${sel.prazoPagDias||30}"></label>
+          <label>Margem Planejada (%)<input id="prMargem" type="number" step="0.5" min="${STATE.config.margemMinima}" value="${sel.margemPlanejada}"></label>
+          <label>Estimado Órgão (R$)<input id="prEst" type="number" value="${sel.estimadoOrgao||0}"></label>
+        </div>
+        <table><thead><tr><th>Item</th><th>Qtd</th><th>Custo Un.</th><th>BDI (${calc.bdiPct.toFixed(1)}%)</th><th>Preço Un.</th><th>Total</th><th></th></tr></thead>
+        <tbody>${sel.itens.map((it,idx)=>{
+          const pu = (+it.custoUnit||0)*(1+calc.bdiPct/100), tot = pu*(+it.qtd||0);
+          return `<tr><td>${esc(it.nome)}</td><td class="num">${it.qtd}</td><td class="num">${brl(it.custoUnit)}</td><td class="num">${calc.bdiPct.toFixed(1)}%</td><td class="num">${brl(pu)}</td><td class="num">${brl(tot)}</td><td><button class="x" data-del-it="${idx}">✕</button></td></tr>`;
+        }).join('')}</tbody></table>
+        <form id="f-add-it" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+          <input name="nome" placeholder="Novo item..." required style="flex:2;min-width:160px">
+          <input name="qtd" type="number" min="1" placeholder="Qtd" required style="width:90px">
+          <input name="custo" type="number" step="0.01" min="0" placeholder="Custo un." required style="width:120px">
+          <button class="leve sm">+ Item</button>
+        </form>
+        <div class="resumo4">
+          <div class="kpi"><small>Estimado órgão</small><b>${brl(sel.estimadoOrgao)}</b></div>
+          <div class="kpi"><small>Custo fornecedores</small><b>${brl(calc.custoTotal)}</b></div>
+          <div class="kpi"><small>Total da proposta</small><b style="color:var(--cy)">${brl(calc.precoTotal)}</b></div>
+          <div class="lance"><small>Piso travado (mín. ${STATE.config.margemMinima}%)</small><b>${brl(calc.pisoMinimo)}</b></div>
+        </div>
+        <div class="caixa" style="margin-top:14px;background:rgba(2,10,18,.65)">
+          <h2>TRAVA DE LANCE NA SESSÃO (SIMULADOR DO ARQUITETO)</h2>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
+            <input id="inpSimLance" type="number" step="100" placeholder="Digite o lance da disputa (R$)" value="${esc(UI.lanceSimulado)}" style="width:240px">
+            <button type="button" id="btnTestarLance">Verificar Piso</button>
+            <span class="mini">Tributos ${calc.aliq}% + Fin. ${calc.custoFin.toFixed(2)}% + Adm ${calc.adm}% + Margem mín. ${STATE.config.margemMinima}%</span>
+          </div>
+          ${simAlert}
+        </div>
+        <h2 style="margin-top:12px">CHECKLIST DE ANEXOS</h2>
+        <div class="docs-grid">${(sel.docs||[]).map((d,i)=>`<div class="doc-chk" data-prdoc="${i}"><span>${esc(d.nome)}</span><span style="color:${d.ok?'var(--teal)':'var(--am)'}">${d.ok?'✓':'pendente'}</span></div>`).join('')}</div>
+      </div>`;
+    })() : '<div class="caixa vazio">Selecione ou crie uma proposta.</div>';
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 4 · FORMAÇÃO DE PREÇOS</span><h1>PROPOSTAS & TRAVA DE PISO</h1><p class="sub">Composição de BDI (fornecedor + impostos + custo financeiro + Adm + margem) e bloqueio de lance abaixo do piso.</p></div><button id="btnNovaProp">+ Nova Proposta</button></div>
+      <div class="kpis">
+        <div class="kpi"><small>Em montagem</small><b>${props.filter(p=>['Rascunho','Planilha','Revisão'].includes(p.etapa)).length}</b></div>
+        <div class="kpi"><small>Enviadas</small><b>${props.filter(p=>p.etapa==='Enviada').length}</b></div>
+        <div class="kpi"><small>Em disputa</small><b style="color:var(--am)">${props.filter(p=>p.etapa==='Disputa').length}</b></div>
+        <div class="kpi"><small>Margem planejada média</small><b style="color:var(--teal)">${medM}%</b></div>
+      </div>
+      <div class="g12">
+        <div class="caixa"><h2>PROPOSTAS</h2>${props.map(p=>{const c=calcPrecoProposta(p);return `<div class="prop ${p.id===UI.propSelId?'on':''}" data-sel-pr="${p.id}"><div class="org">${esc(p.orgao)} · Emp.${p.empresaId}</div><div class="obj">${esc(p.titulo)}</div><div class="pe"><span class="tag t-cy">${esc(p.etapa)}</span><span class="num">${brl(c.precoTotal)}</span></div></div>`;}).join('')}</div>
+        ${detHtml}
+      </div>`;
+
+    $('#btnNovaProp', root).onclick = () => {
+      const tit = prompt('Título da proposta (ex.: Pregão 22/2026 - Material):'); if (!tit) return;
+      const org = prompt('Órgão comprador:') || 'Órgão Público';
+      const np = { id:uid('pr'), titulo:tit, orgao:org, empresaId:'1', etapa:'Rascunho', estimadoOrgao:200000, prazoPagDias:30, margemPlanejada:16, itens:[{nome:'Item 1',qtd:10,custoUnit:10000}], docs:[{nome:'Proposta assinada',ok:false},{nome:'Planilha BDI',ok:false},{nome:'Declaração ME/EPP',ok:true}] };
+      STATE.propostas.unshift(np); UI.propSelId=np.id; saveState(); renderPropostas();
+    };
+    $$('[data-sel-pr]', root).forEach(p => p.onclick = () => { UI.propSelId = p.dataset.selPr; UI.lanceSimulado=''; renderPropostas(); });
+    if (!sel) return;
+    $$('[data-et]', root).forEach(el => el.onclick = () => { sel.etapa = el.dataset.et; saveState(); renderPropostas(); });
+    $('#prEmp', root).onchange = e => { sel.empresaId = e.target.value; saveState(); renderPropostas(); };
+    $('#prPrazo', root).onchange = e => { sel.prazoPagDias = +e.target.value; saveState(); renderPropostas(); };
+    $('#prMargem', root).onchange = e => { sel.margemPlanejada = Math.max(+STATE.config.margemMinima, +e.target.value); saveState(); renderPropostas(); };
+    $('#prEst', root).onchange = e => { sel.estimadoOrgao = +e.target.value; saveState(); renderPropostas(); };
+    $('#f-add-it', root).onsubmit = e => { e.preventDefault(); sel.itens.push({nome:e.target.nome.value.trim(),qtd:+e.target.qtd.value,custoUnit:+e.target.custo.value}); saveState(); renderPropostas(); };
+    $$('[data-del-it]', root).forEach(b => b.onclick = () => { sel.itens.splice(+b.dataset.delIt,1); saveState(); renderPropostas(); });
+    $$('[data-prdoc]', root).forEach(d => d.onclick = () => { sel.docs[+d.dataset.prdoc].ok = !sel.docs[+d.dataset.prdoc].ok; saveState(); renderPropostas(); });
+    $('[data-del-pr]', root).onclick = () => { if(!confirm('Excluir proposta?'))return; STATE.propostas=props.filter(x=>x.id!==sel.id); UI.propSelId=STATE.propostas[0]?.id||null; saveState(); renderPropostas(); };
+    $('#btnTestarLance', root).onclick = () => { UI.lanceSimulado = $('#inpSimLance', root).value; renderPropostas(); };
+    $('#btnHomologar', root).onclick = () => {
+      const calc = calcPrecoProposta(sel);
+      const nc = { id:uid('c'), emp:sel.empresaId, numero:'CT-'+Math.floor(100+Math.random()*900)+'/2026', tipo:'Contrato', orgao:sel.orgao, objeto:sel.titulo, valorTotal:Math.round(calc.precoTotal), valorConsumido:0, inicio:hojeISO(), fim:addDias(365), reajuste:'IPCA' };
+      STATE.contratos.unshift(nc); sel.etapa='Resultado'; UI.contEmp=sel.empresaId; saveState();
+      toast('Contrato gerado na aba Contratos!'); abrirAba('contratos');
+    };
+    $('#btnRegCom', root).onclick = () => {
+      const calc = calcPrecoProposta(sel);
+      STATE.historicoComercial.unshift({ id:uid('h'), orgao:sel.orgao, objeto:sel.titulo, nossoPreco:Math.round(calc.precoTotal), precoVencedor:Math.round(calc.precoTotal), vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Proposta registrada', licao:'Registrado via Propostas.', desconto:-15 });
+      saveState(); toast('Registrado no Comercial!'); abrirAba('comercial');
+    };
+  }
+
+  // ── ABA 7 · DOCUMENTOS (COFRE MULTI-CNPJ) ──
+  function sitDoc(d) {
+    if (!d.validade) return ['Em dia','t-ok'];
+    const h = hojeISO(), em15 = addDias(15);
+    if (d.validade < h) return ['Vencida','t-rs'];
+    if (d.validade <= em15) return ['Vence em 15d','t-am'];
+    return ['Em dia','t-ok'];
+  }
+  function renderDocumentos() {
+    const root = $('#view-documentos'), emp = STATE.empresas.find(e=>e.id===UI.docEmp);
+    const docs = STATE.documentos.filter(d=>d.emp===UI.docEmp);
+    const emDia = docs.filter(d=>sitDoc(d)[0]==='Em dia').length;
+    const venc15 = docs.filter(d=>sitDoc(d)[0]==='Vence em 15d').length;
+    const venc = docs.filter(d=>sitDoc(d)[0]==='Vencida').length;
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 5 · ASSESSORIA DOCUMENTAL</span><h1>DOCUMENTOS (COFRE)</h1><p class="sub">Cofre isolado por CNPJ. Meta: zero inabilitações por documento vencido ou atestado insuficiente.</p></div><span class="badge-modo">INABILITAÇÕES: 0 (META)</span></div>
+      <div class="subabas">${STATE.empresas.map(e=>`<button data-demp="${e.id}" class="${e.id===UI.docEmp?'on':''}">${esc(e.nome)} · ${esc(e.enq)}</button>`).join('')}</div>
+      <div class="kpis">
+        <div class="kpi"><small>Documentos (${esc(emp.nome)})</small><b>${docs.length}</b></div>
+        <div class="kpi"><small>Em dia</small><b style="color:var(--teal)">${emDia}</b></div>
+        <div class="kpi"><small>Vencem &le; 15 dias</small><b style="color:var(--am)">${venc15}</b></div>
+        <div class="kpi"><small>Vencidos</small><b style="color:var(--rose)">${venc}</b></div>
+      </div>
+      <form id="f-ndoc" class="caixa filtros">
+        <label>Documento<input name="nome" required placeholder="CND Estadual / Atestado..."></label>
+        <label>Grupo<select name="grupo"><option>Fiscal</option><option>Trabalhista</option><option>Econômica</option><option>Jurídica</option><option>Técnica</option><option>Cadastros</option></select></label>
+        <label>Emissão<input name="emissao" type="date" value="${hojeISO()}" required></label>
+        <label>Validade (vazio=indet.)<input name="validade" type="date"></label>
+        <label>Observação / Acervo<input name="obs" placeholder="Capacidade ou protocolo"></label>
+        <button class="ok">+ Adicionar ao Cofre</button>
+      </form>
+      <div class="g21">
+        <div class="caixa"><h2>COFRE · ${esc(emp.nome)} (${esc(emp.cnpj)})</h2>
+          <table><thead><tr><th>Documento</th><th>Grupo</th><th>Emissão</th><th>Validade</th><th>Situação</th><th></th></tr></thead>
+          <tbody>${docs.map(d=>{const [t,k]=sitDoc(d);return `<tr><td><b>${esc(d.nome)}</b><br><span class="mini">${esc(d.obs||'')}</span></td><td>${esc(d.grupo)}</td><td class="num">${dtBR(d.emissao)}</td><td class="num">${d.validade?dtBR(d.validade):'—'}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-ren="${d.id}">Renovar +90d</button> <button class="x" data-deld="${d.id}">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="vazio">Nenhum documento nesta empresa.</td></tr>'}</tbody></table>
+        </div>
+        <div>
+          <div class="caixa"><h2>ALERTAS AUTOMÁTICOS</h2>
+            ${docs.filter(d=>sitDoc(d)[0]!=='Em dia').map(d=>{const [t]=sitDoc(d);return `<div class="alerta ${t==='Vencida'?'al-r':'al-a'}">${t==='Vencida'?'✕':'!'} ${esc(d.nome)} (${dtBR(d.validade)})</div>`;}).join('')||'<div class="alerta al-v">✓ 100% da documentação em dia!</div>'}
+          </div>
+          <div class="caixa"><h2>PRAZOS LEGAIS (LEI 14.133/2021)</h2>
+            <div class="mini" style="line-height:1.8">• <b>Esclarecimento / Impugnação:</b> até 3 dias úteis antes da abertura (Art. 164).<br>• <b>Intenção de recurso:</b> imediata após declaração do vencedor.<br>• <b>Razões do recurso:</b> 3 dias úteis (Art. 165).</div>
+          </div>
+        </div>
+      </div>`;
+    $$('[data-demp]', root).forEach(b => b.onclick = () => { UI.docEmp = b.dataset.demp; renderDocumentos(); });
+    $('#f-ndoc', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.documentos.unshift({id:uid('d'),emp:UI.docEmp,...d}); saveState(); toast('Documento adicionado.'); renderDocumentos(); };
+    $$('[data-ren]', root).forEach(b => b.onclick = () => { const d=STATE.documentos.find(x=>x.id===b.dataset.ren); if(d){d.emissao=hojeISO();d.validade=addDias(90);saveState();toast('Renovado por +90 dias!');renderDocumentos();} });
+    $$('[data-deld]', root).forEach(b => b.onclick = () => { STATE.documentos=STATE.documentos.filter(x=>x.id!==b.dataset.deld); saveState(); renderDocumentos(); });
+  }
+
+  // ── ABA 8 · COMERCIAL (FUNIL 8 ETAPAS + PERDAS + INTELIGÊNCIA) ──
+  function renderComercial() {
+    const root = $('#view-comercial'), hist = STATE.historicoComercial;
+    const ganhas = hist.filter(h=>h.resultado==='Ganha'), perd = hist.filter(h=>h.resultado==='Perdida');
+    const txVit = hist.length ? Math.round((ganhas.length/hist.length)*100) : 0;
+    const valGanho = STATE.contratos.reduce((s,c)=>s+c.valorTotal,0);
+    const valJogo = STATE.editais.filter(e=>e.fase==='analise'||e.fase==='vai').reduce((s,e)=>s+e.valor,0);
+    const ticket = STATE.contratos.length ? Math.round(valGanho/STATE.contratos.length) : 0;
+
+    const motivos = {}; perd.forEach(p => motivos[p.motivo] = (motivos[p.motivo]||0)+1);
+    const maxMot = Math.max(1, ...Object.values(motivos));
+    const conc = {}; hist.filter(h=>h.vencedor!=='Nossa Empresa').forEach(h => {
+      if (!conc[h.vencedor]) conc[h.vencedor] = { enc:0, vit:0, desc:[] };
+      conc[h.vencedor].enc++; conc[h.vencedor].vit++; conc[h.vencedor].desc.push(h.desconto||-15);
+    });
+    const fStages = [
+      ['Prospecção', UI.searchCache.length+12, 18000000, 100],
+      ['Análise', STATE.editais.filter(e=>e.fase==='analise'||e.fase==='triagem').length, STATE.editais.reduce((s,e)=>s+e.valor,0), 65],
+      ['Proposta', STATE.propostas.length, STATE.propostas.reduce((s,p)=>s+(p.estimadoOrgao||0),0), 45],
+      ['Disputa', STATE.propostas.filter(p=>p.etapa==='Disputa').length+2, valJogo, 35],
+      ['Habilitação', ganhas.length+1, valGanho*1.1, 25],
+      ['Recurso', STATE.editais.filter(e=>e.decisao==='VAI COM IMPUGNAÇÃO').length, 420000, 14],
+      ['Homologado', ganhas.length, ganhas.reduce((s,g)=>s+g.nossoPreco,0), 20],
+      ['Contrato', STATE.contratos.length, valGanho, 18]
+    ];
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 6 · GESTÃO COMERCIAL</span><h1>COMERCIAL & INTELIGÊNCIA</h1><p class="sub">Funil de 8 etapas, motivos de perda, comportamento dos órgãos e memória competitiva.</p></div></div>
+      <div class="kpis">
+        <div class="kpi"><small>Valor em jogo</small><b>${brl(valJogo)}</b></div>
+        <div class="kpi"><small>Taxa de vitória</small><b style="color:var(--teal)">${txVit}%</b></div>
+        <div class="kpi"><small>Contratado ativo</small><b>${brl(valGanho)}</b></div>
+        <div class="kpi"><small>Ticket médio</small><b>${brl(ticket)}</b></div>
+      </div>
+      <div class="g21">
+        <div class="caixa"><h2>FUNIL DE LICITAÇÕES (8 ETAPAS)</h2>
+          <div class="funil">${fStages.map(([nm,qtd,val,w])=>`<div class="f-et"><span>${nm}</span><div class="f-bar" style="width:${w}%">${qtd}</div><span class="num">${brl(val)}</span><span class="mini">${qtd} processo(s)</span></div>`).join('')}</div>
+        </div>
+        <div class="caixa"><h2>POR QUE PERDEMOS</h2>
+          ${Object.entries(motivos).map(([m,n])=>`<div class="perda"><div style="flex:1">${esc(m)}<i style="width:${Math.round((n/maxMot)*100)}%"></i></div><span class="num">${n}</span></div>`).join('')||'<div class="vazio">Sem perdas registradas.</div>'}
+        </div>
+      </div>
+      <form id="f-enc" class="caixa filtros">
+        <label>Órgão<input name="orgao" required placeholder="Prefeitura de ..."></label>
+        <label>Objeto<input name="objeto" required></label>
+        <label>Nosso Preço (R$)<input name="nosso" type="number" required></label>
+        <label>Preço Vencedor (R$)<input name="vencP" type="number" required></label>
+        <label>Vencedor<input name="venc" required value="Concorrente A"></label>
+        <label>Resultado<select name="res"><option>Perdida</option><option>Ganha</option></select></label>
+        <label>Motivo / Lição<input name="motivo" required placeholder="Preço acima / Atestado..."></label>
+        <button class="ok">+ Registrar Encerrada</button>
+      </form>
+      <div class="g2">
+        <div class="caixa"><h2>ÓRGÃOS COMPRADORES</h2>
+          <table><thead><tr><th>Órgão</th><th>Editais/ano</th><th>Ganhos</th><th>Pagamento</th></tr></thead>
+          <tbody>${STATE.orgaosStats.map(o=>`<tr><td>${esc(o.orgao)}</td><td class="num">${o.editaisAno}</td><td class="num">${o.ganhos}</td><td><span class="tag ${o.pag==='em dia'?'t-ok':'t-am'}">${esc(o.pag)}</span></td></tr>`).join('')}</tbody></table>
+        </div>
+        <div class="caixa"><h2>CONCORRENTES RECORRENTES</h2>
+          <table><thead><tr><th>Concorrente</th><th>Encontros</th><th>Vitórias</th><th>Desconto médio</th></tr></thead>
+          <tbody>${Object.entries(conc).map(([nm,c])=>`<tr><td>${esc(nm)}</td><td class="num">${c.enc}</td><td class="num">${c.vit}</td><td class="num">${Math.round(c.desc.reduce((a,b)=>a+b,0)/c.desc.length)}%</td></tr>`).join('')}</tbody></table>
+        </div>
+      </div>`;
+    $('#f-enc', root).onsubmit = e => {
+      e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+      STATE.historicoComercial.unshift({ id:uid('h'), orgao:d.orgao, objeto:d.objeto, nossoPreco:+d.nosso, precoVencedor:+d.vencP, vencedor:d.res==='Ganha'?'Nossa Empresa':d.venc, resultado:d.res, motivo:d.motivo, licao:d.motivo, desconto:-15 });
+      saveState(); toast('Licitação encerrada gravada na memória!'); renderComercial();
+    };
+  }
+
+  // ── ABA 9 · CONTRATOS & ATAS SRP ──
+  function sitContrato(c) {
+    const h = hojeISO(), em60 = addDias(60);
+    if (c.fim < h) return ['Encerrado','t-rs'];
+    if (c.fim <= em60) return ['Vence em <=60d','t-am'];
+    return ['Vigente','t-ok'];
+  }
+  function renderContratos() {
+    const root = $('#view-contratos'), lista = STATE.contratos.filter(c=>c.emp===UI.contEmp);
+    const valTot = lista.reduce((s,c)=>s+c.valorTotal,0), saldoTot = lista.reduce((s,c)=>s+Math.max(0,c.valorTotal-c.valorConsumido),0);
+    const critSaldo = lista.filter(c => c.valorTotal>0 && ((c.valorTotal-c.valorConsumido)/c.valorTotal) < 0.2).length;
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 7A · EXECUÇÃO CONTRATUAL</span><h1>CONTRATOS & ATAS SRP</h1><p class="sub">Controle por CNPJ de vigência, ordens de fornecimento, saldo da ata (alerta &lt; 20%) e faturamento.</p></div></div>
+      <div class="subabas">${STATE.empresas.map(e=>`<button data-cemp="${e.id}" class="${e.id===UI.contEmp?'on':''}">${esc(e.nome)}</button>`).join('')}</div>
+      <div class="kpis">
+        <div class="kpi"><small>Contratos / Atas</small><b>${lista.length}</b></div>
+        <div class="kpi"><small>Valor contratado</small><b>${brl(valTot)}</b></div>
+        <div class="kpi"><small>Saldo disponível</small><b style="color:var(--teal)">${brl(saldoTot)}</b></div>
+        <div class="kpi"><small>Vencem &le; 60 dias</small><b style="color:var(--am)">${lista.filter(c=>sitContrato(c)[0]==='Vence em <=60d').length}</b></div>
+        <div class="kpi"><small>Saldo crítico (&lt;20%)</small><b style="color:var(--rose)">${critSaldo}</b></div>
+      </div>
+      <form id="f-ncont" class="caixa filtros">
+        <label>Nº Contrato/Ata<input name="numero" required placeholder="12/2026"></label>
+        <label>Tipo<select name="tipo"><option>Contrato</option><option>Ata SRP</option></select></label>
+        <label>Órgão<input name="orgao" required></label><label>Objeto<input name="objeto" required></label>
+        <label>Valor Total (R$)<input name="valorTotal" type="number" step="0.01" required></label>
+        <label>Início<input name="inicio" type="date" value="${hojeISO()}" required></label>
+        <label>Fim Vigência<input name="fim" type="date" value="${addDias(365)}" required></label>
+        <button class="ok">+ Adicionar</button>
+      </form>
+      <div class="caixa">
+        <table><thead><tr><th>Nº / Tipo</th><th>Órgão & Objeto</th><th>Valor Total</th><th>Saldo Restante</th><th>Vigência</th><th>Situação</th><th>Ações</th></tr></thead>
+        <tbody>${lista.map(c=>{
+          const [t,k]=sitContrato(c), saldo=Math.max(0,c.valorTotal-c.valorConsumido), pct=c.valorTotal?Math.round((saldo/c.valorTotal)*100):0;
+          return `<tr>
+            <td class="num"><b>${esc(c.numero)}</b><br><span class="tag t-cy">${esc(c.tipo)}</span></td>
+            <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.objeto)} · Reajuste: ${esc(c.reajuste||'IPCA')}</span></td>
+            <td class="num">${brl(c.valorTotal)}</td>
+            <td class="num"><b style="color:${pct<20?'var(--rose)':'var(--teal)'}">${brl(saldo)} (${pct}%)</b><div class="auto" style="margin-top:4px;width:110px"><i style="width:${pct}%;background:${pct<20?'var(--rose)':'var(--teal)'}"></i></div></td>
+            <td class="num">${dtBR(c.inicio)} → ${dtBR(c.fim)}</td>
+            <td><span class="tag ${k}">${t}</span></td>
+            <td class="num"><button class="leve sm" data-of="${c.id}">+ OF / Faturar</button> <button class="x" data-delc="${c.id}">✕</button></td>
+          </tr>`;
+        }).join('')||'<tr><td colspan="7" class="vazio">Nenhum contrato nesta empresa.</td></tr>'}</tbody></table>
+      </div>`;
+    $$('[data-cemp]', root).forEach(b => b.onclick = () => { UI.contEmp = b.dataset.cemp; renderContratos(); });
+    $('#f-ncont', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.contratos.unshift({id:uid('c'),emp:UI.contEmp,numero:d.numero,tipo:d.tipo,orgao:d.orgao,objeto:d.objeto,valorTotal:+d.valorTotal,valorConsumido:0,inicio:d.inicio,fim:d.fim,reajuste:'IPCA'}); saveState(); toast('Contrato adicionado.'); renderContratos(); };
+    $$('[data-delc]', root).forEach(b => b.onclick = () => { if(!confirm('Excluir?'))return; STATE.contratos=STATE.contratos.filter(x=>x.id!==b.dataset.delc); saveState(); renderContratos(); });
+    $$('[data-of]', root).forEach(b => b.onclick = () => {
+      const c = STATE.contratos.find(x=>x.id===b.dataset.of); if (!c) return;
+      const val = parseFloat(prompt(`Valor da Ordem de Fornecimento / Fatura para ${c.numero} (R$):`, '25000'));
+      if (isNaN(val) || val <= 0) return;
+      c.valorConsumido = Math.min(c.valorTotal, (c.valorConsumido||0) + val);
+      STATE.faturas.unshift({ id:uid('fat'), emp:c.emp, nf:'NF '+Math.floor(1000+Math.random()*9000), cliente:c.orgao, contrato:c.numero, valor:val, custoReal:Math.round(val*0.8), emissao:hojeISO(), vencimento:addDias(30), dataPag:'', pago:false });
+      saveState(); toast(`OF registrada e fatura de ${brl(val)} lançada no Financeiro!`); renderContratos();
+    });
+  }
+
+  // ── ABA 10 · FINANCEIRO (FATURAS + DIAS MÉDIOS + MARGEM REAL) ──
+  function renderFinanceiro() {
+    const root = $('#view-financeiro'), h = hojeISO();
+    const sit = f => f.pago ? 'paga' : (f.vencimento < h ? 'vencida' : 'aberta');
+    const filtradas = STATE.faturas.filter(f => (!UI.finEmp || f.emp === UI.finEmp));
+    const soma = st => filtradas.filter(f=>sit(f)===st).reduce((s,f)=>s+f.valor,0);
+    const pagas = filtradas.filter(f=>f.pago && f.dataPag && f.emissao);
+    const diasMed = pagas.length ? Math.round(pagas.reduce((s,f)=>s+Math.max(1,(new Date(f.dataPag)-new Date(f.emissao))/864e5),0)/pagas.length) : 28;
+    const totVal = filtradas.reduce((s,f)=>s+f.valor,0), totCusto = filtradas.reduce((s,f)=>s+(+f.custoReal||f.valor*.82),0);
+    const margemReal = totVal ? (((totVal - totCusto) / totVal) * 100).toFixed(1) : '0.0';
+    const margemPlanMed = STATE.propostas.length ? (STATE.propostas.reduce((s,p)=>s+(+p.margemPlanejada||0),0)/STATE.propostas.length).toFixed(1) : '16.0';
+    const TAG = { paga:['Recebida','t-ok'], vencida:['Vencida','t-rs'], aberta:['A receber','t-am'] };
+
+    root.innerHTML = `
+      <div class="topo"><div><span class="frente">FRENTE 7B · RECEBIMENTO & LUCRO REAL</span><h1>FINANCEIRO</h1><p class="sub">Faturas a receber, inadimplência, dias médios para receber e confronto Margem Real × Margem Planejada.</p></div></div>
+      <div class="subabas">
+        <button data-femp="" class="${UI.finEmp===''?'on':''}">Todas Empresas</button>
+        ${STATE.empresas.map(e=>`<button data-femp="${e.id}" class="${UI.finEmp===e.id?'on':''}">${esc(e.nome)}</button>`).join('')}
+      </div>
+      <div class="kpis">
+        <div class="kpi"><small>A receber</small><b>${brl(soma('aberta'))}</b></div>
+        <div class="kpi"><small>Recebido</small><b style="color:var(--teal)">${brl(soma('paga'))}</b></div>
+        <div class="kpi"><small>Vencido (em atraso)</small><b style="color:var(--rose)">${brl(soma('vencida'))}</b></div>
+        <div class="kpi"><small>Dias médios p/ receber</small><b>${diasMed} d</b></div>
+        <div class="kpi"><small>Margem Real Média</small><b style="color:${+margemReal>=+margemPlanMed?'var(--teal)':'var(--am)'}">${margemReal}% <span style="font-size:12px;color:var(--dim)">(plan. ${margemPlanMed}%)</span></b></div>
+      </div>
+      <form id="f-nfat" class="caixa filtros">
+        <label>Nº NF<input name="nf" required placeholder="NF 0165"></label>
+        <label>Empresa<select name="emp">${STATE.empresas.map(e=>`<option value="${e.id}">${esc(e.nome)}</option>`).join('')}</select></label>
+        <label>Órgão<input name="cliente" required></label><label>Contrato<input name="contrato" placeholder="12/2026"></label>
+        <label>Valor Bruto (R$)<input name="valor" type="number" step="0.01" required></label>
+        <label>Custo Real (R$)<input name="custoReal" type="number" step="0.01" required></label>
+        <label>Emissão<input name="emissao" type="date" value="${hojeISO()}" required></label>
+        <label>Vencimento<input name="vencimento" type="date" value="${addDias(30)}" required></label>
+        <button class="ok">+ Lançar Fatura</button>
+      </form>
+      <div class="caixa">
+        <table><thead><tr><th>NF · Emp.</th><th>Órgão & Contrato</th><th>Emissão → Venc.</th><th>Valor</th><th>Custo Real</th><th>Margem Real</th><th>Situação</th><th></th></tr></thead>
+        <tbody>${filtradas.map(f=>{
+          const [t,k]=TAG[sit(f)], mr = f.valor ? (((f.valor-(+f.custoReal||0))/f.valor)*100).toFixed(1) : '0';
+          return `<tr><td class="num"><b>${esc(f.nf)}</b><br><span class="mini">Emp. ${f.emp}</span></td><td>${esc(f.cliente)}<br><span class="mini">CT ${esc(f.contrato||'—')}</span></td><td class="num">${dtBR(f.emissao)} → ${dtBR(f.vencimento)}</td><td class="num">${brl(f.valor)}</td><td class="num">${brl(f.custoReal)}</td><td class="num" style="color:var(--teal)">${mr}%</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-pg="${f.id}">${f.pago?'Desfazer':'Recebida'}</button> <button class="x" data-delfat="${f.id}">✕</button></td></tr>`;
+        }).join('')||'<tr><td colspan="8" class="vazio">Sem faturas.</td></tr>'}</tbody></table>
+      </div>`;
+    $$('[data-femp]', root).forEach(b => b.onclick = () => { UI.finEmp = b.dataset.femp; renderFinanceiro(); });
+    $('#f-nfat', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.faturas.unshift({id:uid('fat'),emp:d.emp,nf:d.nf,cliente:d.cliente,contrato:d.contrato,valor:+d.valor,custoReal:+d.custoReal,emissao:d.emissao,vencimento:d.vencimento,dataPag:'',pago:false}); saveState(); toast('Fatura lançada.'); renderFinanceiro(); };
+    $$('[data-pg]', root).forEach(b => b.onclick = () => { const f=STATE.faturas.find(x=>x.id===b.dataset.pg); if(f){f.pago=!f.pago;f.dataPag=f.pago?hojeISO():'';saveState();renderFinanceiro();} });
+    $$('[data-delfat]', root).forEach(b => b.onclick = () => { STATE.faturas=STATE.faturas.filter(x=>x.id!==b.dataset.delfat); saveState(); renderFinanceiro(); });
+  }
+
+  abrirAba(location.hash.slice(1) || 'arquiteto');
+  setInterval(() => { const d=new Date(); $('#relogio').innerHTML=`<span>ONLINE</span>${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR')}`; }, 1000);
+})();
+</script>
+</body>
+</html>

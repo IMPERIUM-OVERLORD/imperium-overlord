@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Comercial</title><link rel="stylesheet" href="lic.css">
+<style>
+.funil{display:flex;flex-direction:column;gap:6px}
+.f-et{display:grid;grid-template-columns:150px 1fr 90px 130px;gap:12px;align-items:center;font-size:14px}
+.f-bar{height:26px;border-radius:7px;background:linear-gradient(90deg,rgba(56,189,248,.55),rgba(45,212,191,.35));display:flex;align-items:center;padding-left:10px;font:600 12px 'JetBrains Mono',monospace}
+.perda{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(56,189,248,.07);font-size:14px}
+.perda i{display:block;height:6px;border-radius:9px;background:var(--rose);margin-top:5px}
+</style></head>
+<body>
+<div class="topo">
+  <div><span class="frente">FRENTE 6</span><h1>COMERCIAL</h1>
+  <p class="sub">O funil de licitações como funil de vendas: o que está em jogo, quanto vira contrato e por que se perde.</p></div>
+  <span class="exemplo">LAYOUT · dados de exemplo</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Valor em jogo</small><b>R$ 4,8 mi</b></div>
+  <div class="kpi"><small>Taxa de vitória</small><b style="color:var(--teal)">38%</b></div>
+  <div class="kpi"><small>Ganho no ano</small><b>R$ 3,2 mi</b></div>
+  <div class="kpi"><small>Ticket médio</small><b>R$ 410 mil</b></div>
+</div>
+
+<div class="g21">
+  <div class="caixa"><h2>FUNIL</h2>
+    <div class="funil">
+      <div class="f-et"><span>Prospecção</span><div class="f-bar" style="width:100%">62</div><span class="num">R$ 18 mi</span><span class="mini">achados pela Search</span></div>
+      <div class="f-et"><span>Análise</span><div class="f-bar" style="width:55%">34</div><span class="num">R$ 9,4 mi</span><span class="mini">aderência ≥ 70</span></div>
+      <div class="f-et"><span>Proposta</span><div class="f-bar" style="width:32%">20</div><span class="num">R$ 6,1 mi</span><span class="mini">decisão VAI</span></div>
+      <div class="f-et"><span>Disputa</span><div class="f-bar" style="width:24%">15</div><span class="num">R$ 4,8 mi</span><span class="mini">sessões</span></div>
+      <div class="f-et"><span>Habilitação</span><div class="f-bar" style="width:15%">9</div><span class="num">R$ 3,6 mi</span><span class="mini">1º colocado</span></div>
+      <div class="f-et"><span>Contrato</span><div class="f-bar" style="width:12%">7</div><span class="num">R$ 3,2 mi</span><span class="mini">homologado</span></div>
+    </div>
+  </div>
+  <div class="caixa"><h2>POR QUE PERDEMOS</h2>
+    <div class="perda"><div style="flex:1">Preço acima do vencedor<i style="width:70%"></i></div><span class="num">7</span></div>
+    <div class="perda"><div style="flex:1">Inabilitação por documento<i style="width:20%"></i></div><span class="num">2</span></div>
+    <div class="perda"><div style="flex:1">Atestado insuficiente<i style="width:30%"></i></div><span class="num">3</span></div>
+    <div class="perda"><div style="flex:1">Prazo perdido<i style="width:10%"></i></div><span class="num">1</span></div>
+  </div>
+</div>
+
+<div class="g2" style="margin-top:4px">
+  <div class="caixa"><h2>ÓRGÃOS QUE MAIS COMPRAM DO SEGMENTO</h2>
+    <table><thead><tr><th>Órgão</th><th>Editais/ano</th><th>Ganhos</th><th>Pagamento</th></tr></thead><tbody>
+      <tr><td>Prefeitura de Nova Serra</td><td class="num">14</td><td class="num">3</td><td><span class="tag t-ok">em dia</span></td></tr>
+      <tr><td>Tribunal Regional / RS</td><td class="num">9</td><td class="num">2</td><td><span class="tag t-ok">em dia</span></td></tr>
+      <tr><td>SAAE de Bela Vista</td><td class="num">6</td><td class="num">1</td><td><span class="tag t-am">atrasa 30 d</span></td></tr>
+    </tbody></table>
+  </div>
+  <div class="caixa"><h2>CONCORRENTES RECORRENTES</h2>
+    <table><thead><tr><th>Concorrente</th><th>Encontros</th><th>Venceu de nós</th><th>Desconto médio</th></tr></thead><tbody>
+      <tr><td>Concorrente A</td><td class="num">11</td><td class="num">4</td><td class="num">-18%</td></tr>
+      <tr><td>Concorrente B</td><td class="num">7</td><td class="num">2</td><td class="num">-12%</td></tr>
+      <tr><td>Concorrente C</td><td class="num">5</td><td class="num">1</td><td class="num">-22%</td></tr>
+    </tbody></table>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Vozes do CONCLUÍDO</title>
+<link rel="stylesheet" href="/qg.css">
+<style>
+  body{max-width:760px;margin:40px auto;padding:0 16px}
+  h1{font-size:22px;margin:0 0 4px}.sub{color:var(--fraco);margin:0 0 20px;font-size:13px}
+  .voz{display:flex;align-items:center;gap:14px;background:var(--p1);border:1px solid var(--linha);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+  .voz.atual{border-color:#4fd1c5;box-shadow:0 0 0 1px #4fd1c5}
+  .num{font-size:26px;font-weight:700;width:34px;text-align:center;color:#4fd1c5}
+  .info{flex:1}.info b{font-size:16px}.info small{display:block;color:var(--fraco)}
+  button{background:#1d2633;color:#e6edf3;border:1px solid var(--linha);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}
+  button:hover{border-color:#4fd1c5}.esc{background:#4fd1c5;color:#06201d;font-weight:700;border:0}
+  .selo{color:#4fd1c5;font-weight:700}#teste{margin-top:14px;width:100%;padding:12px}
+</style>
+<link rel="stylesheet" href="tema-brain.css">
+
+<script>/* demo: dados fixos no lugar da API do QG */(()=>{const G={"/api/voz": {"atual": 3, "vozes": [{"n": 1, "arquivo": "1-pt-BR-AntonioNeural.mp3"}, {"n": 2, "arquivo": "2-pt-BR-FranciscaNeural.mp3"}, {"n": 3, "arquivo": "3-pt-BR-ThalitaMultilingualNeural.mp3"}, {"n": 4, "arquivo": "4-en-US-AndrewMultilingualNeural.mp3"}, {"n": 5, "arquivo": "5-en-US-BrianMultilingualNeural.mp3"}]}, "/api/voz/pronuncia": {"escolha": "06_pt_Vaurrála.wav", "amostras": ["01_pt_Valhalla.wav", "02_pt_Valhala.wav", "03_pt_Valrála.wav", "04_pt_Valrrála.wav", "05_pt_Vau-rála.wav", "06_pt_Vaurrála.wav", "07_pt_Valhála.wav", "08_pt_Val-rála.wav"]}},P={"/api/voz": {"atual": 3, "vozes": [{"n": 1, "arquivo": "1-pt-BR-AntonioNeural.mp3"}, {"n": 2, "arquivo": "2-pt-BR-FranciscaNeural.mp3"}, {"n": 3, "arquivo": "3-pt-BR-ThalitaMultilingualNeural.mp3"}, {"n": 4, "arquivo": "4-en-US-AndrewMultilingualNeural.mp3"}, {"n": 5, "arquivo": "5-en-US-BrianMultilingualNeural.mp3"}]}, "/api/voz/pronuncia": {"escolha": "06_pt_Vaurrála.wav", "amostras": ["01_pt_Valhalla.wav", "02_pt_Valhala.wav", "03_pt_Valrála.wav", "04_pt_Valrrála.wav", "05_pt_Vau-rála.wav", "06_pt_Vaurrála.wav", "07_pt_Valhála.wav", "08_pt_Val-rála.wav"]}, "/api/voz/testar": {"ok": true}};window.fetch=async(u,o={})=>{u=String(u).split("?")[0];const m=(o.method||"GET").toUpperCase();const d=m==="POST"&&u in P?P[u]:G[u];if(d===undefined)return new Response("{}",{status:404});return new Response(JSON.stringify(d),{status:200,headers:{"content-type":"application/json"}})};})();</script></head>
+<body>
+<h1>🔊 Vozes da tela CONCLUÍDO</h1>
+<p class="sub">Clique em ▶ para ouvir aqui no navegador. Clique em <b>Escolher</b> para trocar. A escolhida aparece com ★ e a borda verde.</p>
+<div id="lista"></div>
+<button id="teste">👁 Ver a tela CONCLUÍDO com a voz escolhida (abre 1 vez, some em 6 s)</button>
+<h1 style="margin-top:36px">🗣 Pronúncia: "Valhalla" (cartoon dos guerreiros)</h1>
+<p class="sub">Mesma voz do narrador. Ouça e clique em <b>Escolher</b> na que soa certo. Eu refaço o vídeo com ela.</p>
+<div id="pron"><p class="sub">gerando as amostras…</p></div>
+<script>
+const INFO = { Antonio: 'masculina, brasileira', Francisca: 'feminina, brasileira', Thalita: 'feminina, brasileira',
+  Andrew: 'masculina, multilíngue (calorosa)', Brian: 'masculina, multilíngue (descontraída)' };
+const nome = f => f.split('-')[3].replace('Neural', '').replace('Multilingual', '').replace('.mp3', '');
+let tocando = null;
+async function carregar(r) {
+  const d = r || await (await fetch('/api/voz')).json();
+  document.getElementById('lista').innerHTML = d.vozes.map(v => {
+    const n = nome(v.arquivo), a = v.n === d.atual;
+    return `<div class="voz ${a ? 'atual' : ''}"><div class="num">${v.n}</div>
+      <div class="info"><b>${n}</b> ${a ? '<span class="selo">★ escolhida</span>' : ''}<small>${INFO[n] || ''}</small></div>
+      <button onclick="ouvir(${v.n})">▶ Ouvir</button>${a ? '' : `<button class="esc" onclick="escolher(${v.n})">Escolher</button>`}</div>`;
+  }).join('');
+}
+function ouvir(n) { if (tocando) tocando.pause(); tocando = new Audio('vozes/' + n + '.mp3'); tocando.play(); }
+async function escolher(n) {
+  carregar(await (await fetch('/api/voz', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ n }) })).json());
+  ouvir(n);
+}
+document.getElementById('teste').onclick = () => fetch('/api/voz/testar', { method: 'POST' });
+carregar();
+async function carregarPron(r) {
+  const d = r || await (await fetch('/api/voz/pronuncia')).json();
+  if (!d.amostras.length) return setTimeout(carregarPron, 5000);
+  document.getElementById('pron').innerHTML = d.amostras.map((f, i) => {
+    const a = f === d.escolha, rot = f.replace(/^\d+_/, '').replace('.wav', '').replace('_', ' · ');
+    return `<div class="voz ${a ? 'atual' : ''}"><div class="num">${i + 1}</div>
+      <div class="info"><b>${rot}</b> ${a ? '<span class="selo">★ escolhida</span>' : ''}</div>
+      <button onclick="ouvirPron('${f}')">▶ Ouvir</button>${a ? '' : `<button class="esc" onclick="escolherPron('${f}')">Escolher</button>`}</div>`;
+  }).join('');
+  if (d.amostras.length < 22) setTimeout(carregarPron, 5000);
+}
+function ouvirPron(f) { if (tocando) tocando.pause(); tocando = new Audio('vozes/pronuncia/' + encodeURIComponent(f)); tocando.play(); }
+async function escolherPron(f) {
+  carregarPron(await (await fetch('/api/voz/pronuncia', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ arquivo: f }) })).json());
+}
+carregarPron();
+</script>
+</body>
+</html>

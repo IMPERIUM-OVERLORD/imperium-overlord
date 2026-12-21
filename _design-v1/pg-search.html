@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Search</title><link rel="stylesheet" href="lic.css"></head>
+<body>
+<span class="frente">FRENTE 1</span><h1>SEARCH · EDITAIS</h1>
+<p class="sub">Editais com proposta aberta, direto do PNCP (Portal Nacional de Contratações Públicas). Escolha os filtros e clique em Buscar.</p>
+
+<form class="caixa filtros" id="f">
+  <label>Palavra-chave<input name="q" placeholder="ex.: limpeza, software, veículos"></label>
+  <label>Estado (UF)<select name="uf"><option value="">Todos</option></select></label>
+  <label>Modalidade<select name="mod">
+    <option value="">Todas</option><option value="6">Pregão eletrônico</option><option value="7">Pregão presencial</option>
+    <option value="4">Concorrência eletrônica</option><option value="5">Concorrência presencial</option>
+    <option value="8">Dispensa</option><option value="9">Inexigibilidade</option><option value="12">Credenciamento</option>
+    <option value="1">Leilão eletrônico</option><option value="3">Concurso</option></select></label>
+  <label>Esfera<select name="esfera"><option value="">Todas</option><option value="M">Municipal</option><option value="E">Estadual</option><option value="F">Federal</option></select></label>
+  <label>Registro de preços<select name="srp"><option value="">Tanto faz</option><option value="1">Só SRP</option><option value="0">Sem SRP</option></select></label>
+  <label>Propostas até<input name="ate" type="date" required></label>
+  <label>Valor mínimo (R$)<input name="vmin" type="number" min="0" step="1000"></label>
+  <label>Valor máximo (R$)<input name="vmax" type="number" min="0" step="1000"></label>
+  <button>Buscar</button>
+  <div class="segs" style="grid-column:1/-1">Segmentos: <span data-s="limpeza">limpeza</span><span data-s="TI">TI</span><span data-s="obras">obras</span><span data-s="saúde">saúde</span><span data-s="alimentação">alimentação</span><span data-s="veículos">veículos</span><span data-s="combustível">combustível</span><span data-s="material de escritório">material de escritório</span><span data-s="uniformes">uniformes</span><span data-s="segurança">segurança</span></div>
+</form>
+
+<div class="caixa">
+  <div class="status" id="st">Exemplo de resultado (design). Faça uma busca para ver editais reais.</div>
+  <table><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Valor estimado</th><th>Proposta até</th><th></th></tr></thead><tbody id="lista"><tr class="ex"><td>PREFEITURA DE VALE ALTO<br><small style="color:var(--dim)">Vale Alto / SP</small></td><td>Contratação de empresa para limpeza, asseio e conservação predial</td><td>Pregão - Eletrônico</td><td class="num">R$ 1.240.000,00</td><td class="num">08/01/2027, 09:00</td><td><a href="#" onclick="return false">Abrir edital ↗</a></td></tr><tr class="ex"><td>INSTITUTO FEDERAL<br><small style="color:var(--dim)">Curitiba / PR</small></td><td>Serviços continuados de suporte de TI e service desk</td><td>Concorrência - Eletrônica</td><td class="num">R$ 2.100.000,00</td><td class="num">12/01/2027, 10:00</td><td><a href="#" onclick="return false">Abrir edital ↗</a></td></tr><tr class="ex"><td>SAAE DE BELA VISTA<br><small style="color:var(--dim)">Bela Vista / MS</small></td><td>Registro de preços para produtos químicos de tratamento de água</td><td>Pregão - Eletrônico</td><td class="num">R$ 540.000,00</td><td class="num">03/01/2027, 08:30</td><td><a href="#" onclick="return false">Abrir edital ↗</a></td></tr></tbody></table>
+  <div style="text-align:center;margin-top:14px"><button class="leve" id="mais" hidden>Carregar mais</button></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const API = 'https://www.pncp.gov.br/api/consulta/v1/contratacoes/proposta';
+const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
+$('[name=uf]').insertAdjacentHTML('beforeend', UFS.map(u => `<option>${u}</option>`).join(''));
+$('[name=ate]').value = new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10);
+const brl = v => v == null ? '—' : v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const LOTE = 5;  // páginas de 50 lidas por clique (a API não filtra por palavra-chave)
+let filtro, pagina, totalPag, achados;
+
+function passa(c) {
+  const v = c.valorTotalEstimado;
+  return (!filtro.q || norm(c.objetoCompra + ' ' + c.orgaoEntidade?.razaoSocial).includes(norm(filtro.q)))
+    && (!filtro.srp || String(+!!c.srp) === filtro.srp)
+    && (!filtro.esfera || c.orgaoEntidade?.esferaId === filtro.esfera)
+    && (!filtro.vmin || (v ?? 0) >= +filtro.vmin) && (!filtro.vmax || (v ?? 0) <= +filtro.vmax);
+}
+function linha(c) {
+  const o = c.orgaoEntidade || {}, u = c.unidadeOrgao || {};
+  const link = `https://www.pncp.gov.br/app/editais/${o.cnpj}/${c.anoCompra}/${c.sequencialCompra}`;
+  const fim = c.dataEncerramentoProposta ? new Date(c.dataEncerramentoProposta).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+  return `<tr><td>${esc(o.razaoSocial)}<br><small style="color:var(--dim)">${esc(u.municipioNome)} / ${esc(u.ufSigla)}</small></td>
+    <td>${esc(c.objetoCompra)}</td><td>${esc(c.modalidadeNome)}</td><td class="num">${brl(c.valorTotalEstimado)}</td>
+    <td class="num">${fim}</td><td><a href="${link}" target="_blank" rel="noopener">Abrir edital ↗</a></td></tr>`;
+}
+async function carregar() {
+  $('#mais').hidden = true;
+  const ate = filtro.ate.replaceAll('-', '');
+  for (let n = 0; n < LOTE && pagina <= totalPag; n++, pagina++) {
+    $('#st').textContent = `Buscando no PNCP… página ${pagina}${totalPag < 1e9 ? ' de ' + totalPag : ''} · ${achados} edital(is) encontrado(s)`;
+    const p = new URLSearchParams({ dataFinal: ate, pagina, tamanhoPagina: 50 });
+    if (filtro.uf) p.set('uf', filtro.uf);
+    if (filtro.mod) p.set('codigoModalidadeContratacao', filtro.mod);
+    let d;
+    try { const r = await fetch(`${API}?${p}`); if (r.status === 204) { totalPag = 0; break; } if (!r.ok) throw new Error('HTTP ' + r.status); d = await r.json(); }
+    catch (e) { $('#st').textContent = `Não consegui falar com o PNCP (${e.message}). Tente de novo em instantes.`; return; }
+    totalPag = d.totalPaginas || 0;
+    const bons = (d.data || []).filter(passa);
+    achados += bons.length;
+    $('#lista').insertAdjacentHTML('beforeend', bons.map(linha).join(''));
+  }
+  const resta = pagina <= totalPag;
+  $('#st').textContent = `${achados} edital(is) encontrado(s)` + (resta ? ` · li ${pagina - 1} de ${totalPag} páginas do PNCP` : ' · busca completa');
+  if (!achados && !resta) $('#lista').innerHTML = '<tr><td colspan="6" class="vazio">Nenhum edital com esses filtros.</td></tr>';
+  $('#mais').hidden = !resta;
+}
+$('#f').onsubmit = e => { e.preventDefault(); filtro = Object.fromEntries(new FormData(e.target)); pagina = 1; totalPag = 1e9; achados = 0; $('#lista').innerHTML = ''; carregar(); };
+$('#mais').onclick = carregar;
+document.querySelector('.segs').onclick = e => { const s = e.target.dataset.s; if (!s) return; $('[name=q]').value = s; document.querySelectorAll('.segs span').forEach(x => x.classList.toggle('on', x === e.target)); };
+</script>
+</body></html>

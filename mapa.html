@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cérebro · Neuro-Telemetria</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#02060d;
+  --fg:#dcf2fc;
+  --dim:#769bb0;
+  --muted:#47687c;
+  --cy:#38bdf8;
+  --cy-hi:#7dd3fc;
+  --teal:#2dd4bf;
+  --am:#fbbf24;
+  --rose:#fb7185;
+  --borda:rgba(56,189,248,.16);
+  --borda-hi:rgba(56,189,248,.46);
+  --vidro:rgba(5,13,24,.74);
+  --vidro-forte:rgba(5,13,24,.90);
+  --orb:'Orbitron',sans-serif;
+  --sans:'Inter',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --col:268px;
+  --gap:14px;
+  --rad:14px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 55% 45%, #061526 0%, #02060d 72%);
+  color:var(--fg);
+  font:400 18.9px/1.5 var(--sans);
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(56,189,248,.22);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.45)}
+
+#g{position:fixed;inset:0}
+
+.vidro{
+  background:var(--vidro);
+  border:1px solid var(--borda);
+  border-radius:var(--rad);
+  backdrop-filter:blur(18px) saturate(145%);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  box-shadow:0 12px 40px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+button{
+  font:500 16.8px/1.2 var(--sans);
+  color:var(--fg);
+  background:rgba(12,32,52,.65);
+  border:1px solid rgba(56,189,248,.18);
+  border-radius:8px;
+  padding:6px 10px;
+  cursor:pointer;
+  transition:all .16s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+button:hover,button:focus-visible{
+  border-color:var(--borda-hi);
+  background:rgba(20,54,84,.85);
+  color:#fff;
+  outline:none;
+  box-shadow:0 0 14px rgba(56,189,248,.18);
+}
+button.on{
+  background:linear-gradient(135deg, rgba(14,116,144,.78), rgba(56,189,248,.32));
+  color:#fff;
+  border-color:var(--cy);
+  box-shadow:0 0 16px rgba(56,189,248,.25), inset 0 1px 0 rgba(255,255,255,.18);
+}
+input{font:inherit}
+code,pre,#q,.mono{font-family:var(--mono)}
+
+/* ── HUD superior esquerdo ── */
+#hud{
+  position:fixed;
+  top:var(--gap);
+  left:var(--gap);
+  z-index:6;
+  padding:12px 15px;
+  width:var(--col);
+  pointer-events:auto;
+}
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.marca{display:flex;align-items:center;gap:9px}
+.pulso-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--teal);
+  box-shadow:0 0 10px var(--teal);
+  animation:batida 2.4s infinite ease-in-out;
+}
+@keyframes batida{
+  0%,100%{transform:scale(.9);opacity:.75}
+  50%{transform:scale(1.25);opacity:1}
+}
+#hud h1{
+  margin:0;
+  font:700 25.2px/1 var(--orb);
+  letter-spacing:.14em;
+  background:linear-gradient(90deg, #fff 0%, #7dd3fc 60%, #2dd4bf 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.badge-demo{
+  display:none;
+  font:700 12.6px/1 var(--orb);
+  letter-spacing:.08em;
+  color:var(--am);
+  background:rgba(251,191,36,.12);
+  border:1px solid rgba(251,191,36,.35);
+  padding:3px 6px;border-radius:5px;
+}
+body.demo .badge-demo{display:none}
+#stats{
+  margin:8px 0 9px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  font:500 15.4px/1.2 var(--mono);
+  font-variant-numeric:tabular-nums;
+  color:var(--dim);
+}
+.kpi{
+  background:rgba(56,189,248,.07);
+  border:1px solid rgba(56,189,248,.13);
+  border-radius:6px;
+  padding:3px 6px;
+  display:inline-flex;
+  align-items:baseline;
+  gap:4px;
+}
+.kpi b{color:var(--fg);font-weight:600}
+.eeg-wrap{
+  position:relative;
+  background:rgba(2,8,16,.65);
+  border:1px solid rgba(56,189,248,.14);
+  border-radius:8px;
+  padding:4px 6px 2px;
+  overflow:hidden;
+}
+#eeg{display:block;width:100%;height:32px}
+#eegtxt{
+  margin-top:4px;
+  display:flex;
+  justify-content:space-between;
+  font:600 13.3px/1 var(--orb);
+  letter-spacing:.06em;
+  white-space:nowrap;
+  color:var(--muted);
+}
+#eegtxt span:last-child{color:var(--teal)}
+
+/* ── Barra superior direita ── */
+#topo{
+  position:fixed;
+  top:var(--gap);
+  right:var(--gap);
+  left:calc(var(--gap)*2 + var(--col));
+  z-index:8;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  pointer-events:none;
+}
+#topo > *{pointer-events:auto}
+#busca{position:relative;width:300px;flex:0 1 300px}
+#busca::before{
+  content:'⌕';
+  position:absolute;
+  left:11px;top:50%;transform:translateY(-52%);
+  color:var(--dim);font-size:21px;pointer-events:none;
+}
+#busca::after{
+  content:'/';
+  position:absolute;
+  right:9px;top:50%;transform:translateY(-50%);
+  font:600 14px/1 var(--mono);
+  color:var(--dim);
+  background:rgba(56,189,248,.09);
+  border:1px solid rgba(56,189,248,.2);
+  padding:3px 6px;border-radius:5px;
+  pointer-events:none;
+}
+#q{
+  width:100%;
+  padding:8px 34px 8px 30px;
+  background:var(--vidro-forte);
+  color:var(--fg);
+  border:1px solid var(--borda);
+  border-radius:10px;
+  font-size:17.5px;
+  backdrop-filter:blur(16px);
+  box-shadow:0 8px 28px rgba(0,0,0,.45);
+  transition:border-color .16s, box-shadow .16s;
+}
+#q::placeholder{color:var(--muted)}
+#q:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+
+#res{
+  position:absolute;
+  top:44px;left:0;right:0;
+  max-height:60vh;overflow:auto;
+  display:none;padding:8px;
+}
+#res.on{display:block}
+#res h4{
+  margin:8px 6px 4px;
+  font:700 13.3px var(--orb);
+  letter-spacing:.14em;
+  color:var(--dim);
+}
+#res .it{
+  padding:7px 9px;border-radius:8px;cursor:pointer;
+  display:flex;gap:9px;align-items:center;
+  font-size:18.2px;
+  transition:background .12s;
+}
+#res .it.sel,#res .it:hover{background:rgba(56,189,248,.14)}
+#res small{color:var(--dim);font-size:15.4px}
+
+#barra{
+  display:flex;
+  gap:8px;
+  padding:5px 8px;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.grp{
+  display:flex;gap:3px;align-items:center;
+  padding-right:8px;
+  border-right:1px solid rgba(56,189,248,.12);
+}
+.grp:last-child{padding-right:0;border-right:0}
+.grp>span{
+  font:700 13.3px var(--orb);
+  color:var(--muted);
+  letter-spacing:.12em;
+  margin-right:4px;
+}
+#barra button{padding:5px 9px;font-size:16.1px;border-radius:7px}
+
+/* ── Sidebar de Filtros ── */
+#filtros{
+  position:fixed;
+  top:var(--topo-filtros,176px);
+  bottom:var(--gap);
+  left:var(--gap);
+  width:var(--col);
+  z-index:6;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1), opacity .22s;
+}
+#filtros.recolhido{
+  transform:translateX(calc(-100% - 20px));
+  opacity:0;
+  pointer-events:none;
+}
+#bFiltrosAbrir{
+  position:fixed;
+  top:var(--topo-filtros,176px);left:var(--gap);
+  z-index:6;
+  display:none;
+  padding:8px 11px;
+  font:600 15.4px var(--orb);
+  letter-spacing:.08em;
+}
+#filtros.recolhido + #bFiltrosAbrir{display:inline-flex}
+/* 06/12/2026: setas para recolher o card CÉREBRO e a barra do topo (tela clean) */
+body.hud-min #stats,body.hud-min .eeg-wrap{display:none}
+body.topo-min #busca,body.topo-min #barra{display:none}
+.f-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px 9px;
+  border-bottom:1px solid rgba(56,189,248,.1);
+}
+.f-head span{font:700 14.7px var(--orb);letter-spacing:.14em;color:var(--cy-hi)}
+.f-scroll{flex:1;overflow:auto;padding:10px 14px 14px}
+#filtros h3{
+  margin:14px 0 6px;
+  font:700 14px var(--orb);
+  letter-spacing:.12em;
+  color:var(--dim);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+#filtros h3:first-child{margin-top:2px}
+#filtros h3 .todas{display:flex;gap:3px;flex-shrink:0}
+#filtros h3 .todas button{
+  padding:2px 6px;font-size:14px;border-radius:5px;
+  background:rgba(56,189,248,.06);color:var(--dim);border-color:transparent;
+}
+#filtros h3 .todas button:hover{color:var(--fg);border-color:var(--borda)}
+.fl{
+  display:flex;align-items:center;gap:8px;
+  padding:4px 6px;margin:0 -6px;
+  border-radius:7px;
+  cursor:pointer;font-size:17.5px;user-select:none;
+  transition:background .12s;
+}
+.fl:hover{background:rgba(56,189,248,.07)}
+.fl input[type="checkbox"]{
+  appearance:none;-webkit-appearance:none;
+  width:14px;height:14px;flex:none;
+  border-radius:4px;
+  border:1px solid rgba(56,189,248,.35);
+  background:rgba(2,10,18,.8);
+  display:grid;place-items:center;
+  cursor:pointer;margin:0;
+  transition:all .14s;
+}
+.fl input[type="checkbox"]:checked{
+  background:var(--cy);border-color:var(--cy);
+  box-shadow:0 0 8px rgba(56,189,248,.45);
+}
+.fl input[type="checkbox"]:checked::after{
+  content:'';width:6px;height:6px;
+  background:#02101a;border-radius:1.5px;
+}
+.fl .n{
+  margin-left:auto;color:var(--muted);
+  font:500 15.4px var(--mono);font-variant-numeric:tabular-nums;
+}
+.fl .olho{
+  padding:2px 5px;font-size:15.4px;border-radius:5px;
+  background:transparent;border-color:transparent;color:var(--dim);
+  opacity:.55;
+}
+.fl:hover .olho{opacity:1}
+.fl .olho:hover{background:rgba(56,189,248,.14);color:#fff}
+.bolinha{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  box-shadow:0 0 8px currentColor;flex:none;
+}
+
+/* ── Painel direito (Neurônio selecionado) ── */
+#painel{
+  position:fixed;
+  top:72px;right:var(--gap);bottom:76px;
+  width:420px;z-index:7;
+  padding:0;
+  overflow:hidden;
+  display:flex;flex-direction:column;
+  transform:translateX(calc(100% + 28px));
+  transition:transform .3s cubic-bezier(.22,1,.36,1);
+}
+#painel.on{transform:none}
+#pc{overflow:auto;padding:20px 22px 26px;flex:1}
+#x{
+  position:absolute;top:14px;right:14px;z-index:2;
+  width:28px;height:28px;padding:0;justify-content:center;border-radius:8px;
+}
+#painel .reg{
+  font:700 14.7px var(--orb);letter-spacing:.15em;
+  display:flex;align-items:center;gap:6px;padding-right:34px;
+}
+#painel h2{margin:6px 0 4px;color:#fff;font:700 25.2px/1.25 var(--orb);letter-spacing:.03em;padding-right:32px}
+#painel .info{
+  cursor:pointer;font-size:16.8px;opacity:.75;margin-left:4px;
+  display:inline-grid;place-items:center;
+  width:18px;height:18px;border-radius:50%;
+  border:1px solid var(--borda);color:var(--cy);
+}
+#painel .info:hover{opacity:1;border-color:var(--cy)}
+#painel .ciencia{
+  display:none;font-size:16.8px;line-height:1.55;color:var(--fg);
+  background:rgba(56,189,248,.07);border:1px solid var(--borda);
+  border-radius:9px;padding:10px 12px;margin:10px 0;
+}
+#painel .ciencia.on{display:block}
+#painel .por-que{
+  font-size:16.8px;color:var(--dim);
+  border-left:2px solid var(--cy);
+  padding:2px 0 2px 10px;margin:10px 0;
+}
+#painel dl{
+  display:grid;grid-template-columns:96px 1fr;gap:6px 12px;
+  margin:14px 0;padding:12px;
+  background:rgba(2,10,18,.55);border:1px solid rgba(56,189,248,.1);
+  border-radius:10px;font-size:17.5px;
+}
+#painel dt{color:var(--muted);font-size:16.1px}
+#painel dd{margin:0;word-break:break-word;font-variant-numeric:tabular-nums}
+#painel h3{
+  font:700 14.7px var(--orb);letter-spacing:.13em;
+  color:var(--cy-hi);margin:18px 0 8px;
+}
+#painel pre{
+  white-space:pre-wrap;font:400 16.8px/1.5 var(--mono);
+  background:rgba(2,10,18,.78);border:1px solid rgba(56,189,248,.12);
+  padding:12px;border-radius:10px;max-height:320px;overflow:auto;
+}
+.sin{
+  display:flex;gap:8px;align-items:center;
+  padding:6px 8px;border-radius:8px;cursor:pointer;font-size:17.5px;
+  transition:background .12s;
+}
+.sin:hover{background:rgba(56,189,248,.12)}
+.sin .tipo{font-size:15.4px;color:var(--dim);min-width:74px;font-family:var(--mono)}
+.sin .peso{margin-left:auto;height:4px;background:linear-gradient(90deg,var(--cy),var(--teal));border-radius:99px;opacity:.85}
+.sug{border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.04);margin:4px 0}
+.sug .acoes{display:flex;gap:4px}
+.tag{
+  display:inline-block;font:500 15.4px var(--mono);
+  padding:2px 8px;border:1px solid rgba(56,189,248,.2);
+  background:rgba(56,189,248,.06);border-radius:99px;
+  margin:0 4px 4px 0;color:var(--dim);
+}
+.st{font:600 14.7px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14);color:var(--cy-hi)}
+.st.mal{background:rgba(251,113,133,.18);color:#fda4af;border:1px solid rgba(251,113,133,.3)}
+.st.bem{background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.3)}
+
+/* ── Doca / Gaveta inferior ── */
+#gaveta{
+  position:fixed;
+  left:calc(var(--gap)*2 + var(--col));
+  right:var(--gap);
+  bottom:var(--gap);
+  z-index:6;
+  max-height:50vh;
+  display:flex;flex-direction:column;
+  transition:left .28s cubic-bezier(.22,1,.36,1);
+}
+body.sem-filtros #gaveta{left:var(--gap)}
+#gaveta .abas{
+  display:flex;gap:6px;padding:7px 9px;flex-wrap:wrap;align-items:center;
+}
+#gaveta .abas button{
+  font:500 17.5px var(--sans);
+  padding:7px 12px;
+  border-radius:9px;
+  background:transparent;
+  border-color:transparent;
+  color:var(--dim);
+}
+#gaveta .abas button:hover{background:rgba(56,189,248,.1);color:var(--fg);border-color:rgba(56,189,248,.2)}
+#gaveta .abas button.on{
+  background:linear-gradient(135deg, rgba(14,116,144,.75), rgba(56,189,248,.25));
+  color:#fff;border-color:var(--cy);
+}
+#gFechar{margin-left:auto;display:none;padding:6px 10px!important}
+#gaveta.aberta #gFechar{display:inline-flex}
+#gcont{
+  overflow:auto;padding:4px 16px 16px;
+  display:none;font-size:18.2px;
+  border-top:1px solid rgba(56,189,248,.1);
+}
+#gaveta.aberta #gcont{display:block}
+#gcont h4{color:var(--cy-hi);margin:14px 0 8px;font:700 15.4px var(--orb);letter-spacing:.12em}
+#gcont table{border-collapse:collapse;width:100%}
+#gcont td,#gcont th{border-bottom:1px solid rgba(56,189,248,.1);padding:7px 10px;text-align:left;vertical-align:top}
+#gcont th{color:var(--muted);font:600 15.4px var(--orb);letter-spacing:.08em}
+#gcont .lnk{color:var(--cy-hi);cursor:pointer;text-decoration:none;border-bottom:1px dotted rgba(56,189,248,.5)}
+#gcont .lnk:hover{color:#fff;border-bottom-style:solid}
+#gcont code{background:rgba(2,10,18,.75);border:1px solid rgba(56,189,248,.14);padding:2px 6px;border-radius:5px;font-size:16.8px}
+#gcont pre{background:rgba(2,10,18,.82);border:1px solid rgba(56,189,248,.14);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:16.8px}
+
+.colunas{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
+.cartao{
+  border:1px solid rgba(56,189,248,.14);
+  background:rgba(4,14,26,.65);
+  border-radius:10px;padding:11px 13px;
+  transition:border-color .15s;
+}
+.cartao:hover{border-color:rgba(56,189,248,.34)}
+.cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px}
+.cap-card{
+  border:1px solid rgba(56,189,248,.16);
+  background:linear-gradient(160deg, rgba(8,22,40,.8), rgba(4,11,22,.85));
+  border-radius:11px;padding:12px 14px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.cap-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cap-num{font:700 14px var(--orb);color:var(--cy);background:rgba(56,189,248,.12);padding:3px 7px;border-radius:6px;letter-spacing:.08em}
+.cap-tit{font:600 19.6px var(--sans);color:#fff}
+.cap-desc{font-size:17.5px;color:var(--dim);line-height:1.45}
+.cap-meta{margin-top:auto;padding-top:6px;border-top:1px solid rgba(56,189,248,.1);font:500 15.4px var(--mono);color:var(--teal);display:flex;justify-content:space-between}
+
+/* ── Poda · integridade ── */
+.poda-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px}
+.poda-topo .saude{font-size:18.2px;font-weight:600;margin-right:6px}
+.chip{font:500 15.4px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--borda);color:var(--dim)}
+.chip.ok{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08);color:#5eead4}
+.chip.alerta{border-color:rgba(251,191,36,.4);color:var(--am)}
+.poda{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
+.pcard{border:1px solid var(--borda);border-radius:11px;background:rgba(4,14,26,.7);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.pcard.alerta{border-color:rgba(251,191,36,.35)}
+.pcard header{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(56,189,248,.1)}
+.pcard header b{font:600 17.5px var(--sans)}
+.pcard header .cont{margin-left:auto;font:600 15.4px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14)}
+.pcard.alerta header .cont{background:rgba(251,191,36,.16);color:var(--am)}
+.pcard .expl{margin:0;padding:7px 12px 0;font-size:16.1px;color:var(--dim)}
+.pcard .itens{padding:8px 10px 10px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:5px}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(2,10,18,.75);border:1px solid rgba(56,189,248,.1);min-width:0}
+.pitem:hover{border-color:var(--borda-hi)}
+.pitem .txt{min-width:0;display:flex;flex-direction:column;gap:1px}
+.pitem .txt>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pitem .rel{font:500 14.7px var(--mono);color:var(--am)}
+.pitem .rel::before{content:'↳ '}
+.pitem .seta{color:var(--dim)}
+.pitem.sug{border-style:dashed;border-color:rgba(251,191,36,.4)}
+.pacoes{display:flex;gap:4px}
+.pacoes button{width:28px;height:26px;padding:0;justify-content:center;border-radius:7px;font-size:18.2px}
+.pacoes .sim{border-color:rgba(45,212,191,.4);color:#5eead4}.pacoes .sim:hover{background:rgba(45,212,191,.2)}
+.pacoes .nao{border-color:rgba(251,113,133,.4);color:#fda4af}.pacoes .nao:hover{background:rgba(251,113,133,.2)}
+.qtd{font:600 14.7px var(--mono);padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.15)}
+
+/* ── Feed ao vivo & Dica ── */
+#ao-vivo{
+  position:fixed;
+  right:var(--gap);
+  top:72px;
+  z-index:5;
+  display:flex;flex-direction:column;align-items:flex-end;gap:4px;
+  max-width:340px;pointer-events:none;
+}
+/* 06/12/2026: notificações no lado direito, menores que o resto (12,6px = 9,7 +30%, 06/12 20:06) */
+#ao-vivo div{
+  background:rgba(5,16,30,.78);
+  border:1px solid rgba(56,189,248,.22);
+  border-left:2px solid var(--teal);
+  backdrop-filter:blur(10px);
+  border-radius:8px;
+  padding:4px 8px;
+  font:500 12.6px var(--mono);
+  color:var(--fg);
+  animation:some 8s forwards;
+}
+@keyframes some{
+  0%{opacity:0;transform:translateY(-4px)}
+  8%{opacity:1;transform:none}
+  80%{opacity:.85}
+  100%{opacity:0}
+}
+
+#estado{
+  position:fixed;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  z-index:20;
+  background:radial-gradient(circle at center, #06182c 0%, #02060d 75%);
+  color:var(--cy-hi);
+  font:600 18.2px var(--orb);letter-spacing:.22em;text-align:center;padding:24px;
+}
+#estado.fora{display:none}
+.spinner{
+  width:38px;height:38px;border-radius:50%;
+  border:2px solid rgba(56,189,248,.15);
+  border-top-color:var(--cy);
+  animation:gira 1s linear infinite;
+}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+#dica{
+  position:fixed;right:var(--gap);bottom:calc(var(--gap) + 52px);
+  font:500 14.7px var(--mono);color:var(--muted);
+  z-index:4;text-align:right;pointer-events:none;
+  background:rgba(2,8,16,.55);padding:3px 8px;border-radius:6px;
+}
+#gaveta.aberta ~ #dica{display:none}
+
+@media (max-width:1280px){
+  #busca{width:230px;flex-basis:230px}
+}
+@media (max-width:960px){
+  #filtros,#bFiltrosAbrir{display:none!important}
+  #topo{left:var(--gap)}
+  #gaveta,#ao-vivo{left:var(--gap)!important}
+  #painel{width:calc(100% - 28px)}
+  #hud{width:auto;max-width:260px}
+}
+</style>
+<style>/* 09/12/2026: mapa 3D no celular, limpo como app (sem filtros laterais, barra só com o essencial) */
+@media (max-width:760px){
+  #filtros,#bFiltrosAbrir,#eeg,#eegtxt,#stats{display:none!important}
+  #hud{top:8px!important;left:8px!important;width:auto!important;max-width:46vw;padding:8px 12px!important}
+  #hud>*:not(.hud-top){display:none!important}
+  #topo{top:8px!important;left:auto!important;right:8px!important;width:50vw;justify-content:flex-end!important}
+  #topo #busca,#topo .busca{width:100%!important;min-width:0!important}
+  #barra{position:fixed!important;left:8px;right:8px;top:58px;justify-content:center;padding:6px!important;border-radius:14px}
+  #barra .grp{border:0!important;padding:0!important}
+  #barra .grp:not(:has(#bExpandir,#bGirar,#bVoltar,#bNomes)){display:none!important}
+  #barra button:not(#bExpandir):not(#bGirar):not(#bVoltar):not(#bNomes){display:none!important}
+  #barra button{font-size:14px!important;padding:8px 12px!important}
+  #gaveta{left:8px!important;right:8px!important;bottom:8px!important;max-height:46vh!important;border-radius:16px}
+  #gaveta [role=tablist],#gaveta .abas-g,#gaveta>div:first-child{overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;scrollbar-width:none}
+  #gcont{font-size:15px!important;padding:4px 12px 12px!important}
+  #painel{top:auto!important;left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;max-height:62vh;transform:translateY(calc(100% + 20px))}
+  #painel.on{transform:none!important}
+}
+@media (max-width:760px){#gaveta [role=tablist] button[data-aba="n8n"],#gaveta [role=tablist] button[data-aba="tarefas"],#gaveta [role=tablist] button[data-aba="poda"],#gaveta [role=tablist] button[data-aba="alertas"],#gaveta [role=tablist] button[data-aba="dados"]{display:none!important}}
+/* 09/12/2026: painéis recolhidos dentro de FILTROS NEURAIS */
+#gaveta:not(.aberta){display:none!important}
+#gaveta .abas{justify-content:flex-end}
+#fPaineis{margin:2px 0 12px;border:1px solid rgba(56,189,248,.18);border-radius:10px;background:rgba(8,20,40,.45)}
+#fPaineis summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 12.5px var(--orb,Orbitron,sans-serif);letter-spacing:.14em;color:var(--cy-hi,#7dd3fc);display:flex;justify-content:space-between}
+#fPaineis summary::-webkit-details-marker{display:none}
+#fPaineis summary i{font-style:normal;transition:transform .2s}
+#fPaineis[open] summary i{transform:rotate(90deg)}
+#fPaineis .fp-lista{display:flex;flex-direction:column;gap:4px;padding:0 8px 10px}
+#fPaineis .fp-lista button{text-align:left;width:100%}
+
+/* ═══ 19/12/2026: card CÉREBRO do BRAINSTORM (cópia das regras de 15/12 da previa-neuro-telemetria.html) ═══ */
+#hud{max-height:calc(100vh - var(--gap)*2 - 70px);overflow:auto;scrollbar-width:thin}
+body.hud-min .hud-sec{display:none}
+.hud-sec{margin-top:10px;border-top:1px solid rgba(56,189,248,.12);padding-top:8px}
+.hs-cab{width:100%;display:flex!important;align-items:center;gap:9px;padding:7px 6px!important;background:none!important;border:0!important;
+  font:700 13.5px var(--orb)!important;letter-spacing:.16em;color:var(--cy-hi)!important;cursor:pointer;text-align:left;transition:color .2s,padding .2s}
+.hs-cab i{font-style:normal;font-size:9px;color:var(--teal);text-shadow:0 0 8px var(--teal)}
+.hs-cab em{margin-left:auto;font-style:normal;color:var(--dim);transition:transform .3s}
+.hs-cab:hover{color:#fff!important;padding-left:10px!important}
+.hud-sec.aberta>.hs-cab em{transform:rotate(90deg);color:var(--cy)}
+.hs-corpo{display:none}
+.hud-sec.aberta>.hs-corpo{display:block;animation:hsAbre .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes hsAbre{from{opacity:0;transform:translateY(-6px)}}
+.hs-corpo .f-scroll{padding:4px 2px 8px;overflow:visible}
+#hud #barra{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:4px 2px 8px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
+#hud #barra .grp{flex-wrap:wrap;gap:4px;padding:0 0 8px;border-right:0;border-bottom:1px solid rgba(56,189,248,.1)}
+#hud #barra .grp:last-child{border-bottom:0}
+#hud #barra .grp>span{width:100%;margin:0 0 2px}
+#hud #barra button{font-size:14.5px;padding:5px 9px}
+@media(prefers-reduced-motion:reduce){.hud-sec *{animation:none!important;transition:none!important}}
+/* 06/12/2026: setas para recolher o card CÉREBRO e a barra do topo (tela clean) */
+body.hud-min #stats,body.hud-min .eeg-wrap{display:none}
+.hud-sec.menu>.hs-cab{font-size:14.5px!important;letter-spacing:.24em;color:#fff!important}
+.hud-sec.menu>.hs-cab i{color:#f472b6;text-shadow:0 0 8px #f472b6}
+.hud-sec.menu>.hs-corpo{padding-left:6px;border-left:1px solid rgba(56,189,248,.18);margin-left:4px}
+.hud-sec.sub{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(56,189,248,.1)}
+.hud-sec.sub>.hs-cab{font-size:12.5px!important}
+.hud-sec.sub>.hs-cab span{display:flex;flex-direction:column;gap:2px}
+.hud-sec.sub>.hs-cab small{font:500 11.5px var(--mono);letter-spacing:0;color:var(--dim);text-transform:none}
+.menu-lista{flex-direction:column;gap:2px;padding:2px 0 6px}
+.hud-sec.aberta>.menu-lista{display:flex!important}
+.menu-lista button{justify-content:flex-start;text-align:left;font:500 15px var(--sans)!important;padding:7px 10px!important;border-radius:8px;background:none!important;border:1px solid transparent!important;color:var(--dim)!important;transition:padding .2s,color .2s,background .2s}
+.menu-lista button:hover{color:#fff!important;padding-left:14px!important;background:rgba(56,189,248,.08)!important}
+.menu-lista button.on{color:#fff!important;background:linear-gradient(90deg,rgba(14,116,144,.7),rgba(56,189,248,.12))!important;border-color:rgba(56,189,248,.35)!important}
+/* ═══ 15/12/2026 (Thiago): card CÉREBRO tecnológico · fonte +25% (zoom) · nada amontoado ═══ */
+#hud{zoom:1.25;width:300px!important;padding:14px 16px 16px!important;border-radius:0!important;border:0!important;
+  max-height:calc((100vh - var(--gap)*2 - 24px)/1.25)!important;
+  background:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px) 0 0/24px 100%,linear-gradient(165deg,rgba(7,22,40,.95),rgba(2,8,18,.96) 70%)!important;
+  box-shadow:inset 0 0 0 1px rgba(56,189,248,.24),inset 0 1px 0 rgba(125,211,252,.35),0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(56,189,248,.08)!important;
+  clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+#hud h1{letter-spacing:.22em}
+/* números */
+#hud #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px}
+#hud .kpi{--k:#38bdf8;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:9px 10px 8px;border:0;border-radius:0;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--k) 13%,transparent),color-mix(in srgb,var(--k) 3%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 22%,transparent);transition:box-shadow .25s,transform .25s}
+#hud .kpi::before,#hud .kpi::after{content:"";position:absolute;width:7px;height:7px;border:1.5px solid var(--k);filter:drop-shadow(0 0 4px var(--k))}
+#hud .kpi::before{left:0;top:0;border-right:0;border-bottom:0}
+#hud .kpi::after{right:0;bottom:0;border-left:0;border-top:0}
+#hud .kpi:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent),0 0 16px color-mix(in srgb,var(--k) 25%,transparent)}
+#hud .kpi b{font:700 18px/1 var(--orb);color:#fff;letter-spacing:.02em;text-shadow:0 0 12px color-mix(in srgb,var(--k) 70%,transparent)}
+#hud .kpi small{font:600 9.5px/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 55%,#8fb3c8);white-space:nowrap}
+#hud .kpi.largo{grid-column:span 2;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
+#hud .kpi.largo b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--k);box-shadow:0 0 10px var(--k);vertical-align:middle;animation:batida 2.4s infinite ease-in-out}
+#hud .kpi.data{--k:#64748b;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px}
+#hud .kpi.data b{font:600 12.5px var(--mono);text-shadow:none;color:#cfe6f3}
+#hud .eeg-wrap{border-radius:0;box-shadow:inset 0 0 0 1px rgba(45,212,191,.2);border:0;margin-top:12px}
+/* seções */
+#hud .hud-sec{border-top:0;margin-top:8px;padding-top:0}
+#hud .hud-sec.menu>.hs-cab{position:relative;padding:10px 10px!important;background:linear-gradient(90deg,rgba(244,114,182,.14),transparent)!important;box-shadow:inset 2px 0 0 #f472b6;font-size:13.5px!important}
+#hud .hud-sec.menu>.hs-corpo{border-left:1px solid rgba(56,189,248,.16);margin:6px 0 0 6px;padding-left:8px}
+#hud .hud-sec.sub{margin-top:6px;border:0;padding:0;background:rgba(56,189,248,.035);box-shadow:inset 0 0 0 1px rgba(56,189,248,.1)}
+#hud .hud-sec.sub>.hs-cab{padding:9px 10px!important;font-size:11.5px!important;letter-spacing:.18em}
+#hud .hud-sec.sub>.hs-cab small{font-size:10.5px;margin-top:2px}
+#hud .hud-sec.sub.aberta{box-shadow:inset 0 0 0 1px rgba(56,189,248,.28),inset 2px 0 0 var(--cy,#38bdf8)}
+#hud .hud-sec.sub>.hs-corpo{padding:2px 10px 10px}
+#hud .menu-lista button{font-size:13.5px!important;padding:7px 9px!important}
+/* filtros */
+#hud .f-scroll{padding:0!important}
+#hud .f-scroll h3{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 6px;padding:0 0 6px;border-bottom:1px solid rgba(56,189,248,.14);font:700 9.5px/1 var(--orb);letter-spacing:.12em;color:#9fd8f5;white-space:nowrap}
+#hud .f-scroll h3:first-child{margin-top:6px}
+#hud .f-scroll h3 .todas{display:inline-flex;flex:none;gap:2px;padding:2px;background:rgba(2,8,16,.85);box-shadow:inset 0 0 0 1px rgba(56,189,248,.2)}
+#hud .f-scroll h3 .todas button{padding:4px 8px!important;border:0!important;border-radius:0!important;background:none!important;font:600 9.5px/1 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:#7f9bb0!important;transition:background .2s,color .2s}
+#hud .f-scroll h3 .todas button:hover{background:rgba(56,189,248,.2)!important;color:#fff!important}
+#hud .fl{font-size:13.5px;line-height:1.25;padding:5px 7px;margin:1px 0;border-radius:0;gap:9px}
+#hud .fl:hover{background:linear-gradient(90deg,rgba(56,189,248,.12),transparent)}
+#hud .fl input[type="checkbox"]{width:13px;height:13px;border-radius:2px}
+#hud .fl .n{margin-left:auto;flex:none;min-width:26px;text-align:center;padding:2px 6px;font:600 10.5px var(--mono);color:#9fd8f5;background:rgba(56,189,248,.1)}
+#hud .fl .olho{flex:none}
+#hud #limpar{border-radius:0!important;font:600 11px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;padding:9px!important;background:rgba(251,113,133,.08)!important;border:1px solid rgba(251,113,133,.3)!important;color:#fda4af!important}
+#hud #limpar:hover{background:rgba(251,113,133,.18)!important;color:#fff!important}
+/* configurações */
+#hud #barra{gap:12px!important;padding:4px 0 4px!important}
+#hud #barra .grp{display:grid!important;gap:5px;padding:0!important;border:0!important}
+#hud #barra .grp>span{grid-column:1/-1;margin:0 0 1px!important;font:700 9.5px var(--orb);letter-spacing:.2em;color:#7f9bb0}
+#hud #barra button{margin:0!important;border-radius:0!important;font:600 12px/1.1 var(--sans)!important;padding:8px 6px!important;justify-content:center;text-align:center;
+  background:rgba(56,189,248,.05)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,.16);color:#a9c7d8!important;transition:background .2s,box-shadow .2s,color .2s,transform .15s}
+#hud #barra button:hover{color:#fff!important;background:rgba(56,189,248,.14)!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,.45),0 0 14px rgba(56,189,248,.18);transform:translateY(-1px)}
+#hud #barra button.on{color:#fff!important;background:linear-gradient(180deg,rgba(14,116,144,.75),rgba(8,60,90,.6))!important;box-shadow:inset 0 0 0 1px rgba(103,232,249,.65),0 0 16px rgba(34,211,238,.25)}
+#hud #barra .seg{grid-template-columns:repeat(var(--n,2),1fr);gap:0;padding:2px!important;background:rgba(2,8,16,.85);box-shadow:inset 0 0 0 1px rgba(56,189,248,.16)}
+#hud #barra .seg>span{padding:0 0 6px 2px;background:#0000}
+#hud #barra .seg button{box-shadow:none;background:none!important}
+#hud #barra .grp.seg:has([data-prof]){--n:3}
+#hud #barra .exibir{grid-template-columns:1fr 1fr}
+#hud #barra .exibir button{justify-content:flex-start;text-align:left;padding-left:30px!important;position:relative}
+#hud #barra .exibir button::before{content:"";position:absolute;left:9px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:5px;background:rgba(127,155,176,.25);box-shadow:inset 0 0 0 1px rgba(127,155,176,.4);transition:all .25s}
+#hud #barra .exibir button.on::before{background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+#hud #barra .acoes{grid-template-columns:repeat(3,1fr)}
+#hud #barra .seg button.on{background:linear-gradient(180deg,rgba(14,116,144,.85),rgba(8,60,90,.7))!important;box-shadow:inset 0 0 0 1px rgba(103,232,249,.7),0 0 14px rgba(34,211,238,.3)!important;color:#fff!important}
+#hud #barra .acoes button{white-space:nowrap;font-size:11.5px!important;padding:8px 3px!important}
+#hud .f-scroll h3 .todas button{padding:4px 6px!important;font-size:9px!important;letter-spacing:.06em}
+#hud .f-scroll h3{letter-spacing:.08em!important;min-width:0}
+@media(prefers-reduced-motion:reduce){#hud .kpi,#hud #barra button{transition:none}}
+#filtros,#bFiltrosAbrir{display:none!important}
+#hud .menu-lista button{width:100%}
+</style><style id="temaInverte">/* 19/12/2026: tema claro no Cérebro (chave sol/lua do IMPERIUM): inverte as cores, o 3D clareia junto */
+html.tema-inverte{background:#f4f7fb!important}html.tema-inverte body{filter:invert(1) hue-rotate(180deg)}
+html.tema-inverte body :is(img,video,picture){filter:invert(1) hue-rotate(180deg)}</style>
+<script>(function(){const t=()=>document.documentElement.classList.toggle('tema-inverte',localStorage.getItem('imperiumTema')==='claro');t();addEventListener('storage',e=>{if(e.key==='imperiumTema')t();});})();</script>
+</head>
+<body>
+<div id="estado" role="status"><div class="spinner"></div><div>DESPERTANDO O CÉREBRO…</div></div>
+<div id="g" aria-label="Cérebro 3D: neurônios e sinapses"></div>
+
+<header id="hud" class="vidro">
+  <div class="hud-top">
+    <div class="marca"><span class="pulso-dot"></span><h1>CÉREBRO</h1></div>
+    <span class="badge-demo" title="Rodando com dados simulados para visualização">PRÉVIA</span>
+    <button id="bHud" title="Recolher/abrir o card" style="padding:2px 7px;font-size:15.4px">▲</button>
+  </div>
+  <div class="eeg-wrap">
+    <canvas id="eeg" width="236" height="32" aria-hidden="true"></canvas>
+  </div>
+  <!-- 19/12/2026: MENU dentro do CÉREBRO, igual ao BRAINSTORM (15/12): tudo num card só, fechado até abrir -->
+  <section class="hud-sec menu" data-hs="menu">
+    <button class="hs-cab" type="button"><i>◆</i>MENU<em>▸</em></button>
+    <div class="hs-corpo">
+  <section class="hud-sec sub" data-hs="op">
+    <button class="hs-cab" type="button"><i>◇</i><span>OPERAÇÃO<small>as 12 frentes do IMPERIUM</small></span><em>▸</em></button>
+    <div class="hs-corpo menu-lista">
+      <button type="button" data-imp="readequada">⚖ Prop. Readequada</button>
+      <button type="button" data-imp="exequibilidade">📊 Exequibilidade</button>
+      <button type="button" data-imp="documentos">🗂 Documentos</button>
+      <button type="button" data-imp="garimpo">⛏ Garimpo</button>
+      <button type="button" data-imp="autonomia">🏛 Empresa</button>
+      <button type="button" data-imp="search">⌕ Search</button>
+      <button type="button" data-imp="dinheiro">▤ Editais</button>
+      <button type="button" data-imp="fornecedores">⛟ Fornecedores</button>
+      <button type="button" data-imp="dropshipping">✉ Propostas</button>
+      <button type="button" data-imp="comercial">◎ Comercial</button>
+      <button type="button" data-imp="marketing">✒ Contratos</button>
+      <button type="button" data-imp="financeiro">₿ Financeiro</button>
+    </div>
+  </section>
+  <section class="hud-sec sub" data-hs="filtros">
+    <button class="hs-cab" type="button"><i>◇</i>FILTROS NEURAIS<em>▸</em></button>
+    <div class="hs-corpo">
+  <div class="f-scroll">
+    <h3>ÁREAS DA LICITAÇÃO <span class="todas"><button data-todas="regiao:1" title="Marcar todos">todas</button><button data-todas="regiao:0" title="Desmarcar todos">nenhuma</button></span></h3><div id="fReg"></div>
+    <h3>FASE DO PROCESSO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#38bdf8;background:#38bdf8"></span>Prospecção<span class="n">12</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#60a5fa;background:#60a5fa"></span>Análise do edital<span class="n">5</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#2dd4bf;background:#2dd4bf"></span>Proposta<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fbbf24;background:#fbbf24"></span>Disputa e lances<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#a78bfa;background:#a78bfa"></span>Habilitação<span class="n">3</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fb7185;background:#fb7185"></span>Recurso<span class="n">1</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#4ade80;background:#4ade80"></span>Contrato assinado<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#94a3b8;background:#94a3b8"></span>Execução e faturamento<span class="n">6</span></label></div>
+    <h3>MODALIDADE <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Pregão eletrônico<span class="n">14</span></label><label class="fl"><input type="checkbox" checked>Concorrência<span class="n">3</span></label><label class="fl"><input type="checkbox" checked>Dispensa<span class="n">5</span></label><label class="fl"><input type="checkbox" checked>Inexigibilidade<span class="n">1</span></label><label class="fl"><input type="checkbox" checked>Credenciamento<span class="n">2</span></label><label class="fl"><input type="checkbox" checked>Leilão<span class="n">0</span></label></div>
+    <h3>ESFERA <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Municipal<span class="n">17</span></label><label class="fl"><input type="checkbox" checked>Estadual<span class="n">6</span></label><label class="fl"><input type="checkbox" checked>Federal<span class="n">4</span></label></div>
+    <h3>PORTAL <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>PNCP<span class="n">27</span></label><label class="fl"><input type="checkbox" checked>Compras.gov.br<span class="n">9</span></label><label class="fl"><input type="checkbox" checked>BLL Compras<span class="n">4</span></label><label class="fl"><input type="checkbox" checked>Licitanet<span class="n">3</span></label><label class="fl"><input type="checkbox" checked>Portal de Compras Públicas<span class="n">5</span></label></div>
+    <h3>PRAZO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fb7185;background:#fb7185"></span>Vence em até 3 dias<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fbbf24;background:#fbbf24"></span>Vence em até 7 dias<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#2dd4bf;background:#2dd4bf"></span>Mais de 7 dias<span class="n">21</span></label></div>
+    <h3>VALOR ESTIMADO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Até R$ 100 mil<span class="n">8</span></label><label class="fl"><input type="checkbox" checked>R$ 100 mil a R$ 1 mi<span class="n">13</span></label><label class="fl"><input type="checkbox" checked>Acima de R$ 1 mi<span class="n">6</span></label></div>
+    <h3>BENEFÍCIO ME/EPP <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Exclusivo ME/EPP<span class="n">9</span></label><label class="fl"><input type="checkbox" checked>Cota reservada<span class="n">4</span></label><label class="fl"><input type="checkbox" checked>Ampla concorrência<span class="n">14</span></label></div>
+    <div hidden>
+    <h3>TIPOS <span class="todas"><button data-todas="type:1" title="Marcar todos">todas</button><button data-todas="type:0" title="Desmarcar todos">nenhuma</button></span></h3><div id="fTipo"></div>
+    <h3>ORIGEM <span class="todas"><button data-todas="source:1" title="Marcar todos">todas</button><button data-todas="source:0" title="Desmarcar todos">nenhuma</button></span></h3><div id="fOrig"></div>
+    <h3>STATUS <span class="todas"><button data-todas="status:1" title="Marcar todos">todas</button><button data-todas="status:0" title="Desmarcar todos">nenhuma</button></span></h3><div id="fStatus"></div>
+    </div>
+    <p style="margin:14px 0 2px"><button id="limpar" style="width:100%;justify-content:center">Limpar todos os filtros</button></p>
+    <script>// 19/12/2026: filtros de licitação (design): todas/nenhuma marcam só o próprio bloco
+    document.querySelectorAll('.lic-todas,.lic-nenhuma').forEach(b => b.onclick = () => b.closest('h3').nextElementSibling.querySelectorAll('input').forEach(i => i.checked = b.classList.contains('lic-todas')));</script>
+  </div>
+    </div>
+  </section>
+  <section class="hud-sec sub" data-hs="config">
+    <button class="hs-cab" type="button"><i>◇</i>CONFIGURAÇÕES<em>▸</em></button>
+    <div class="hs-corpo">
+  <nav id="barra" class="vidro" aria-label="Controles">
+    <div class="grp seg"><span>LAYOUT</span><button data-layout="anatomico" title="Regiões nas posições do cérebro (G)">Anatômico</button><button data-layout="livre" title="Forças livres (G)">Livre</button></div>
+    <div class="grp seg"><span>FOCO</span><button data-prof="1" title="1 nível (tecla 1)">1</button><button data-prof="2" title="2 níveis (tecla 2)">2</button><button data-prof="3" title="3 níveis (tecla 3)">3</button></div>
+    <div class="grp exibir"><span>EXIBIR</span><button id="bRot" title="Rótulos das sinapses (L)">Rótulos</button><button id="bNomes" title="Mostrar/ocultar os nomes dos neurônios (N)">Nomes</button><button id="bSug" title="Mostrar sinapses sugeridas">Sugestões</button><button id="bGirar" title="Rotação cinematográfica quando parado (R)">⟳ Girar</button></div>
+    <div class="grp acoes"><span>AÇÕES</span><button id="bAjuste" title="Neurônios voltam à posição original (A)">Ajustar</button><button id="bInspirar" title="Sorteia uma ideia, regra ou skill e voa até ela (I)">🎲 Inspirar</button><button id="bExpandir" title="Abrir/recolher todos os subneurônios (E)">⊕ Expandir</button><button id="bVoltar" title="Voltar (Backspace)">← Voltar</button><button id="bGlobal" title="Visão global (Esc)">Global</button></div>
+  </nav>
+    </div>
+  </section>
+  <section class="hud-sec sub" data-hs="numeros">
+    <button class="hs-cab" type="button"><i>◇</i>NÚMEROS<em>▸</em></button>
+    <div class="hs-corpo">
+  <div id="stats">—</div>
+    </div>
+  </section>
+    </div>
+  </section>
+</header>
+
+<div id="topo">
+  <button id="bTopo" class="vidro" title="Recolher/abrir a barra" style="padding:6px 10px;font-size:15.4px">▶</button>
+  <div id="busca">
+    <input id="q" placeholder="Buscar neurônio, tag ou memória…" autocomplete="off" aria-label="Buscar" aria-controls="res">
+    <div id="res" class="vidro" role="listbox"></div>
+  </div>
+</div>
+
+<aside id="filtros" class="vidro recolhido" aria-label="Filtros" hidden><!-- 19/12: os filtros moram no card CÉREBRO -->
+  <div class="f-head">
+    <span>FILTROS NEURAIS</span>
+    <button id="bFiltrosFechar" title="Recolher painel de filtros" style="padding:2px 7px;font-size:15.4px">◀</button>
+  </div>
+</aside>
+<button id="bFiltrosAbrir" class="vidro" title="Abrir filtros">FILTROS ▶</button>
+
+<div id="ao-vivo" aria-live="polite"></div>
+
+<aside id="painel" class="vidro" role="dialog" aria-label="Neurônio selecionado"><button id="x" aria-label="Fechar">✕</button><div id="pc"></div></aside>
+
+<section id="gaveta" class="vidro">
+  <div class="abas" role="tablist">
+    <button data-aba="capacidades">✦ 8 Capacidades</button>
+    <button data-aba="neuro">◈ Neurociência</button>
+    <button data-aba="n8n">⚡ n8n · Reflexos</button>
+    <button data-aba="tempo">◷ Linha do tempo</button>
+    <button data-aba="tarefas">❖ Projetos &amp; Tarefas</button>
+    <button data-aba="poda">✂ Poda · Integridade</button>
+    <button data-aba="alertas">⚠ Alertas de rede</button>
+    <button data-aba="dados">▤ Dados</button>
+    <button id="gFechar" title="Fechar gaveta">✕</button>
+  </div>
+  <div id="gcont"></div>
+</section>
+<div id="dica">clique = ativar · shift+clique = caminho · arraste = mover · / busca · 1-3 foco · Esc global</div>
+
+<script>window.SUBN={"regiao:prefrontal": [{"t": "Meta do mês", "d": "Um número só no comando. Tudo que não empurra esse número espera."}, {"t": "Portão de margem", "d": "Nenhum anúncio sobe sem a conta fechar: preço − custo − frete − taxas − câmbio. Se não sobra, não sobe."}, {"t": "Zero achismo", "d": "Custo, preço e estoque só valem lidos na fonte, ao vivo. Memória é pista, não fato."}, {"t": "Uma coisa por vez", "d": "Passo pequeno, conferido, e só então o próximo."}, {"t": "PE 071/2026 Remanso/BA", "d": "Pregão Eletrônico SRP 071/2026 (Proc. 187/2026) · Menor Preço por Lote · Aberto e Fechado · Total R$ 1.465.692,74."}, {"t": "Trava 75% (Dec. 2970/2023)", "d": "Ofertas abaixo de 75% do estimado acionam diligência de inexequibilidade (Lote 02 GM está em 56,86%)."}, {"t": "Prazo Readequada: 2 horas", "d": "Subir proposta final + documentos complementares no Portal de Compras Públicas em até 2h após convocação."}], "regiao:recompensa": [{"t": "R$ 20 mil com um cliente", "d": "Foto parada virou vídeo, o vídeo virou anúncio, o anúncio virou contrato. O método nasceu aqui."}, {"t": "Placas NFC", "d": "Produto físico: o cliente encosta o celular e cai direto na avaliação ou no WhatsApp da loja."}, {"t": "Produtos digitais", "d": "Skills e métodos empacotados: cria uma vez, vende quantas vezes quiser."}, {"t": "O que vende vira padrão", "d": "Criativo que converteu volta para o cérebro e vira molde do próximo."}], "regiao:orbitofrontal": [{"t": "CPA máximo", "d": "Quanto dá para pagar por venda no anúncio sem prejuízo. Calculado antes de gastar R$ 1."}, {"t": "ROAS de empate", "d": "O mínimo que a campanha precisa devolver. Abaixo disso, ela pausa."}, {"t": "Corte rápido", "d": "O que dá prejuízo sai no mesmo dia, sem apego."}, {"t": "Preço com folga", "d": "Preço que paga taxa, câmbio e ainda deixa lucro de verdade."}, {"t": "Exequibilidade Lote 02 (56,86%)", "d": "Mochila c/ rodas R$ 81,54 (63,8%) · Mochila Escolar R$ 50,00 (56,0%) · Estojo R$ 10,88 (43,7%). Gerar planilha pág. 56."}], "regiao:premotor": [{"t": "Da ideia ao anúncio no mesmo dia", "d": "Produto, página, criativo e checkout montados em sequência, sem travar."}, {"t": "Foto → vídeo de 5 s", "d": "Uma foto do produto vira um vídeo curto que para o dedo no feed."}, {"t": "Checkout direto", "d": "Um clique no botão e a pessoa já está pagando."}, {"t": "Fábrica de vídeos", "d": "Roteiro, voz, edição e agendamento saem de uma esteira só."}, {"t": "Layout GM × Edital 071/2026", "d": "CORRIGIR antes de enviar: prazo 30d -> 25d (TR 3.2), IE 15.754.374-9, end. 192, e-mail único, 'bens' e Cargo na assinatura."}, {"t": "Amostras + Laudos (5d úteis)", "d": "1ª colocada envia amostra física p/ Remanso/BA com laudos ABNT NBR 10591:2008 / 13371 / 13384 / ASTM D1424."}], "regiao:social": [{"t": "X1: o \"vou pensar\"", "d": "Cola a conversa e recebe duas respostas prontas para destravar a venda."}, {"t": "Temperatura do lead", "d": "Frio, morno ou quente: o cérebro lê e sugere o próximo passo."}, {"t": "Prova social", "d": "Resultado de cliente vira argumento no próximo atendimento."}, {"t": "Indicação", "d": "Cliente satisfeito indica. O cérebro lembra de pedir."}], "regiao:linguagem": [{"t": "Copy sem cara de IA", "d": "Texto que soa gente: direto, sem clichê, sem enrolação."}, {"t": "Gancho em pergunta", "d": "Short com pergunta no título e pedido de comentário: o formato que mais rendeu views."}, {"t": "Roteiro de anúncio", "d": "Problema, prova, oferta e chamada, em 20 segundos."}, {"t": "SEO do vídeo", "d": "Título, descrição e tags pensados para busca."}, {"t": "Edital 071/2026 · 4 Lotes / 16 Itens", "d": "Mochilas, estojos, cadernos e agendas. Lotes 02 e 04 exclusivos MEI/ME/EPP. Vedada subcontratação."}, {"t": "PDF Pesquisável (TCM/BA 1.383/19)", "d": "Exigência expressa (item 11.12): converter Word/Excel direto para PDF pesquisável + assinatura ICP-Brasil (item 6.12)."}], "regiao:hipocampo": [{"t": "Lembra de cada cliente", "d": "Quem é, o que comprou, o que perguntou. Nada se perde entre uma conversa e outra."}, {"t": "Busca em 0,1 s", "d": "Pergunta e o cérebro acha a nota, o número ou a decisão certa."}, {"t": "Nada do zero", "d": "Antes de construir, ele procura o que já existe e reaproveita."}, {"t": "Arquivo de criativos", "d": "Os anúncios que venderam ficam guardados com o resultado de cada um."}, {"t": "Garimpo Técnico Lotes 01–04", "d": "Poliéster 1200 600g/m² Pantone 17-5102 + PVC, Spacer 150-170g/m², Forro 50g/m², Cadernos NBR 15733 + FSC/CERFLOR."}], "regiao:talamo": [{"t": "Uma central só", "d": "Lead, pedido, mensagem e alerta entram por um lugar e vão para a região certa."}, {"t": "Painel único", "d": "Dinheiro, loja, marketing e produção na mesma tela."}, {"t": "Prioridade automática", "d": "O que dá dinheiro hoje aparece primeiro."}], "regiao:modopadrao": [{"t": "Próximo produto", "d": "Enquanto um vende, o cérebro já pensa o seguinte."}, {"t": "Banco de ideias", "d": "Ideia anotada vira skill quando se repete."}, {"t": "Visão do ano", "d": "Metas grandes quebradas em passos da semana."}], "regiao:hipotalamo": [{"t": "Roda enquanto você dorme", "d": "Agendamentos, backups e relatórios acontecem sem você."}, {"t": "Sem sobrecarga", "d": "Limite de máquina e pausas: o sistema não trava no meio da venda."}, {"t": "Ritmo sustentável", "d": "Trabalho que se repete vira automático e libera seu tempo."}], "regiao:cerebelo": [{"t": "Leads entram sozinhos", "d": "Formulário, WhatsApp e anúncio caem direto no painel."}, {"t": "Agenda de postagem", "d": "Vídeo aprovado é agendado na hora."}, {"t": "Backup automático", "d": "Tudo salvo e versionado, toda semana."}, {"t": "Relatório do dia", "d": "O que vendeu, o que gastou e o que sobrou."}], "regiao:tronco": [{"t": "Seus dados com você", "d": "Roda no seu computador. Nada de mensalidade de plataforma."}, {"t": "Funciona offline", "d": "O núcleo não depende de internet para pensar."}, {"t": "Base limpa", "d": "Você molda para a sua realidade e conecta o que já sabe."}, {"t": "Habilitação Assinalada (Item 7)", "d": "Balanço dos 2 últimos exercícios inclusive ME/EPP (LG/SG/LC > 1,00 ou PL 5%), Atestado, Certidão Junta Comercial, CNDs e Anexos III/IV."}], "regiao:medula": [{"t": "Pixel e compra", "d": "Cada venda volta para o anúncio como sinal de conversão."}, {"t": "Loja", "d": "Produto, estoque e checkout conectados."}, {"t": "WhatsApp", "d": "Atendimento que vira pedido."}, {"t": "YouTube e TikTok", "d": "Vídeos saem da fábrica direto para o canal."}]};</script>
+<script>window.ALERTAS=[];</script>
+<script type="module">
+import * as THREE from 'https://esm.sh/three@0.187.0';
+import ForceGraph3D from 'https://esm.sh/3d-force-graph@1.80.2?deps=three@0.187.0';
+import SpriteText from 'https://esm.sh/three-spritetext@1?deps=three@0.187.0';
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const S = 2.2;
+let CRIATIVO = {};
+let MODO_DEMO = true;
+
+const LIGA = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'o', 'a', 'os', 'as', 'em', 'no', 'na', 'para', 'com', 'que', 'um', 'uma', 'por', '·', '-', ':']);
+function curto(t) {
+  const w = String(t || '').replace(/\s*\([^)]*\)/g, '').trim().split(/\s+/);
+  if (w.length <= 3) return w.join(' ');
+  const r = w.slice(0, 3); while (r.length > 1 && LIGA.has(r[r.length - 1].toLowerCase())) r.pop();
+  return r.join(' ').replace(/[,:;·-]+$/, '') + '…';
+}
+
+const TIPO_PT = { Domain: 'Região', Project: 'Projeto', Task: 'Tarefa', Tool: 'Ferramenta', Script: 'Script / fluxo', Device: 'Estrutura', Document: 'Documento', Knowledge: 'Conhecimento', Client: 'Cliente', Event: 'Evento', Goal: 'Objetivo', Transaction: 'Transação' };
+const SIMB = { Domain: '⬢', Project: '◆', Task: '■', Tool: '▮', Script: '▲', Device: '▬', Document: '▯', Knowledge: '●', Client: '⬟', Event: '△', Goal: '◎', Transaction: '⬣' };
+const REL_PT = { BELONGS_TO: 'pertence a', DEPENDS_ON: 'depende de', CREATED_BY: 'criado por', USES: 'usa', RELATED_TO: 'relacionado a', GENERATES: 'gera', DOCUMENTED_BY: 'documentado por', BLOCKED_BY: 'bloqueado por', REPLACES: 'substitui', CONTAINS: 'contém', DERIVED_FROM: 'derivado de' };
+const REL_COR = { ESC: '#fbbf24', BELONGS_TO: '#38bdf8', DEPENDS_ON: '#fb923c', CREATED_BY: '#34d399', USES: '#22d3ee', RELATED_TO: '#818cf8', GENERATES: '#facc15', DOCUMENTED_BY: '#cbd5e1', BLOCKED_BY: '#fb7185', REPLACES: '#c084fc', CONTAINS: '#4ade80', DERIVED_FROM: '#7dd3fc' };
+const ORIG_PT = { 'memória': 'Memórias (notas)', sistema: 'Sistema (dados reais)', arquitetura: 'Arquitetura', hebb: 'Hebb (sugestão)', n8n: 'n8n', confirmada: 'Confirmada por você', derivado: 'Derivado', sub: 'Subneurônio' };
+const MAL = /parad|inativ|reprov|fail|erro|blocked|bloq/i, BEM = /ativ|active|running|na_agenda|agendado|publicado|done|conclu/i;
+
+const CAPACIDADES = [
+  { n: '01', nome: 'Recuperação', desc: 'Acha em 0,1 s o cliente, o número ou a decisão que você precisa para vender.', chave: 'Busca → resposta' },
+  { n: '02', nome: 'Reflexo', desc: 'Lead, pedido e mensagem são tratados sozinhos, sem esperar você.', chave: 'Automação' },
+  { n: '03', nome: 'Vigência', desc: 'A decisão mais nova vence: preço, oferta e regra sempre atualizados.', chave: 'Última decisão' },
+  { n: '04', nome: 'Aprendizagem', desc: 'O que vendeu vira molde; o que deu prejuízo vira trava.', chave: 'Erro → regra' },
+  { n: '05', nome: 'Disciplina', desc: 'Nenhum anúncio sobe sem a margem fechar. Sem achismo com dinheiro.', chave: 'Portão de margem' },
+  { n: '06', nome: 'Saúde', desc: 'Check-up do sistema todo dia: o que quebrou avisa antes de custar venda.', chave: 'Check-up' },
+  { n: '07', nome: 'Segurança', desc: 'Backup e conferência antes de cada mudança. Seus dados ficam com você.', chave: 'Backup' },
+  { n: '08', nome: 'Continuidade', desc: 'Retoma de onde parou: nenhuma venda, cliente ou ideia fica para trás.', chave: 'Memória viva' }
+];
+
+// ── dados demo para prévia sem backend ──
+function dadosDemo() {
+  // 09/12/2026: cérebro limpo = só os 13 neurônios originais das regiões + os feixes entre elas.
+  const agora = new Date().toISOString();
+  const regioes = [{"id": "prefrontal", "nome": "Córtex pré-frontal", "dominio": "Estratégia", "cor": "#ffffff", "pos": [70, 30, 0], "funcao": "Função executiva: planejar, decidir, priorizar e segurar o foco.", "ciencia": "Fica na parte da frente do lobo frontal, logo atrás da testa. Comanda as funções executivas: memória de trabalho (segurar informação na cabeça), planejamento, controle de impulsos e flexibilidade para mudar de estratégia. É a última área a amadurecer (por volta dos 25 anos). O caso clássico é Phineas Gage (1848): uma barra de ferro atravessou essa região, ele sobreviveu, mas a personalidade e o julgamento mudaram.", "papel": "Decide em quais licitações entrar e até onde ir no lance."}, {"id": "recompensa", "nome": "Sistema de recompensa (dopamina)", "dominio": "Licitações ganhas", "cor": "#ffd700", "pos": [25, -5, 22], "funcao": "Núcleo accumbens + dopamina: motivação e aprender o que dá resultado (erro de predição de recompensa).", "ciencia": "Via mesolímbica: neurônios de dopamina da área tegmental ventral (ATV) projetam para o núcleo accumbens. Wolfram Schultz mostrou nos anos 1990 que a dopamina sinaliza o erro de predição de recompensa: dispara quando o resultado é melhor que o esperado e cai quando é pior. É assim que o cérebro aprende o que vale repetir. Kent Berridge mostrou que ela tem mais a ver com 'querer' (motivação) do que com 'gostar' (prazer).", "papel": "O que venceu, por quanto e por que vale repetir."}, {"id": "orbitofrontal", "nome": "Córtex orbitofrontal", "dominio": "Financeiro", "cor": "#3dffb0", "pos": [72, -28, 0], "funcao": "Calcula valor, custo e risco antes de cada escolha.", "ciencia": "Parte de baixo do córtex pré-frontal, logo acima das órbitas dos olhos (daí o nome). Recebe sinais de todos os sentidos (paladar, olfato, visão) e das áreas emocionais, como a amígdala, e atribui um valor subjetivo a cada opção. Também atualiza esse valor quando as consequências mudam. Pacientes com lesão aqui mantêm a inteligência, mas fazem escolhas arriscadas e impulsivas: é o que mostra a Iowa Gambling Task, de Bechara e Damasio.", "papel": "Custo, BDI, margem e o preço mínimo de cada lance."}, {"id": "premotor", "nome": "Córtex pré-motor", "dominio": "Propostas", "cor": "#00c2ff", "pos": [30, 58, 0], "funcao": "Transforma planos em sequências de ação.", "ciencia": "Faixa do lobo frontal logo à frente do córtex motor primário (área 6 de Brodmann). Prepara e organiza os movimentos antes que eles aconteçam, principalmente os guiados por estímulos externos. Junto com a área motora suplementar, encadeia ações em sequência. Foi numa área equivalente do macaco (F5) que Rizzolatti descobriu os neurônios-espelho, que disparam tanto ao fazer uma ação quanto ao ver alguém fazê-la.", "papel": "Monta proposta, planilha de preços e envio dentro do prazo."}, {"id": "social", "nome": "Cérebro social (junção temporoparietal)", "dominio": "Órgãos e pregoeiros", "cor": "#7cff4f", "pos": [-15, -12, 62], "funcao": "Entende pessoas, intenções e relacionamentos.", "ciencia": "Junção temporoparietal (JTP): o ponto em que o lobo temporal encontra o parietal. É essencial para a teoria da mente, ou seja, atribuir crenças e intenções a outras pessoas (pesquisas de Rebecca Saxe). Também ajuda a separar o 'eu' do 'outro'. Em 2002, Olaf Blanke provocou experiências de 'sair do corpo' ao estimular a JTP direita de uma paciente.", "papel": "Relação com os órgãos: esclarecimentos, impugnações e recursos."}, {"id": "linguagem", "nome": "Áreas de Broca e Wernicke", "dominio": "Editais", "cor": "#ff4f7b", "pos": [18, 8, 64], "funcao": "Produz e compreende linguagem.", "ciencia": "A área de Broca fica no giro frontal inferior, quase sempre no hemisfério esquerdo, e cuida da produção da fala e da gramática; quem tem lesão ali fala pouco, devagar e em estilo telegráfico. A área de Wernicke fica no giro temporal superior, na parte de trás, e cuida da compreensão; quem tem lesão ali fala fluente, mas sem sentido. As duas são ligadas pelo fascículo arqueado. Foram descritas por Paul Broca (1861) e Carl Wernicke (1874). Hoje se sabe que a linguagem usa uma rede bem mais ampla.", "papel": "Lê o edital, separa exigências, riscos e pegadinhas."}, {"id": "hipocampo", "nome": "Hipocampo", "dominio": "Histórico de preços", "cor": "#ff5cf0", "pos": [-12, -22, -30], "funcao": "Forma e consolida memórias; liga contextos e episódios.", "ciencia": "Estrutura curva no lobo temporal medial; o nome vem do grego 'cavalo-marinho', pela forma. Transforma experiências em memórias declarativas de longo prazo (fatos e episódios), e boa parte dessa consolidação acontece durante o sono. Também mapeia o espaço com as 'células de lugar' (John O'Keefe, Nobel de 2014). O paciente H.M. teve os dois hipocampos removidos em 1953: nunca mais formou memórias novas de fatos, mas continuou aprendendo habilidades motoras.", "papel": "Atas, preços praticados e quem são os concorrentes."}, {"id": "talamo", "nome": "Tálamo", "dominio": "Central (Arquiteto)", "cor": "#4fd8ff", "pos": [0, 0, 0], "funcao": "Estação de retransmissão: quase todo sinal passa por ele antes de chegar ao córtex.", "ciencia": "Duas massas ovais no centro do cérebro, no diencéfalo. Funciona como estação de retransmissão e filtro: quase toda informação sensorial (todos os sentidos, menos o olfato) e boa parte da motora passa por ele antes de chegar ao córtex. O circuito tálamo-cortical também regula o nível de alerta, o sono e a consciência.", "papel": "Recebe tudo e distribui para as abas."}, {"id": "modopadrao", "nome": "Rede de modo padrão (cingulado posterior)", "dominio": "Novos mercados", "cor": "#e8d9b0", "pos": [-40, 42, 0], "funcao": "Reflexão sobre si mesmo: quem eu sou, o que vivi, para onde vou, o que os outros pensam.", "ciencia": "Conjunto de áreas que fica MAIS ativo quando a pessoa não está fazendo uma tarefa: córtex pré-frontal medial, córtex cingulado posterior, pré-cúneo e giro angular. Marcus Raichle a descreveu em 2001 ao notar que essas áreas 'desligavam' sempre que o voluntário começava uma tarefa. Ela trabalha no pensamento sobre si, na memória autobiográfica, em imaginar o futuro e em se colocar no lugar do outro, ou seja, é a rede da reflexão e da conversa interna. Conversar com alguém ajuda a organizar o que ela produz solta.", "papel": "Segmentos, regiões e órgãos para mirar em seguida."}, {"id": "hipotalamo", "nome": "Hipotálamo e ínsula", "dominio": "Prazos e certidões", "cor": "#ff8a3d", "pos": [28, -48, 0], "funcao": "Homeostase: sono, energia, fome e equilíbrio interno.", "ciencia": "O hipotálamo tem o tamanho de uma amêndoa e fica abaixo do tálamo. Mantém a homeostase: temperatura, fome, sede e sono (o núcleo supraquiasmático é o relógio circadiano). Também comanda a hipófise, e com ela os hormônios, e o sistema nervoso autônomo. A ínsula é um córtex escondido dentro do sulco lateral e cuida da interocepção, a percepção do estado interno do corpo (batimentos, fome, dor), além do nojo e da consciência das emoções.", "papel": "Vigência de certidões e prazos que não podem vencer."}, {"id": "cerebelo", "nome": "Cerebelo e gânglios da base", "dominio": "Automações", "cor": "#b07cff", "pos": [-82, -52, 0], "funcao": "Memória procedural: o que se repete vira automático, sem gastar atenção.", "ciencia": "O cerebelo fica atrás do tronco encefálico e concentra cerca de 69 dos 86 bilhões de neurônios do encéfalo. Coordena e ajusta os movimentos com precisão, mantém o equilíbrio e aprende corrigindo erros. Os gânglios da base (estriado, globo pálido, substância negra) selecionam qual ação executar e transformam repetição em hábito. No Parkinson, a perda de dopamina na substância negra prejudica justamente esse circuito.", "papel": "Busca diária de editais e alertas, sem ninguém pedir."}, {"id": "tronco", "nome": "Tronco encefálico", "dominio": "Habilitação", "cor": "#8fb3c9", "pos": [-36, -88, 0], "funcao": "Sinais vitais: mantém o corpo vivo sem precisar da consciência.", "ciencia": "Formado por mesencéfalo, ponte e bulbo, liga o cérebro à medula espinhal. Controla automaticamente a respiração, os batimentos cardíacos, a pressão arterial e a deglutição. A formação reticular, dentro dele, mantém a vigília. Dele saem 10 dos 12 pares de nervos cranianos. Uma lesão grave aqui costuma ser fatal, mesmo com o córtex intacto.", "papel": "Documentos da empresa sempre prontos e em dia."}, {"id": "medula", "nome": "Medula e nervos (n8n)", "dominio": "Portais (PNCP e outros)", "cor": "#00ffd5", "pos": [-36, -150, 0], "funcao": "Arcos reflexos + nervos aferentes (entrada) e eferentes (ação) que ligam o cérebro ao mundo.", "ciencia": "A medula espinhal conduz os sinais entre o cérebro e o corpo. Os reflexos, como o patelar ou tirar a mão do fogo, são processados na própria medula pelo arco reflexo, antes mesmo de o cérebro saber. Os nervos aferentes (sensoriais) levam informação do corpo para dentro; os eferentes (motores) levam os comandos para os músculos e glândulas.", "papel": "Conexões: PNCP, Compras.gov, BLL, Licitanet e Portal de Compras Públicas."}];
+  const entities = regioes.map(r => ({
+    id: 'regiao:' + r.id, title: r.nome, type: 'Domain', domain: r.dominio, regiao: r.id,
+    status: 'ativo', source: 'arquitetura', created_at: agora, updated_at: agora,
+    description: r.papel, tags: ['região', r.dominio], metadata: { hub: true, ativacao: 9, funcao: r.funcao }
+  }));
+  const relations = [{"id": "feixe-0", "source_id": "regiao:prefrontal", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 8.383704292474052, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 166}}, {"id": "feixe-1", "source_id": "regiao:prefrontal", "target_id": "regiao:tronco", "type": "RELATED_TO", "source": "derivado", "peso": 3.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 3}}, {"id": "feixe-2", "source_id": "regiao:cerebelo", "target_id": "regiao:linguagem", "type": "RELATED_TO", "source": "derivado", "peso": 6.247927513443585, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 37}}, {"id": "feixe-3", "source_id": "regiao:linguagem", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-4", "source_id": "regiao:linguagem", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 3.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 3}}, {"id": "feixe-5", "source_id": "regiao:talamo", "target_id": "regiao:tronco", "type": "RELATED_TO", "source": "derivado", "peso": 4.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 7}}, {"id": "feixe-6", "source_id": "regiao:medula", "target_id": "regiao:tronco", "type": "RELATED_TO", "source": "derivado", "peso": 3.321928094887362, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 4}}, {"id": "feixe-7", "source_id": "regiao:medula", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 4.459431618637297, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 10}}, {"id": "feixe-8", "source_id": "regiao:linguagem", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 4.807354922057604, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 13}}, {"id": "feixe-9", "source_id": "regiao:cerebelo", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 2.584962500721156, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 2}}, {"id": "feixe-10", "source_id": "regiao:linguagem", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 4.906890595608519, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 14}}, {"id": "feixe-11", "source_id": "regiao:modopadrao", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 3.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 3}}, {"id": "feixe-12", "source_id": "regiao:recompensa", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 4.700439718141093, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 12}}, {"id": "feixe-13", "source_id": "regiao:premotor", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 3.807354922057604, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 6}}, {"id": "feixe-14", "source_id": "regiao:premotor", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 3.321928094887362, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 4}}, {"id": "feixe-15", "source_id": "regiao:hipocampo", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 4.906890595608519, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 14}}, {"id": "feixe-16", "source_id": "regiao:hipocampo", "target_id": "regiao:tronco", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-17", "source_id": "regiao:hipocampo", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 4.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 7}}, {"id": "feixe-18", "source_id": "regiao:prefrontal", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 3.584962500721156, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 5}}, {"id": "feixe-19", "source_id": "regiao:orbitofrontal", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-20", "source_id": "regiao:orbitofrontal", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-21", "source_id": "regiao:orbitofrontal", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 2.584962500721156, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 2}}, {"id": "feixe-22", "source_id": "regiao:medula", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-23", "source_id": "regiao:cerebelo", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-24", "source_id": "regiao:cerebelo", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-25", "source_id": "regiao:hipocampo", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-26", "source_id": "regiao:hipocampo", "target_id": "regiao:linguagem", "type": "RELATED_TO", "source": "derivado", "peso": 3.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 3}}, {"id": "feixe-27", "source_id": "regiao:hipocampo", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 2.584962500721156, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 2}}, {"id": "feixe-28", "source_id": "regiao:prefrontal", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 3.321928094887362, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 4}}, {"id": "feixe-29", "source_id": "regiao:orbitofrontal", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-30", "source_id": "regiao:prefrontal", "target_id": "regiao:social", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-31", "source_id": "regiao:medula", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-32", "source_id": "regiao:modopadrao", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-33", "source_id": "regiao:social", "target_id": "regiao:talamo", "type": "RELATED_TO", "source": "derivado", "peso": 2.584962500721156, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 2}}, {"id": "feixe-34", "source_id": "regiao:premotor", "target_id": "regiao:social", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-35", "source_id": "regiao:recompensa", "target_id": "regiao:social", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-36", "source_id": "regiao:linguagem", "target_id": "regiao:modopadrao", "type": "RELATED_TO", "source": "derivado", "peso": 2.0, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-37", "source_id": "regiao:talamo", "target_id": "regiao:prefrontal", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-38", "source_id": "regiao:talamo", "target_id": "regiao:recompensa", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-39", "source_id": "regiao:talamo", "target_id": "regiao:orbitofrontal", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-40", "source_id": "regiao:talamo", "target_id": "regiao:premotor", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-41", "source_id": "regiao:talamo", "target_id": "regiao:social", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-42", "source_id": "regiao:talamo", "target_id": "regiao:linguagem", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-43", "source_id": "regiao:talamo", "target_id": "regiao:hipocampo", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-44", "source_id": "regiao:talamo", "target_id": "regiao:modopadrao", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-45", "source_id": "regiao:talamo", "target_id": "regiao:hipotalamo", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-46", "source_id": "regiao:talamo", "target_id": "regiao:cerebelo", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}, {"id": "feixe-47", "source_id": "regiao:talamo", "target_id": "regiao:medula", "type": "RELATED_TO", "source": "derivado", "peso": 0.5, "description": "feixe de conexões entre as duas regiões", "metadata": {"feixe": 1}}];
+  return {
+    gerado_em: agora,
+    mudancas_nesta_consolidacao: 0,
+    regioes,
+    tipos: ['Domain'],
+    entities,
+    relations,
+    resumo: { neuronios: entities.length, sinapses: relations.length, sugestoes: 0, fluxos_n8n: 0 },
+    integridade: { orfaos: [], links_quebrados: [], duplicados_possiveis: [], tarefas_sem_projeto: [], documentos_sem_vinculo: [] }
+  };
+}
+
+const PREF = Object.assign({ layout: 'anatomico', prof: 2, rot: false, sug: true, oculto: { regiao: [], type: [], source: [], status: [] }, aba: null, girou: false, filtrosRecolhidos: false },
+  JSON.parse(localStorage.getItem('demo-neuro.prefs') || '{}'));
+const POS = JSON.parse(localStorage.getItem('demo-neuro.pos') || '{}');
+const salvar = () => localStorage.setItem('demo-neuro.prefs', JSON.stringify(PREF));
+
+const ESC = null;
+let DB, G, REG = {}, nodes = new Map(), links = [], adj = new Map(), sel = null, ativ = null, caminho = null, pilha = [];
+const sid = x => (typeof x === 'object' ? x.id : x);
+const statusDe = n => n.status || 'sem status';
+
+async function buscarGrafo() {
+  if (MODO_DEMO) return dadosDemo();
+  const r = await fetch('/api/cerebro/grafo', { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+const APELIDO = { 'cap:regras': 'disciplina-regras-ativas', 'cap:erros': 'disciplina-erros', 'cap:ideias': 'banco-ideias-e-regras-criador', 'cap:skills': 'qg-aba-skills' };
+function montar(novo) {
+  DB = novo; REG = Object.fromEntries(DB.regioes.map(r => [r.id, r]));
+  const SUBIU = new Set(['agendado', 'publicado']);
+  CRIATIVO = {}; DB.entities.filter(e => e.id.startsWith('video:') && (/_(cartoon-|compilacao)/.test(e.id) || SUBIU.has(e.status))).map(e => e.id).sort().forEach((id, i) => CRIATIVO[id] = i + 1);
+  const vistos = new Set();
+  for (const e of DB.entities) {
+    vistos.add(e.id);
+    const n = nodes.get(e.id) || {};
+    Object.assign(n, e); n.hub = !!e.metadata?.hub; nodes.set(e.id, n);
+    const p = POS[e.id]; if (p && n.fx == null) { n.x = n.fx = p[0]; n.y = n.fy = p[1]; n.z = n.fz = p[2]; }
+  }
+  for (const k of [...nodes.keys()]) if (!vistos.has(k)) nodes.delete(k);
+  const velhos = new Map(links.map(l => [l.id, l]));
+  links = DB.relations.filter(r => nodes.has(r.source_id) && nodes.has(r.target_id)).map(r => {
+    const l = velhos.get(r.id) || { source: r.source_id, target: r.target_id };
+    const { source: origem, ...resto } = r;
+    return Object.assign(l, resto, { origem });
+  });
+  // 05/12/2026: o escritório produz tudo; cada agente ganha sinapse GERA → produto da linha dele (escritorio-linhas.json)
+  if (ESC) {
+    const ja = new Set(links.map(l => l.id)), NOME = id => nodes.get(id)?.title || id;
+    for (const ln of ESC.linhas) for (const a of ln.agentes) for (const p of ln.produtos) {
+      const id = `esc-${a}-${p}`; if (ja.has(id) || !nodes.has(a) || !nodes.has(p)) continue; ja.add(id);
+      links.push(velhos.get(id) || { id, source: a, target: p, source_id: a, target_id: p, type: 'GENERATES', origem: 'escritorio', peso: 1.4, description: ln.t });
+    }
+    if (nodes.has(ESC.agencia)) {
+      nodes.get(ESC.agencia).title = '🏢 Escritório de agentes';
+      (window.SUBN = window.SUBN || {})[ESC.agencia] = ESC.linhas.map(ln => ({ t: ln.t,
+        d: `Agentes: ${ln.agentes.map(NOME).join(', ')}. Produzem: ${ln.produtos.map(NOME).join(', ')}.` }));
+    }
+  }
+  adj = new Map();
+  for (const l of links) for (const [a, b] of [[l.source_id, l.target_id], [l.target_id, l.source_id]]) {
+    if (!adj.has(a)) adj.set(a, []); adj.get(a).push({ v: b, l });
+  }
+  for (const n of nodes.values()) n.grau = (adj.get(n.id) || []).filter(x => x.l.origem !== 'arquitetura').length;
+  calcEssenciais();
+  const dt = `${DB.gerado_em.slice(8, 10)}/${DB.gerado_em.slice(5, 7)} ${DB.gerado_em.slice(11, 16)}`;
+  document.body.classList.toggle('demo', MODO_DEMO);
+  const SN = window.SUBN || {}; for (const [k, a] of Object.entries(APELIDO)) if (SN[k] && !nodes.has(k) && nodes.has(a) && !SN[a]) SN[a] = SN[k];
+  $('#stats').innerHTML = `
+    <span class="kpi"><b>${DB.resumo.neuronios}</b> neurônios</span>
+    <span class="kpi"><b>${DB.resumo.sinapses}</b> sinapses</span>
+    <span class="kpi"><b>${DB.resumo.sugestoes}</b> sug.</span>
+    <span class="kpi"><b>${DB.resumo.fluxos_n8n}</b> n8n</span>
+    <span class="kpi" id="kpiAtivos" title="Neurônios usados nos últimos 5 minutos"><b>0</b> ativos 5 min</span>
+    <span class="kpi" title="Última consolidação">${dt}</span>`;
+}
+
+// ── filtros ──
+const oculto = (campo, v) => PREF.oculto[campo].includes(v);
+// 20/12: a casca (imperium-refino.js) mantém o Arquiteto carregado entre as abas; escondido, o 3D pausa e não gasta GPU
+addEventListener('message', e => { if (e.origin !== location.origin || !G) return; if (e.data === 'imp-pausa') G.pauseAnimation(); else if (e.data === 'imp-volta') G.resumeAnimation(); });
+let EXPANDIDO = false; const REG_ABERTAS = new Set(); let ESSENCIAIS = new Set();
+function calcEssenciais() {
+  const sc = [...nodes.values()].filter(n => !n.hub && !n.metadata?.sub).map(n => [(n.metadata?.ativacao || 0) + (n.grau || 0) * .5, n.id]).sort((a, b) => b[0] - a[0]);
+  const porReg = {}; ESSENCIAIS = new Set();
+  for (const [, id] of sc) { const rg = nodes.get(id).regiao; if ((porReg[rg] || 0) >= 2) continue; porReg[rg] = (porReg[rg] || 0) + 1; ESSENCIAIS.add(id); }
+  for (const k of Object.keys(window.SUBN || {})) ESSENCIAIS.add(k); ESSENCIAIS.add('centro');
+}
+window.__brain = { nodes: () => nodes, links: () => links, vis: id => nodeVisivel(nodes.get(id)), oc: id => compactoOculta(nodes.get(id)) }; // inspeção pelo console
+const compactoOculta = n => !EXPANDIDO && !n.hub && !n.metadata?.sub && !ESSENCIAIS.has(n.id) && !REG_ABERTAS.has(n.regiao) && n.id !== sel;
+const nodeVisivel = n => !compactoOculta(n) && !oculto('regiao', n.regiao) && (n.hub || (!oculto('type', n.type) && !oculto('source', n.source) && !oculto('status', statusDe(n))));
+const linkVisivelBase = l => (PREF.sug || !l.sugestao) && nodes.get(l.source_id) && nodeVisivel(nodes.get(l.source_id)) && nodeVisivel(nodes.get(l.target_id));
+function dadosVisiveis() {
+  const ns = [...nodes.values()].filter(nodeVisivel);
+  return { nodes: ns, links: links.filter(linkVisivelBase) };
+}
+
+// ── formas e halo ──
+const GEO = {
+  Domain: new THREE.IcosahedronGeometry(1, 1), Project: new THREE.OctahedronGeometry(1), Task: new THREE.BoxGeometry(1.25, 1.25, 1.25),
+  Tool: new THREE.CylinderGeometry(.75, .75, 1.5, 12), Script: new THREE.ConeGeometry(.9, 1.7, 10), Device: new THREE.BoxGeometry(1.9, .7, 1.1),
+  Document: new THREE.BoxGeometry(1.2, 1.6, .25), Knowledge: new THREE.SphereGeometry(1, 18, 12), Client: new THREE.DodecahedronGeometry(1),
+  Event: new THREE.TetrahedronGeometry(1.15), Goal: new THREE.TorusGeometry(.85, .3, 10, 24), Transaction: new THREE.CylinderGeometry(1, 1, .35, 6),
+};
+const GLOW = (() => {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
+  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.24, 'rgba(255,255,255,.58)'); gr.addColorStop(.58, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
+})();
+const haloBase = n => n.hub || n.id === 'centro' ? .34 : .12;
+const corReg = n => /^maestria-conquistas/.test(n.id) ? '#fbbf24' : (REG[n.regiao] || {}).cor || '#38bdf8';
+function tamanho(n) {
+  if (n.id === 'centro') return 7.5;
+  if (n.hub) return 6;
+  if (n.metadata?.sub) return 1.3;
+  return 2 + Math.min(4.5, Math.sqrt(n.grau || 0) * .9 + Math.log2(1 + (n.metadata?.ativacao || 0)) * .7);
+}
+function objetoNo(n) {
+  const g = new THREE.Group(), cor = new THREE.Color(corReg(n));
+  const mat = new THREE.MeshPhongMaterial({
+    color: cor, emissive: cor, emissiveIntensity: .38, transparent: true, opacity: .95, shininess: 90,
+    wireframe: MAL.test(n.status || '')
+  });
+  const m = new THREE.Mesh(GEO[n.type] || GEO.Knowledge, mat); const t = tamanho(n); m.scale.setScalar(t); g.add(m);
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: cor, transparent: true, opacity: haloBase(n), depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.scale.setScalar(t * (n.hub ? 4.5 : 3.4)); g.add(halo);
+  const borda = new THREE.Mesh(GEO[n.type] || GEO.Knowledge, new THREE.MeshBasicMaterial({ color: cor.clone().lerp(new THREE.Color('#ffffff'), .55), wireframe: true, transparent: true, opacity: .16, depthWrite: false }));
+  borda.scale.setScalar(t * 1.07); g.add(borda);
+
+  const membros = n.hub ? [...nodes.values()].filter(m => !m.hub && !m.metadata?.sub && m.regiao === n.regiao).length : 0;
+  const lab = new SpriteText((n.hub ? curto(n.title).toUpperCase() + (membros ? '  ⊕ ' + membros : '') : CRIATIVO[n.id] ? 'Criativo ' + CRIATIVO[n.id] : curto(n.title)) + (SUBN[n.id] ? '  ⊕ ' + SUBN[n.id].length : ''));
+  const h = (n.hub ? 4.6 : n.id === 'centro' ? 5.2 : 2.6) * 1.4; // +40% (06/12/2026)
+  lab.textHeight = h; lab.color = n.hub ? '#ffffff' : '#dcf2fc';
+  lab.fontFace = n.hub ? 'Orbitron, sans-serif' : 'Inter, sans-serif'; lab.fontWeight = n.hub ? '700' : '500';
+  lab.strokeWidth = .4; lab.strokeColor = '#02060d';
+  lab.backgroundColor = 'rgba(4,12,24,.78)'; lab.padding = [h * .4, h * .2]; lab.borderRadius = h * .45;
+  lab.borderWidth = .22; lab.borderColor = corReg(n) + '66';
+  const folga = t * 1.35 + 1.6, alt = h + h * .4;
+  lab.center.set(.5, -folga / alt);
+  lab.material.depthWrite = false; lab.renderOrder = 10; lab.visible = !PREF.semNomes; g.add(lab);
+  n.__m = m; n.__halo = halo; n.__lab = lab; n.__t = t;
+  return g;
+}
+
+// ── casca holográfica: nuvem de pontos com a forma anatômica do cérebro ──
+const casca = new THREE.Group();
+(() => {
+  // ruído determinístico (sem dependência) para as dobras do córtex
+  const dobra = (x, y, z) => Math.sin(x * .11 + Math.sin(z * .07) * 2.2) * Math.cos(y * .13 + Math.sin(x * .05) * 1.7) + .55 * Math.sin(z * .19 + y * .09) * Math.cos(x * .17);
+  let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const pos = [], cor = [];
+  const cA = new THREE.Color('#38bdf8'), cB = new THREE.Color('#2dd4bf'), cC = new THREE.Color('#a78bfa');
+  const ponto = (x, y, z, c, brilho = 1) => { pos.push(x * S, y * S, z * S); const k = c.clone().multiplyScalar(brilho); cor.push(k.r, k.g, k.b); };
+  // hemisférios: elipsoide achatado embaixo, fissura longitudinal no meio, giros e sulcos na superfície
+  for (let n = 0; n < 16000; n++) {
+    const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+    let dx = r * Math.cos(t), dy = u, dz = r * Math.sin(t);
+    if (dy < -.25) dy = -.25 + (dy + .25) * .45;              // base achatada
+    let ax = 98, ay = 70, az = 78;
+    if (dx > .3) { ay *= 1 - (dx - .3) * .35; az *= 1 - (dx - .3) * .25; } // lobo frontal afunila
+    if (dy < 0 && dx > -.4 && dx < .45 && Math.abs(dz) > .55) dy -= .18;   // lobos temporais descem
+    let x = dx * ax + 6, y = dy * ay + 10, z = dz * az;
+    const lado = Math.sign(z) || 1;
+    if (Math.abs(z) < 9 && y > -10) { z = lado * (9 + rnd() * 2); }        // fissura entre hemisférios
+    const f = dobra(x, y, z);
+    if (f < -.15 && rnd() < .72) continue;                                  // sulco = vazio
+    const k = 1 + f * .045 - rnd() * .05;
+    x = (x - 6) * k + 6; y = (y - 10) * k + 10; z *= k;
+    ponto(x, y, z, cA.clone().lerp(cB, (y + 60) / 140), .55 + Math.max(0, f) * .55);
+  }
+  // cerebelo: lâminas horizontais (folia), embaixo e atrás
+  for (let n = 0; n < 4200; n++) {
+    const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
+    const lam = Math.sin(u * 22);
+    if (lam < -.2 && rnd() < .7) continue;
+    const k = 1 + lam * .05;
+    ponto(-80 + r * Math.cos(t) * 34 * k, -48 + u * 22 * k, r * Math.sin(t) * 48 * k, cC, .6 + Math.max(0, lam) * .4);
+  }
+  // tronco encefálico + medula descendo
+  for (let n = 0; n < 2200; n++) {
+    const v = rnd(), t = rnd() * Math.PI * 2, rr = 12 - v * 6;
+    ponto(-30 - v * 10 + Math.cos(t) * rr * .8, -40 - v * 120, Math.sin(t) * rr, cB, .45 + (1 - v) * .4);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 1.5, vertexColors: true, transparent: true, opacity: .62, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
+  casca.add(pts);
+  let fase = 0; setInterval(() => { fase += .04; pts.material.opacity = .52 + Math.sin(fase) * .1; }, 50); // respiração leve
+})();
+
+const poeira = (() => {
+  const N = 160, pos = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const r = 450 + Math.random() * 900, th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+    pos[i * 3] = r * Math.sin(ph) * Math.cos(th);
+    pos[i * 3 + 1] = r * Math.sin(ph) * Math.sin(th);
+    pos[i * 3 + 2] = r * Math.cos(ph);
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  return new THREE.Points(g, new THREE.PointsMaterial({ color: '#7dd3fc', size: 2.2, transparent: true, opacity: .35, depthWrite: false }));
+})();
+
+// ── ativação que se espalha ──
+function espalhar(id, prof) {
+  const a = new Map([[id, 1]]), ls = new Set(); let fr = [id];
+  const origemHub = nodes.get(id)?.hub;
+  for (let h = 1; h <= prof; h++) {
+    const nx = [];
+    for (const u of fr) for (const { v, l } of adj.get(u) || []) {
+      if (!linkVisivelBase(l) || !nodeVisivel(nodes.get(v))) continue;
+      if (l.origem === 'arquitetura' && !(origemHub && h === 1) && !(u === id && nodes.get(v).hub)) continue;
+      ls.add(l);
+      const val = a.get(u) * .55 * Math.min(1, .55 + Math.log2(1 + (l.peso || 1)) / 3);
+      if (!a.has(v)) { a.set(v, val); nx.push(v); }
+    }
+    fr = nx;
+  }
+  return { nos: a, links: ls };
+}
+function bfsCaminho(de, para) {
+  const ant = new Map([[de, null]]), fila = [de];
+  while (fila.length) {
+    const u = fila.shift(); if (u === para) break;
+    for (const { v, l } of adj.get(u) || []) {
+      if (ant.has(v) || !linkVisivelBase(l) || l.origem === 'arquitetura') continue;
+      ant.set(v, { u, l }); fila.push(v);
+    }
+  }
+  if (!ant.has(para)) return null;
+  const nos = [para], ls = []; let c = para;
+  while (ant.get(c)) { const { u, l } = ant.get(c); ls.unshift(l); nos.unshift(u); c = u; }
+  return { nos, links: new Set(ls) };
+}
+
+const linkAtivo = l => (caminho ? caminho.links.has(l) : ativ ? ativ.links.has(l) : false);
+function linkMostrado(l) {
+  if (caminho || ativ) return linkAtivo(l);
+  return l.origem !== 'arquitetura' || l.source_id.startsWith('regiao:') || PREF.layout === 'livre';
+}
+function refrescar() {
+  const foco = caminho ? new Map(caminho.nos.map((k) => [k, 1])) : ativ ? ativ.nos : null;
+  for (const n of nodes.values()) {
+    if (!n.__m) continue;
+    const a = foco ? (foco.get(n.id) ?? 0) : null;
+    const on = a === null || a > 0;
+    n.__m.material.opacity = on ? .95 : .06;
+    n.__m.material.emissiveIntensity = a === null ? .38 : .25 + a * 1.15;
+    n.__halo.material.opacity = a === null ? haloBase(n) : a > 0 ? .18 + a * .38 : .02;
+    n.__lab.visible = !PREF.semNomes && (a === null ? (n.hub || n.id === 'centro' || (n.metadata?.ativacao || 0) > 4 || n.grau >= 6) : a > 0); // 09/12/2026: botão Nomes
+  }
+  G.linkVisibility(linkMostrado)
+    .linkWidth(l => linkAtivo(l) ? .7 + Math.min(2.4, Math.log2(1 + (l.peso || 1)) * .7) : l.source_id.startsWith('regiao:') && l.target_id.startsWith('regiao:') ? .2 + Math.min(1.6, (l.metadata?.feixe || 0) * .08) : 0)
+    .linkOpacity(caminho || ativ ? .88 : .26)
+    .linkDirectionalParticles(l => linkAtivo(l) ? 2 + Math.min(4, Math.round(l.peso || 1)) : 0);
+  for (const l of links) if (l.__lab) l.__lab.visible = linkMostrado(l) && (PREF.rot || linkAtivo(l)) && !(l.origem === 'arquitetura' && l.type === 'BELONGS_TO');
+}
+
+// ── layout ──
+const RAIO = { medula: 9, tronco: 11, cerebelo: 18, social: 14, linguagem: 14, hipocampo: 16, orbitofrontal: 11, hipotalamo: 11, premotor: 18 };
+function forcaRegiao() {
+  let ns = [], QTD = {}, GRUPOS = [];
+  const colidir = () => {
+    // 09/12/2026: colisão. Neurônios do mesmo grupo (região, ou mãe dos subneurônios) ficam lado a lado, nunca um em cima do outro
+    // Como o forceCollide do d3: mede onde cada um VAI estar (x + v·0,6) e corrige a velocidade; os elos da região (20) somavam
+    // velocidade a cada passo e desfaziam uma correção só de posição (medido: 12 → 0,9 em 7 s).
+    const DEC = .6; // distância mínima = soma dos tamanhos reais das esferas + folga (12 fixo ainda encostava)
+    for (let it = 0; it < 2; it++) for (const g of GRUPOS) for (let i = 0; i < g.length; i++) for (let j = i + 1; j < g.length; j++) {
+      const a = g[i], b = g[j], fa = a.fx == null, fb = b.fx == null; if (!fa && !fb) continue;
+      const dx = (b.x + (fb ? b.vx * DEC : 0)) - (a.x + (fa ? a.vx * DEC : 0)), dy = (b.y + (fb ? b.vy * DEC : 0)) - (a.y + (fa ? a.vy * DEC : 0)),
+        dz = (b.z + (fb ? b.vz * DEC : 0)) - (a.z + (fa ? a.vz * DEC : 0)), d = Math.hypot(dx, dy, dz) || .01;
+      const MIN = Math.max(16, ((a.__t || 3) + (b.__t || 3)) * 1.5 + 6);
+      if (d >= MIN) continue;
+      const q = (MIN - d) / d / DEC * (fa && fb ? .5 : 1);
+      if (fa) { a.vx -= dx * q; a.vy -= dy * q; a.vz -= dz * q; }
+      if (fb) { b.vx += dx * q; b.vy += dy * q; b.vz += dz * q; }
+    }
+  };
+  const f = alpha => {
+    if (PREF.layout !== 'anatomico') return colidir();
+    for (const n of ns) {
+      if (n.fx != null || n.source === 'sub') continue; const r = REG[n.regiao]; if (!r) continue; // 09/12: subneurônio fica em volta da mãe, fora da contenção
+      const k = .055 * alpha;
+      n.vx += (r.pos[0] * S - n.x) * k; n.vy += (r.pos[1] * S - n.y) * k; n.vz += (r.pos[2] * S - n.z) * k;
+      // 09/12/2026: contenção. Nenhum neurônio sai da casca: fica no máximo a RAIO da sua região (tronco e medula são finos).
+      const R = Math.max((RAIO[n.regiao] || 20) * S, raioRegiao(QTD[n.regiao] || 1)), dx = n.x - r.pos[0] * S, dy = n.y - r.pos[1] * S, dz = n.z - r.pos[2] * S, d = Math.hypot(dx, dy, dz);
+      if (d > R) { const q = R / d; n.x = r.pos[0] * S + dx * q; n.y = r.pos[1] * S + dy * q; n.z = r.pos[2] * S + dz * q; n.vx *= .3; n.vy *= .3; n.vz *= .3; }
+    }
+    colidir();
+  };
+  f.initialize = x => { ns = x; QTD = {}; const G2 = {}; for (const n of x) { if (!n.hub) QTD[n.regiao] = (QTD[n.regiao] || 0) + 1; const k = n.source === 'sub' ? 'sub:' + n.id.split('#')[0] : n.regiao; (G2[k] = G2[k] || []).push(n); } GRUPOS = Object.values(G2); }; return f;
+}
+// 09/12/2026: Expandir empilhava os neurônios (os escondidos nunca tinham posição própria e o raio fixo não cabia 70–90).
+// Agora o raio cresce com a quantidade e cada neurônio que aparece nasce no seu lugar, lado a lado, em volta da região.
+const raioRegiao = n => 12 + 12 * Math.cbrt(n);
+function semearRegiao(k) {
+  const r = REG[k]; if (!r) return;
+  const ms = [...nodes.values()].filter(m => !m.hub && !m.metadata?.sub && m.regiao === k && m.fx == null && !POS[m.id]);
+  const N = ms.length, R = raioRegiao(N);
+  ms.forEach((m, i) => {
+    const th = i * 2.399963, y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y), q = R * (.45 + .55 * ((i * .618034) % 1));
+    m.x = r.pos[0] * S + Math.cos(th) * rr * q; m.y = r.pos[1] * S + y * q; m.z = r.pos[2] * S + Math.sin(th) * rr * q; m.vx = m.vy = m.vz = 0;
+  });
+}
+function aplicarLayout(reaquecer = true) {
+  for (const n of nodes.values()) {
+    if (POS[n.id]) continue;
+    if (n.hub && PREF.layout === 'anatomico') { const p = REG[n.regiao].pos; n.fx = p[0] * S; n.fy = p[1] * S; n.fz = p[2] * S; }
+    else { n.fx = n.fy = n.fz = undefined; }
+  }
+  casca.visible = PREF.layout === 'anatomico';
+  const mesmo = l => nodes.get(l.source_id)?.regiao === nodes.get(l.target_id)?.regiao;
+  // 09/12/2026: subneurônios lado a lado: o elo mãe→filho tem o raio da esfera onde nasceram (antes 20 = todos empilhados)
+  G.d3Force('link').distance(l => l.origem === 'sub' ? 22 + ((window.SUBN || {})[l.source_id]?.length || 1) * 1.1 : l.origem === 'arquitetura' ? 26 : mesmo(l) ? 20 : PREF.layout === 'anatomico' ? 70 : 45)
+    .strength(l => l.origem === 'sub' ? .7 : l.origem === 'arquitetura' ? (PREF.layout === 'anatomico' ? .05 : .3) : mesmo(l) ? .25 : PREF.layout === 'anatomico' ? .015 : .1);
+  G.d3Force('charge').strength(PREF.layout === 'anatomico' ? -28 : -70).distanceMax(160);
+  marcar('[data-layout]', b => b.dataset.layout === PREF.layout);
+  if (reaquecer) G.d3ReheatSimulation();
+}
+
+// ── seleção, foco, caminho ──
+function selecionar(id, { voar = true, empilhar = true } = {}) {
+  const n = nodes.get(id); if (!n) return;
+  if (compactoOculta(n)) { REG_ABERTAS.add(n.regiao); filtrar(); }
+  if (!nodeVisivel(n)) { PREF.oculto = { regiao: [], type: [], source: [], status: [] }; salvar(); filtrar(); }
+  if (empilhar && sel && sel !== id) pilha.push(sel);
+  sel = id; caminho = null; ativ = espalhar(id, PREF.prof); refrescar(); painel(n);
+  if (voar && n.x != null) {
+    const c = G.camera().position, v = { x: c.x - n.x, y: c.y - n.y, z: c.z - n.z }, len = Math.max(1, Math.hypot(v.x, v.y, v.z));
+    const d = n.hub ? 340 : 240;
+    G.cameraPosition({ x: n.x + v.x / len * d, y: n.y + v.y / len * d, z: n.z + v.z / len * d }, n, 1200);
+  }
+  if (PREF.aba === 'poda' || PREF.aba === 'tempo') abrirAba(PREF.aba);
+}
+function global() { sel = null; ativ = null; caminho = null; $('#painel').classList.remove('on'); refrescar(); }
+function tracar(para) {
+  if (!sel) return selecionar(para);
+  const c = bfsCaminho(sel, para);
+  if (!c) { aviso('Não há caminho entre os dois (com os filtros atuais).'); return; }
+  caminho = c; ativ = null; refrescar();
+  const passos = c.nos.map((k, i) => `${i ? `<div class="tipo" style="padding-left:18px">↓ ${esc(REL_PT[[...c.links][i - 1].type])}</div>` : ''}<div class="sin" data-ir="${esc(k)}">${SIMB[nodes.get(k).type] || '●'} ${esc(nodes.get(k).title)}</div>`).join('');
+  $('#pc').innerHTML = `<div class="reg">EXPLORADOR · CAMINHO</div><h2>${c.nos.length - 1} sinapse(s) de distância</h2>
+    <p class="por-que">Menor caminho entre <b>${esc(nodes.get(c.nos[0]).title)}</b> e <b>${esc(nodes.get(para).title)}</b>, sem passar pelo esqueleto das regiões.</p>${passos}
+    <p><button id="sairCam">Sair do caminho</button></p>`;
+  $('#painel').classList.add('on'); $('#sairCam').onclick = () => selecionar(sel, { voar: false, empilhar: false });
+}
+
+// ── painel lateral ──
+function painel(n) {
+  const r = REG[n.regiao] || {}, md = n.metadata || {};
+  const viz = (adj.get(n.id) || []).filter(({ l }) => !(l.origem === 'arquitetura' && l.type === 'BELONGS_TO' && !n.hub) || n.hub);
+  const grupos = {};
+  for (const { v, l } of viz) {
+    const sai = l.source_id === n.id; const chave = (sai ? '' : '← ') + (REL_PT[l.type] || l.type);
+    (grupos[chave] ||= []).push({ v, l });
+  }
+  const maxP = Math.max(1, ...viz.map(x => x.l.peso || 1));
+  const sinapses = Object.entries(grupos).sort((a, b) => b[1].length - a[1].length).map(([k, arr]) => `<h3>${esc(k.toUpperCase())} · ${arr.length}</h3>` +
+    arr.slice(0, 40).map(({ v, l }) => { const o = nodes.get(v); return `<div class="sin ${l.sugestao ? 'sug' : ''}" data-ir="${esc(v)}" title="${esc(l.description || '')}">
+      <span class="bolinha" style="color:${corReg(o)};background:${corReg(o)}"></span>${SIMB[o.type] || '●'} ${esc(o.title)}
+      ${l.sugestao ? `<span class="acoes"><button data-conf="${l.id}" title="Confirmar: vira fato">✓</button><button data-rej="${l.id}" title="Rejeitar: some do mapa">✗</button></span>` : ''}
+      <span class="peso" style="width:${Math.round(8 + 40 * (l.peso || 1) / maxP)}px" title="peso ${(l.peso || 1).toFixed(1)}"></span></div>`; }).join('') +
+    (arr.length > 40 ? `<div class="tipo">+${arr.length - 40}…</div>` : '')).join('');
+  const st = n.status ? `<span class="st ${MAL.test(n.status) ? 'mal' : BEM.test(n.status) ? 'bem' : ''}">${esc(n.status)}</span>` : '—';
+  const hist = (md.historico || []).slice().reverse().map(h => `<div class="tipo">${esc(h.quando.slice(0, 16).replace('T', ' '))} · ${esc(h.mudanca)}${h.de != null ? ` · ${esc(h.de)} → ${esc(h.para)}` : h.para ? ` · ${esc(h.para)}` : ''}</div>`).join('');
+  const arquivos = (n.related_files || []).map(f => `<div><code>${esc(f.replace(/^\/home\/[^/]+/, '~'))}</code></div>`).join('');
+  $('#pc').innerHTML = `
+    <div class="reg" style="color:${corReg(n)}">${esc((r.nome || '').toUpperCase())}${r.ciencia ? '<span class="info" data-info title="O que esta região faz no cérebro de verdade">i</span>' : ''}</div>
+    <h2>${SIMB[n.type] || ''} ${esc(n.title)}</h2>
+    ${r.ciencia ? `<div class="ciencia"><b>No cérebro de verdade:</b> ${esc(r.ciencia)}</div>` : ''}
+    <div class="tipo">${esc(TIPO_PT[n.type] || n.type)} · ${esc(n.domain)}</div>
+    <p class="por-que"><b>Por que aqui?</b> ${esc(r.funcao || '')} ${n.hub ? '' : `Neste cérebro: ${esc(r.papel || '')}`}</p>
+    ${n.description ? `<p>${esc(n.description)}</p>` : ''}
+    <dl>
+      <dt>Status</dt><dd>${st}</dd>
+      <dt>Prioridade</dt><dd>${esc(n.priority || '—')}</dd>
+      <dt>Origem</dt><dd>${esc(ORIG_PT[n.source] || n.source)}${md.tipo_inferido ? ' <span class="tag" title="Tipo deduzido do nome; defina tipo: no frontmatter para fixar">tipo deduzido</span>' : ''}</dd>
+      <dt>Criado</dt><dd>${esc((n.created_at || '—').slice(0, 16).replace('T', ' '))}</dd>
+      <dt>Atualizado</dt><dd>${esc((n.updated_at || '—').slice(0, 16).replace('T', ' '))}</dd>
+      <dt>Ativação</dt><dd title="Quanto este neurônio aparece nas suas conversas recentes">${(md.ativacao || 0).toFixed(1)} <span style="color:var(--cy)">${'▮'.repeat(Math.min(10, Math.round(md.ativacao || 0)))}</span></dd>
+      <dt>Conexões</dt><dd>${n.grau}</dd>
+      ${md.disparos != null ? `<dt>Disparos</dt><dd>${md.disparos}</dd>` : ''}
+      ${md.funcao ? `<dt>Função</dt><dd>${esc(md.funcao)}</dd>` : ''}
+    </dl>
+    ${(n.tags || []).filter(Boolean).map(t => `<span class="tag">${esc(t)}</span>`).join('')}
+    ${md.abrir ? `<p><a href="${esc(md.abrir)}" target="_blank" rel="noopener"><button>Abrir no n8n ↗</button></a></p>` : ''}
+    ${arquivos ? `<h3>ARQUIVOS</h3>${arquivos}` : ''}
+    <h3>SINAPSES (${viz.length})</h3>${sinapses || '<div class="tipo">nenhuma sinapse visível com os filtros atuais</div>'}
+    ${md.texto ? `<h3>CONTEÚDO DA MEMÓRIA</h3><pre>${esc(md.texto)}</pre>` : ''}
+    ${hist ? `<h3>HISTÓRICO</h3>${hist}` : ''}`;
+  $('#painel').classList.add('on');
+}
+
+document.addEventListener('click', async e => {
+  if (e.target.closest('[data-info]')) { $('#pc .ciencia')?.classList.toggle('on'); return; }
+  const ir = e.target.closest('[data-ir]'); const c = e.target.closest('[data-conf]'), r = e.target.closest('[data-rej]');
+  if (c || r) { e.stopPropagation(); await decidir((c || r).dataset[c ? 'conf' : 'rej'], c ? 'confirmada' : 'rejeitada'); return; }
+  if (ir && !e.target.closest('button')) { const k = ir.dataset.ir; if (e.shiftKey) tracar(k); else { if (SUBN[k] && !ABERTOS.has(k)) alternarSub(k); selecionar(k); } }
+});
+async function decidir(id, acao) {
+  aviso(acao === 'confirmada' ? 'Sinapse confirmada: virou fato.' : 'Sinapse rejeitada.');
+  if (MODO_DEMO) {
+    if (acao === 'confirmada') { const l = links.find(x => x.id === id); if (l) l.sugestao = false; }
+    else links = links.filter(x => x.id !== id);
+    filtrar(); if (sel && nodes.get(sel)) painel(nodes.get(sel)); if (PREF.aba) abrirAba(PREF.aba);
+    return;
+  }
+  const r = await fetch('/api/cerebro/sinapse', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id, acao }) });
+  if (r.ok) await recarregar(true);
+}
+
+// ── filtros ──
+function contar(campo, f = n => n[campo]) { const c = {}; for (const n of nodes.values()) if (!n.hub) c[f(n)] = (c[f(n)] || 0) + 1; return c; }
+function filtroUI() {
+  const linha = (campo, v, rot, n, extra = '') => `<label class="fl"><input type="checkbox" data-f="${campo}" value="${esc(v)}" ${oculto(campo, v) ? '' : 'checked'}>${rot}<span class="n">${n ?? ''}</span>${extra}</label>`;
+  const cr = contar('regiao');
+  $('#fReg').innerHTML = DB.regioes.map(r => linha('regiao', r.id, `<span class="bolinha" style="color:${r.cor};background:${r.cor}"></span>${esc(r.dominio)}`, cr[r.id] || 0,
+    `<button class="olho" data-visao="${r.id}" title="Focar região">◎</button>`)).join('');
+  const ct = contar('type');
+  $('#fTipo').innerHTML = DB.tipos.filter(t => ct[t]).map(t => linha('type', t, `${SIMB[t]} ${TIPO_PT[t]}`, ct[t])).join('');
+  const co = contar('source');
+  $('#fOrig').innerHTML = Object.keys(co).map(o => linha('source', o, esc(ORIG_PT[o] || o), co[o])).join('');
+  const cs = contar('status', statusDe);
+  $('#fStatus').innerHTML = Object.keys(cs).sort().map(s => linha('status', s, esc(s), cs[s])).join('');
+}
+document.addEventListener('change', e => {
+  const i = e.target.closest('[data-f]'); if (!i) return;
+  const arr = PREF.oculto[i.dataset.f]; const k = arr.indexOf(i.value);
+  if (i.checked && k >= 0) arr.splice(k, 1); else if (!i.checked && k < 0) arr.push(i.value);
+  salvar(); filtrar();
+});
+document.addEventListener('click', e => { const v = e.target.closest('[data-visao]'); if (v) { e.preventDefault(); visaoRegiao(v.dataset.visao); } });
+document.addEventListener('click', e => { const t = e.target.closest('[data-todas]'); if (!t) return;
+  const [campo, on] = t.dataset.todas.split(':');
+  PREF.oculto[campo] = on === '1' ? [] : [...document.querySelectorAll(`[data-f="${campo}"]`)].map(i => i.value); salvar(); filtrar(); });
+function visaoRegiao(id) { const h = 'regiao:' + id; const p = PREF.prof; PREF.prof = 1; selecionar(h); PREF.prof = p; }
+function filtrar() {
+  G.graphData(dadosVisiveis());
+  if (sel && nodes.get(sel) && nodeVisivel(nodes.get(sel))) ativ = espalhar(sel, PREF.prof); else if (sel) global();
+  refrescar(); filtroUI();
+}
+$('#limpar').onclick = () => { PREF.oculto = { regiao: [], type: [], source: [], status: [] }; salvar(); filtrar(); };
+
+function aplicarEstadoFiltros() {
+  $('#filtros').classList.toggle('recolhido', !!PREF.filtrosRecolhidos);
+  document.body.classList.toggle('sem-filtros', !!PREF.filtrosRecolhidos);
+  if (window.centroLivre) setTimeout(window.centroLivre, 300);
+}
+$('#bFiltrosFechar').onclick = () => { PREF.filtrosRecolhidos = true; salvar(); aplicarEstadoFiltros(); };
+$('#bFiltrosAbrir').onclick = () => { PREF.filtrosRecolhidos = false; salvar(); aplicarEstadoFiltros(); };
+function aplicarRecolhidos() {
+  document.body.classList.toggle('hud-min', !!PREF.hudMin); $('#bHud').textContent = PREF.hudMin ? '▼' : '▲';
+  document.body.classList.toggle('topo-min', !!PREF.topoMin); $('#bTopo').textContent = PREF.topoMin ? '◀' : '▶';
+  if (window.centroLivre) setTimeout(window.centroLivre, 300);
+}
+$('#bHud').onclick = () => { PREF.hudMin = !PREF.hudMin; salvar(); aplicarRecolhidos(); };
+$('#bTopo').onclick = () => { PREF.topoMin = !PREF.topoMin; salvar(); aplicarRecolhidos(); };
+aplicarRecolhidos();
+
+// ── busca global ──
+let resIdx = 0;
+const semAcento = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); // "escritorio" acha "Escritório"
+function buscar(q) {
+  q = semAcento(q.trim()); if (!q) { $('#res').classList.remove('on'); return; }
+  const out = [];
+  for (const n of nodes.values()) {
+    let s = 0; const t = semAcento(n.title);
+    if (t === q) s += 10; if (t.includes(q)) s += 5; if (n.id.toLowerCase().includes(q)) s += 2;
+    if ((n.tags || []).some(x => String(x).toLowerCase().includes(q))) s += 3;
+    if (semAcento(n.description).includes(q)) s += 2;
+    if ((TIPO_PT[n.type] || '').toLowerCase().includes(q) || (n.domain || '').toLowerCase().includes(q)) s += 1;
+    if ((n.metadata?.texto || '').toLowerCase().includes(q)) s += 1;
+    if (s) out.push([s, n]);
+  }
+  out.sort((a, b) => b[0] - a[0]);
+  const grupos = {}; for (const [, n] of out.slice(0, 40)) (grupos[n.type] ||= []).push(n);
+  resIdx = 0;
+  $('#res').innerHTML = out.length ? Object.entries(grupos).map(([t, arr]) => `<h4>${SIMB[t]} ${esc(TIPO_PT[t] || t).toUpperCase()}</h4>` +
+    arr.map(n => `<div class="it" role="option" data-ir="${esc(n.id)}"><span class="bolinha" style="color:${corReg(n)};background:${corReg(n)}"></span><span>${esc(n.title)}<br><small>${esc(n.domain)}${n.status ? ' · ' + esc(n.status) : ''}</small></span></div>`).join('')).join('')
+    : '<div class="tipo" style="padding:10px">Nenhum neurônio encontrado.</div>';
+  $('#res').classList.add('on'); marcarRes();
+}
+const marcarRes = () => $$('#res .it').forEach((x, i) => x.classList.toggle('sel', i === resIdx));
+$('#q').addEventListener('input', e => buscar(e.target.value));
+$('#q').addEventListener('keydown', e => {
+  const its = $$('#res .it');
+  if (e.key === 'ArrowDown') { resIdx = Math.min(its.length - 1, resIdx + 1); marcarRes(); e.preventDefault(); }
+  else if (e.key === 'ArrowUp') { resIdx = Math.max(0, resIdx - 1); marcarRes(); e.preventDefault(); }
+  else if (e.key === 'Enter' && its[resIdx]) { selecionar(its[resIdx].dataset.ir); $('#res').classList.remove('on'); e.target.blur(); }
+  else if (e.key === 'Escape') { e.target.value = ''; $('#res').classList.remove('on'); e.target.blur(); }
+  e.stopPropagation();
+});
+document.addEventListener('click', e => { if (!e.target.closest('#busca')) $('#res').classList.remove('on'); else if (e.target.closest('#res [data-ir]')) $('#res').classList.remove('on'); });
+
+// ── gaveta: abas ──
+const quando = s => (s || '').slice(0, 16).replace('T', ' ');
+async function abrirAba(aba) {
+  PREF.aba = aba; salvar(); marcar('[data-aba]', b => b.dataset.aba === aba);
+  $('#gaveta').classList.toggle('aberta', !!aba);
+  if (!aba) return;
+  const C = $('#gcont'); const L = (k, t) => `<span class="lnk" data-ir="${esc(k)}">${esc(t ?? nodes.get(k)?.title ?? k)}</span>`;
+
+  if (aba === 'capacidades') {
+    const pendPoda = DB.integridade ? (DB.integridade.orfaos.length + DB.integridade.links_quebrados.length + DB.integridade.tarefas_sem_projeto.length) : 0;
+    const extras = {
+      '01': `${DB.resumo.neuronios} nós ativos`,
+      '02': `${DB.resumo.fluxos_n8n} reflexos n8n`,
+      '03': `${DB.resumo.sinapses} sinapses`,
+      '04': `${DB.resumo.sugestoes} hipóteses Hebb`,
+      '05': `Protocolo ativo`,
+      '06': `${pendPoda} alertas de poda`,
+      '07': `Integridade OK`,
+      '08': `Consol. ${DB.gerado_em.slice(11, 16)}`
+    };
+    C.innerHTML = `<h4>Arquitetura Cognitiva · 8 Capacidades</h4>
+    <div class="cap-grid">${CAPACIDADES.map(c => `
+      <div class="cap-card">
+        <div class="cap-head"><span class="cap-tit">${esc(c.nome)}</span><span class="cap-num">CAP ${c.n}</span></div>
+        <div class="cap-desc">${esc(c.desc)}</div>
+        <div class="cap-meta"><span>${esc(c.chave)}</span><span>${esc(extras[c.n] || '')}</span></div>
+      </div>`).join('')}
+    </div>`;
+  } else if (aba === 'neuro') {
+    const cont = contar('regiao');
+    C.innerHTML = `<h4>Como este cérebro pensa</h4>
+    <div class="colunas">
+      <div class="cartao"><b>Neurônio = cada coisa da sua vida.</b><br>Nota, projeto, vídeo, script, skill, agente, serviço, fluxo do n8n. A <b>forma</b> diz o tipo; a <b>cor</b>, a região; o <b>tamanho</b>, conexões e atividade recente.</div>
+      <div class="cartao"><b>Sinapse = relação com nome.</b><br>“usa”, “pertence a”, “depende de”, “gera”… A <b>espessura</b> é o peso: cresce quando aparecem juntas (<i>Hebb: o que dispara junto se liga</i>).</div>
+      <div class="cartao"><b>Ativação que se espalha.</b><br>Clique num neurônio: a energia percorre 1, 2 ou 3 sinapses e enfraquece a cada salto (Collins &amp; Loftus).</div>
+      <div class="cartao"><b>Esquecimento e poda.</b><br>O peso das conversas cai pela metade a cada ~3 semanas (Ebbinghaus). A aba <i>Poda</i> mostra órfãos, links quebrados e duplicados.</div>
+      <div class="cartao"><b>Consolidação (sono).</b><br>De madrugada o n8n chama a consolidação: reconstrói o mapa, guarda backup e registra mudanças sem apagar nada em silêncio.</div>
+      <div class="cartao"><b>Reflexo × córtex = escala.</b><br>O que se repete vira <b>reflexo</b> (n8n: barato, instantâneo). O <b>córtex</b> (Claude) fica só para o que exige julgamento.</div>
+      <div class="cartao"><b>Dopamina = erro de predição.</b><br>A região de recompensa (Renda) recebe sinais reais. O que gera mais retorno ganha peso e prioridade.</div>
+      <div class="cartao"><b>Tálamo = QG.</b><br>Todo sinal (sessões, vídeos, n8n) passa pelo QG antes de chegar às regiões, filtrando o que chega ao córtex.</div>
+    </div>
+    <h4>Regiões</h4><table><tr><th>Região</th><th>Estrutura real</th><th>Função no cérebro</th><th>No seu sistema</th><th>Neurônios</th></tr>
+    ${DB.regioes.map(r => `<tr><td><span class="bolinha" style="color:${r.cor};background:${r.cor}"></span> ${L('regiao:' + r.id, r.dominio)}</td><td>${esc(r.nome)}</td><td>${esc(r.funcao)}</td><td>${esc(r.papel)}</td><td>${cont[r.id] || 0}</td></tr>`).join('')}</table>
+    <h4>Legenda</h4><p>${DB.tipos.map(t => `<span class="tag">${SIMB[t]} ${TIPO_PT[t]}</span>`).join('')}</p>
+    <p>${Object.entries(REL_PT).map(([k, v]) => `<span class="tag" style="color:${REL_COR[k]};border-color:${REL_COR[k]}">${v}</span>`).join('')}
+    <span class="tag" style="color:var(--am);border:1px dashed var(--am)">curva tracejada = sugestão</span> <span class="tag">aramado = parado/inativo</span></p>`;
+  } else if (aba === 'n8n') {
+    const fl = [...nodes.values()].filter(n => n.id.startsWith('fluxo:'));
+    const n8n = nodes.get('n8n');
+    C.innerHTML = `<h4>Medula e nervos · n8n ${n8n ? `<span class="st ${MAL.test(n8n.status || '') ? 'mal' : 'bem'}">${esc(n8n.status)}</span>` : ''} <a href="#" onclick="return false"><button>Abrir n8n ↗</button></a></h4>
+    ${fl.length ? `<table><tr><th>Fluxo (arco reflexo)</th><th>Status</th><th>Disparos</th><th>Entradas (aferentes)</th><th></th></tr>${fl.map(n => `<tr><td>${L(n.id)}</td><td>${esc(n.status)}</td><td>${n.metadata.disparos}</td><td>${esc((n.metadata.aferentes || []).join(', '))}</td><td>${n.metadata.abrir ? `<a href="${esc(n.metadata.abrir)}" target="_blank" rel="noopener">abrir ↗</a>` : '—'}</td></tr>`).join('')}</table>` : '<p>Nenhum fluxo ainda. Quando o n8n ligar, os fluxos aparecem aqui sozinhos.</p>'}
+    <h4>Como mandar um sinal para o cérebro (nervo aferente)</h4>
+    <p>Qualquer fluxo do n8n (ou script) faz um POST — o neurônio aparece na região certa e pulsa ao vivo:</p>
+    <pre>POST /api/cerebro/sinal   (content-type: application/json)
+{"titulo":"Estímulo novo: som alto","regiao":"talamo","alvo":"t:filtro","origem":"n8n:sentidos","tags":["percepção"]}</pre>
+    <p>Regiões: ${DB.regioes.map(r => `<code>${r.id}</code>`).join(' ')}</p>`;
+  } else if (aba === 'tempo') {
+    const ev = [];
+    for (const n of nodes.values()) {
+      if (n.hub) continue;
+      if (n.created_at) ev.push([n.created_at, n, n.type === 'Event' ? 'aconteceu' : 'criado']);
+      if (n.updated_at && n.updated_at.slice(0, 10) !== (n.created_at || '').slice(0, 10)) ev.push([n.updated_at, n, 'atualizado']);
+      for (const h of n.metadata?.historico || []) if (h.mudanca !== 'nasceu') ev.push([h.quando, n, `${h.mudanca}${h.de != null ? `: ${h.de} → ${h.para}` : ''}`]);
+    }
+    ev.sort((a, b) => String(b[0]).localeCompare(String(a[0])));
+    let dia = ''; C.innerHTML = ev.slice(0, 300).map(([t, n, o]) => {
+      const d = String(t).slice(0, 10); const cab = d !== dia ? `<h4>${d.split('-').reverse().join('/')}</h4>` : ''; dia = d;
+      return `${cab}<div class="sin" data-ir="${esc(n.id)}"><span class="tipo">${esc(String(t).slice(11, 16) || '—')}</span><span class="bolinha" style="color:${corReg(n)};background:${corReg(n)}"></span>${SIMB[n.type]} ${esc(n.title)} <span class="tipo" style="margin-left:auto">${esc(o)}</span></div>`;
+    }).join('') || '<p>Sem eventos.</p>';
+  } else if (aba === 'tarefas') {
+    const proj = [...nodes.values()].filter(n => n.type === 'Project');
+    const tarefasDe = p => (adj.get(p.id) || []).filter(({ v, l }) => l.target_id === p.id && l.type === 'BELONGS_TO' && nodes.get(v).type === 'Task').map(x => nodes.get(x.v));
+    C.innerHTML = `<div class="colunas">${proj.map(p => { const ts = tarefasDe(p); const por = {}; ts.forEach(t => (por[statusDe(t)] ||= []).push(t));
+      return `<div class="cartao"><b>${L(p.id)}</b> <span class="tipo">${esc(p.domain)} · ${ts.length} tarefas</span>${Object.entries(por).map(([s, arr]) => `<div style="margin-top:6px"><span class="st ${MAL.test(s) ? 'mal' : BEM.test(s) ? 'bem' : ''}">${esc(s)} · ${arr.length}</span>${arr.slice(0, 8).map(t => `<div>■ ${L(t.id)}</div>`).join('')}${arr.length > 8 ? `<div class="tipo">+${arr.length - 8}</div>` : ''}</div>`).join('')}</div>`; }).join('')}</div>`;
+  } else if (aba === 'poda') {
+    const I = DB.integridade, sug = links.filter(l => l.sugestao);
+    const pai = {}, raiz = k => pai[k] === undefined || pai[k] === k ? (pai[k] = k) : (pai[k] = raiz(pai[k]));
+    for (const [a, b] of I.duplicados_possiveis) pai[raiz(a)] = raiz(b);
+    const grupos = {}; for (const k of Object.keys(pai)) (grupos[raiz(k)] ||= []).push(k);
+    const dups = Object.values(grupos).sort((a, b) => b.length - a.length);
+    const vazio = '<div class="tipo" style="padding:4px 2px">nada aqui ✓</div>';
+    const card = (tit, arr, expl, item) => `<section class="pcard ${arr.length ? 'alerta' : ''}"><header><b>${tit}</b><span class="cont">${arr.length}</span></header>
+      ${expl ? `<p class="expl">${expl}</p>` : ''}<div class="itens">${arr.length ? arr.map(item).join('') : vazio}</div></section>`;
+    const simples = k => `<div class="pitem"><div class="txt">${L(k)}</div></div>`;
+    const secoes = [
+      ['Sinapses sugeridas', sug, 'Hipóteses (Hebb ou dedução). ✓ vira fato · ✗ some do mapa.', l => `<div class="pitem sug">
+        <div class="txt" title="${esc(nodes.get(l.source_id)?.title)} → ${esc(nodes.get(l.target_id)?.title)}">${L(l.source_id)}<span class="rel">${esc(REL_PT[l.type] || l.type)}</span>${L(l.target_id)}</div>
+        <div class="pacoes"><button class="sim" data-conf="${l.id}" title="Confirmar: vira fato" aria-label="Confirmar">✓</button><button class="nao" data-rej="${l.id}" title="Rejeitar: some do mapa" aria-label="Rejeitar">✗</button></div></div>`],
+      ['Links quebrados', I.links_quebrados, 'A nota aponta para algo que não existe.', q => `<div class="pitem"><div class="txt">${L(q.origem)}<span class="tipo"><span class="seta">→</span> <code>${esc(q.alvo)}</code></span></div></div>`],
+      ['Possíveis duplicados', dups, 'Nomes quase iguais e do mesmo tipo. Nunca mesclados automaticamente.', g => `<div class="pitem"><div class="txt" title="${esc(g.map(k => nodes.get(k)?.title ?? k).join('\n'))}">${L(g[0])}${g.length > 2 ? '' : `<span class="tipo">≈ ${L(g[1])}</span>`}</div>${g.length > 2 ? `<span class="qtd">×${g.length}</span>` : ''}</div>`],
+      ['Memórias órfãs', I.orfaos, 'Notas sem nenhuma ligação real.', simples],
+      ['Tarefas sem projeto', I.tarefas_sem_projeto, '', simples],
+      ['Documentos sem vínculo', I.documentos_sem_vinculo, '', simples],
+    ];
+    const pend = secoes.filter(x => x[1].length), ok = secoes.filter(x => !x[1].length);
+    C.innerHTML = `<div class="poda-topo"><span class="saude">${pend.length ? `⚠ ${pend.reduce((t, x) => t + x[1].length, 0)} itens pedem atenção` : '✓ Cérebro íntegro'}</span>
+      ${ok.map(x => `<span class="chip ok">✓ ${x[0]}</span>`).join('')}</div>
+      <div class="poda">${pend.map(x => card(...x)).join('')}</div>`;
+  } else if (aba === 'escritorio') {
+    // ficha por linha de produção: objetivo, setup, métrica, regras, ângulos (venceu/testando/perdeu) e campanhas
+    let E = ESC;
+    if (!E) { C.innerHTML = '<p class="tipo">Fichas do escritório indisponíveis.</p>'; return; }
+    const ST = { venceu: ['ok', '✔ venceu'], testando: ['', '◷ testando'], perdeu: ['mal', '✘ perdeu'] };
+    const melhor = ln => { const c = (ln.campanhas || []).filter(x => !isNaN(x.valor)); if (!c.length) return null; const p = {}; for (const x of c) p[x.angulo] = Math.max(p[x.angulo] ?? -Infinity, x.valor); return Object.entries(p).sort((a, b) => b[1] - a[1]); };
+    C.innerHTML = `<h4>Escritório de agentes · fichas das linhas de produção</h4>
+      <p class="tipo">Todo produto sai daqui. Resultado de campanha entra pela rota <code>POST /api/escritorio/resultado</code> {linha, angulo, valor, nota} e o ranking de ângulos se refaz sozinho. Editar: <code>qg/public/escritorio-linhas.json</code>.</p>
+      <div class="cap-grid">${E.linhas.map(ln => { const rk = melhor(ln); return `
+      <div class="cap-card">
+        <div class="cap-head"><span class="cap-tit">${esc(ln.t)}</span><span class="cap-num">${esc(ln.metrica || '')}</span></div>
+        <p><b>Objetivo:</b> ${esc(ln.objetivo || '')}</p>
+        <p class="tipo"><b>Setup:</b> ${esc(ln.setup || '')}</p>
+        ${(ln.regras || []).length ? `<p class="tipo">⚑ ${ln.regras.map(esc).join(' · ')}</p>` : ''}
+        <p class="tipo"><b>Ângulos:</b> ${(ln.angulos || []).length ? ln.angulos.map(a => `<span class="st ${ST[a.status]?.[0] || ''}" title="${esc(a.resultado || '')}">${ST[a.status]?.[1] || esc(a.status)} ${esc(a.a)}</span>`).join(' ') : 'nenhum ainda'}</p>
+        ${rk ? `<p class="tipo"><b>Ranking das campanhas:</b> ${rk.slice(0, 3).map(([a, v], i) => `${i + 1}º ${esc(a)} (${v})`).join(' · ')}</p>` : '<p class="tipo">Sem campanha registrada.</p>'}
+        <p class="tipo">Agentes: ${ln.agentes.map(a => L(a)).join(', ')}</p>
+      </div>`; }).join('')}</div>`;
+  } else if (aba === 'alertas') {
+    if (!MODO_DEMO) { try { window.ALERTAS = await (await fetch('/api/cerebro/alertas', { cache: 'no-store' })).json(); } catch { } }
+    const A = (window.ALERTAS || []).slice().reverse();
+    C.innerHTML = `<h4>Segurança &amp; Alertas · conexões de IP externo</h4>
+      <p class="tipo">Vigia ativo : a cada 5 s confere quem entra pelas portas abertas. Cada endereço avisa 1 vez por hora.</p>
+      ${A.length ? `<table><tr><th>Quando</th><th>IP</th><th>Porta</th><th>Processo</th><th>Estado</th></tr>${A.map(a => `<tr><td>${esc(a.quando.replace('T', ' '))}</td><td><span class="st mal">${esc(a.ip)}</span></td><td>${esc(a.porta_local)}</td><td>${esc(a.processo)}</td><td>${esc(a.estado)}</td></tr>`).join('')}</table>` : '<p>✓ Nenhum IP externo tentou conectar.</p>'}`;
+  } else if (aba === 'dados') {
+    C.innerHTML = `<h4>Dados e backup</h4>
+      <p>Consolidado em <b>${quando(DB.gerado_em)}</b> · ${DB.mudancas_nesta_consolidacao} mudança(s) na última consolidação.</p>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button id="bExport">Exportar JSON completo</button> <button id="bCons">Consolidar agora</button> <button id="bSoltar">Soltar posições fixadas (${Object.keys(POS).length})</button></p>
+      <p class="tipo">Backups automáticos (últimos 30) em <code>~/Projetos/cerebro/dados/backups</code>.</p>`;
+    $('#bExport').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(DB, null, 1)], { type: 'application/json' })); a.download = `cerebro-${DB.gerado_em.slice(0, 10)}.json`; a.click(); };
+    $('#bCons').onclick = async () => { if (MODO_DEMO) { aviso('Modo prévia: consolidação simulada.'); return; } aviso('Consolidando…'); await fetch('/api/cerebro/consolidar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' }); await recarregar(true); aviso('Consolidado.'); };
+    $('#bSoltar').onclick = () => { for (const k of Object.keys(POS)) { const n = nodes.get(k); if (n) n.fx = n.fy = n.fz = undefined; delete POS[k]; } localStorage.setItem('demo-neuro.pos', '{}'); aplicarLayout(); abrirAba('dados'); };
+  }
+}
+$$('[data-aba]').forEach(b => b.onclick = () => abrirAba(PREF.aba === b.dataset.aba && $('#gaveta').classList.contains('aberta') ? null : b.dataset.aba));
+$('#gFechar').onclick = () => abrirAba(null);
+
+// ── utilidades de UI ──
+function marcar(sel, f) { $$(sel).forEach(b => b.classList.toggle('on', !!f(b))); }
+function aviso(t) { $('#ao-vivo').style.top = ($('#topo').getBoundingClientRect().bottom + 8) + 'px'; /* fonte +40%: avisos sempre abaixo da barra (06/12/2026) */ const d = document.createElement('div'); d.textContent = '› ' + t; $('#ao-vivo').prepend(d); setTimeout(() => d.remove(), 8000); while ($('#ao-vivo').children.length > 6) $('#ao-vivo').lastChild.remove(); }
+function controles() {
+  marcar('[data-prof]', b => +b.dataset.prof === PREF.prof); $('#bRot').classList.toggle('on', PREF.rot); $('#bNomes').classList.toggle('on', !PREF.semNomes); $('#bSug').classList.toggle('on', PREF.sug);
+}
+$$('[data-layout]').forEach(b => b.onclick = () => { PREF.layout = b.dataset.layout; salvar(); aplicarLayout(); refrescar(); });
+$$('[data-prof]').forEach(b => b.onclick = () => { PREF.prof = +b.dataset.prof; salvar(); controles(); if (sel) selecionar(sel, { voar: false, empilhar: false }); });
+$('#bRot').onclick = () => { PREF.rot = !PREF.rot; salvar(); controles(); refrescar(); };
+$('#bNomes').onclick = () => { PREF.semNomes = !PREF.semNomes; salvar(); controles(); refrescar(); aviso(PREF.semNomes ? 'Nomes dos neurônios ocultos.' : 'Nomes dos neurônios visíveis.'); };
+$('#bSug').onclick = () => { PREF.sug = !PREF.sug; salvar(); controles(); filtrar(); };
+function ajustar() {
+  for (const id of [...ABERTOS]) alternarSub(id);
+  EXPANDIDO = false; REG_ABERTAS.clear(); $('#bExpandir').classList.remove('on'); $('#bExpandir').textContent = '⊕ Expandir';
+  for (const k of Object.keys(POS)) delete POS[k]; localStorage.setItem('demo-neuro.pos', '{}');
+  for (const n of nodes.values()) {
+    if (n.hub && PREF.layout === 'anatomico') continue;
+    n.fx = n.fy = n.fz = undefined;
+    const p = (REG[n.regiao] || { pos: [0, 0, 0] }).pos;
+    n.x = p[0] * S + (Math.random() - .5) * 30; n.y = p[1] * S + (Math.random() - .5) * 30; n.z = p[2] * S + (Math.random() - .5) * 30;
+    n.vx = n.vy = n.vz = 0;
+  }
+  global(); aplicarLayout(); aviso('Neurônios de volta à posição original.');
+  setTimeout(() => window.caberCerebro(), 1600);
+}
+// ── neurônios quentes: quem foi usado nos últimos 5 min fica com brilho residual ──
+const QUENTE_MS = 300000;
+function aquecer() {
+  const agora = Date.now(); let n5 = 0;
+  for (const n of nodes.values()) {
+    if (!n.__usado || !n.__halo) continue;
+    const idade = agora - n.__usado; if (idade > QUENTE_MS) { if (n.__quente) { n.__quente = false; refrescar(); } continue; }
+    n5++; n.__quente = true;
+    if (performance.now() % 1 >= 0 && !caminho && !ativ) { const k = 1 - idade / QUENTE_MS; n.__halo.material.opacity = Math.max(n.__halo.material.opacity, .2 + .45 * k * (.75 + .25 * Math.sin(agora / 400))); n.__lab.visible = !PREF.semNomes; }
+  }
+  const el = $('#kpiAtivos'); if (el) el.innerHTML = `<b>${n5}</b> ativos 5 min`;
+}
+setInterval(aquecer, 200);
+
+// ── 🎲 Inspirar: sorteia um subneurônio criativo e voa até ele ──
+function inspirar() {
+  const maes = Object.keys(SUBN).filter(id => nodes.has(id)); if (!maes.length) return;
+  const mae = maes[Math.floor(Math.random() * maes.length)];
+  if (!ABERTOS.has(mae)) alternarSub(mae);
+  const i = Math.floor(Math.random() * SUBN[mae].length), id = `${mae}#${i}`;
+  setTimeout(() => { selecionar(id); piscar(nodes.get(id)); aviso('🎲 ' + SUBN[mae][i].t); }, 900);
+}
+
+// ── rotação cinematográfica nativa (OrbitControls.autoRotate) após 25 s parado ──
+let girar = true, parado = Date.now() - 25000;
+['pointerdown', 'wheel', 'keydown'].forEach(ev => addEventListener(ev, () => { parado = Date.now(); if (G) G.controls().autoRotate = false; }, { passive: true }));
+setInterval(() => { if (G) { const c = G.controls(); c.autoRotate = girar && !sel && Date.now() - parado > 25000; c.autoRotateSpeed = .25; } }, 500);
+
+function expandirTodos() {
+  const maes = Object.keys(SUBN).filter(id => nodes.has(id) && nodeVisivel(nodes.get(id)));
+  const todos = EXPANDIDO;
+  EXPANDIDO = !todos; if (todos) REG_ABERTAS.clear(); else for (const k of Object.keys(REG)) if (!REG_ABERTAS.has(k)) semearRegiao(k);
+  for (const id of maes) if (todos === ABERTOS.has(id)) alternarSub(id);
+  filtrar();
+  $('#bExpandir').classList.toggle('on', !todos);
+  $('#bExpandir').textContent = todos ? '⊕ Expandir' : '⊖ Recolher';
+  aviso(todos ? 'Visão enxuta: só o essencial.' : `Tudo aberto: ${nodes.size} neurônios.`);
+  setTimeout(() => window.caberCerebro(), 1400);
+}
+$('#bAjuste').onclick = ajustar;
+$('#bExpandir').onclick = expandirTodos;
+window.__cer = () => ({ G, nodes, REG, S, ABERTOS }); // 09/12: leitura para diagnóstico (só lê)
+$('#bInspirar').onclick = inspirar;
+$('#bGirar').onclick = () => { girar = !girar; PREF.girar = girar; salvar(); $('#bGirar').classList.toggle('on', girar); aviso(girar ? 'Rotação cinematográfica ligada (após 25 s parado).' : 'Rotação desligada.'); };
+$('#bGirar').classList.toggle('on', PREF.girar !== false);
+$('#bVoltar').onclick = () => { const p = pilha.pop(); if (p) selecionar(p, { empilhar: false }); else global(); };
+$('#bGlobal').onclick = global;
+$('#x').onclick = global;
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input')) return;
+  if (e.key === '/') { e.preventDefault(); $('#q').focus(); }
+  else if (e.key === 'Escape') global();
+  else if (['1', '2', '3'].includes(e.key)) $(`[data-prof="${e.key}"]`).click();
+  else if (e.key === 'f' || e.key === 'F') window.caberCerebro ? window.caberCerebro() : G.zoomToFit(900, 90);
+  else if (e.key === 'l' || e.key === 'L') $('#bRot').click();
+  else if (e.key === 'n' || e.key === 'N') $('#bNomes').click();
+  else if (e.key === 'a' || e.key === 'A') $('#bAjuste').click();
+  else if (e.key === 'e' || e.key === 'E') $('#bExpandir').click();
+  else if (e.key === 'i' || e.key === 'I') $('#bInspirar').click();
+  else if (e.key === 'r' || e.key === 'R') $('#bGirar').click();
+  else if (e.key === 'g' || e.key === 'G') $(`[data-layout="${PREF.layout === 'anatomico' ? 'livre' : 'anatomico'}"]`).click();
+  else if (e.key === 'Backspace') $('#bVoltar').click();
+});
+
+// ── EEG + pulsos ao vivo ──
+const eeg = [], cx = $('#eeg').getContext('2d');
+function desenharEEG() {
+  const W = 236, H = 32;
+  cx.clearRect(0, 0, W, H);
+  cx.strokeStyle = 'rgba(56,189,248,0.08)';
+  cx.lineWidth = 1;
+  cx.beginPath();
+  cx.moveTo(0, H / 2); cx.lineTo(W, H / 2);
+  cx.stroke();
+
+  const pts = eeg.slice(-118);
+  if (!pts.length) return;
+  const grad = cx.createLinearGradient(0, 0, 0, H);
+  grad.addColorStop(0, 'rgba(56,189,248,0.28)');
+  grad.addColorStop(1, 'rgba(56,189,248,0)');
+
+  cx.beginPath();
+  let lastX = 0, lastY = H / 2;
+  pts.forEach((v, i) => {
+    const x = W - (pts.length - i) * 2;
+    const y = H / 2 - Math.max(-1, Math.min(1, v)) * (H / 2 - 3);
+    i ? cx.lineTo(x, y) : cx.moveTo(x, y);
+    lastX = x; lastY = y;
+  });
+
+  cx.save();
+  cx.strokeStyle = '#38bdf8';
+  cx.lineWidth = 1.5;
+  cx.shadowColor = '#38bdf8';
+  cx.shadowBlur = 8;
+  cx.stroke();
+  cx.lineTo(lastX, H);
+  cx.lineTo(W - pts.length * 2, H);
+  cx.closePath();
+  cx.fillStyle = grad;
+  cx.fill();
+  cx.restore();
+
+  cx.fillStyle = '#2dd4bf';
+  cx.beginPath(); cx.arc(lastX, lastY, 2.2, 0, Math.PI * 2); cx.fill();
+}
+let atividade = 0, ultimoMtime = 0; const vistos = new Set();
+setInterval(() => {
+  const ruido = (Math.random() - .5) * .16;
+  eeg.push(ruido + (atividade > 0 ? Math.sin(Date.now() / 60) * Math.min(1, atividade) : 0));
+  atividade *= .9; desenharEEG();
+}, 120);
+
+function piscar(n) {
+  if (!n?.__m) return; const t0 = performance.now(), m = n.__m.material, ha = n.__halo.material;
+  n.__lab.visible = !PREF.semNomes; n.__usado = Date.now();
+  const anim = () => {
+    const k = (performance.now() - t0) / 3500;
+    if (k > 1) { n.__m.scale.setScalar(n.__t); n.__halo.scale.setScalar(n.__t * (n.hub ? 4.5 : 3.4)); refrescar(); return; }
+    const pico = Math.sin(Math.PI * Math.min(1, k * 4)) * (1 - k) + (1 - k) * .6;
+    n.__m.scale.setScalar(n.__t * (1 + .6 * pico));
+    m.emissiveIntensity = .4 + 2.6 * pico; m.opacity = .95;
+    ha.opacity = Math.min(1, .25 + .85 * pico); n.__halo.scale.setScalar(n.__t * (n.hub ? 4.5 : 3.4) * (1 + 1.4 * pico));
+    requestAnimationFrame(anim);
+  };
+  anim();
+}
+async function pulsar() {
+  if (MODO_DEMO) {
+    const arr = [...nodes.values()].filter(n => !n.hub);
+    if (!arr.length || !G) return;
+    const n = arr[Math.floor(Math.random() * arr.length)];
+    atividade += .42; piscar(n);
+    const vis = G.graphData().links.filter(l => sid(l.source) === n.id || sid(l.target) === n.id).slice(0, 6);
+    vis.forEach(l => G.emitParticle(l));
+    return;
+  }
+  try {
+    const r = await fetch('/api/cerebro/pulsos', { cache: 'no-store' }); const p = await r.json();
+    const frescos = p.pulsos.filter(x => { const k = x.tipo + '|' + x.alvo + '|' + (x.tipo === 'sessao' ? x.texto : x.t); if (vistos.has(k)) return false; vistos.add(k); return true; });
+    if (vistos.size > 3000) vistos.clear();
+    for (const x of frescos) {
+      const n0 = nodes.get(x.alvo); if (!n0) continue; n0.__usado = Date.now();
+      const n = nodeVisivel(n0) ? n0 : nodes.get('regiao:' + n0.regiao) || n0;
+      atividade += .35; piscar(n);
+      const vis = G.graphData().links.filter(l => sid(l.source) === n.id || sid(l.target) === n.id).slice(0, 8);
+      vis.forEach(l => G.emitParticle(l));
+    }
+    frescos.slice(0, 3).forEach(x => aviso(`${{ sinal: '⚡ sinal', sessao: '◈ sessão', producao: '▶ produção', n8n: '⚙ n8n' }[x.tipo] || x.tipo}: ${String(x.texto || '').slice(0, 60)}`));
+    if (ultimoMtime && p.grafo_mtime !== ultimoMtime) await recarregar(false);
+    ultimoMtime = p.grafo_mtime;
+  } catch { }
+}
+async function recarregar(avisar) {
+  try { montar(await buscarGrafo()); filtrar(); if (sel && nodes.get(sel)) painel(nodes.get(sel)); if (PREF.aba) abrirAba(PREF.aba); if (avisar) aviso('Cérebro atualizado.'); } catch (e) { aviso('Falha ao atualizar: ' + e.message); }
+}
+
+// ── subneurônios: abrem em volta do neurônio-mãe ──
+const SUBN = window.SUBN || {}, ABERTOS = new Set();
+const SUB_TIPO = { 'maestria-conquistas': 'Goal', 'agencia:d5b16041': 'Project', 'cap:regras': 'Document', 'cap:skills': 'Script', 'cap:erros': 'Event', 'cap:ideias': 'Goal' };
+function refazerAdj() {
+  adj = new Map();
+  for (const l of links) for (const [a, b] of [[l.source_id, l.target_id], [l.target_id, l.source_id]]) { if (!adj.has(a)) adj.set(a, []); adj.get(a).push({ v: b, l }); }
+  for (const n of nodes.values()) n.grau = (adj.get(n.id) || []).filter(x => x.l.origem !== 'arquitetura').length;
+}
+function alternarSub(id) {
+  const p = nodes.get(id), lista = SUBN[id]; if (!p || !lista) return;
+  if (ABERTOS.has(id)) {
+    ABERTOS.delete(id);
+    for (const k of [...nodes.keys()]) if (k.startsWith(id + '#')) nodes.delete(k);
+    links = links.filter(l => !l.source_id.startsWith(id + '#') && !l.target_id.startsWith(id + '#'));
+    refazerAdj(); filtrar(); $('#bExpandir').classList.remove('on'); $('#bExpandir').textContent = '⊕ Expandir'; aviso(`${p.title}: subneurônios recolhidos.`); return;
+  }
+  ABERTOS.add(id);
+  const N = lista.length, R = 22 + N * 1.1;
+  lista.forEach((s, i) => {
+    const k = `${id}#${i}`, th = i * 2.399963, y = 1 - 2 * (i + .5) / N, rr = Math.sqrt(1 - y * y);
+    nodes.set(k, { id: k, title: s.t, type: SUB_TIPO[id] || 'Knowledge', domain: p.domain, regiao: p.regiao, status: s.g || 'ativo', source: 'sub',
+      description: s.d, tags: [p.title], created_at: p.created_at, updated_at: p.updated_at, metadata: { sub: true, ativacao: 1, texto: s.d },
+      x: (p.x || 0) + Math.cos(th) * rr * R, y: (p.y || 0) + y * R, z: (p.z || 0) + Math.sin(th) * rr * R });
+    links.push({ id: 'sub-' + k, source: id, target: k, source_id: id, target_id: k, type: 'CONTAINS', origem: 'sub', peso: 1.2 });
+  });
+  refazerAdj(); filtrar(); aplicarLayout();
+  setTimeout(() => G.graphData().links.filter(l => l.origem === 'sub' && l.source_id === id).forEach(l => G.emitParticle(l)), 400);
+  atividade += 1; aviso(`${p.title}: ${N} subneurônios despertaram.`);
+}
+
+// filtros sempre logo abaixo do card do HUD (sem sobrepor), em qualquer tamanho de tela
+const posFiltros = () => document.documentElement.style.setProperty('--topo-filtros', Math.round($('#hud').getBoundingClientRect().bottom + 12) + 'px');
+addEventListener('resize', posFiltros); new ResizeObserver(posFiltros).observe($('#hud')); posFiltros();
+
+// ── início ──
+async function iniciar() {
+  try { montar(await buscarGrafo()); }
+  catch (e) {
+    $('#estado').innerHTML = `
+      <div>NÃO CONSEGUI CONECTAR AO QG</div>
+      <small style="letter-spacing:0;color:#769bb0;font:400 18.2px Inter,sans-serif;max-width:460px;line-height:1.5">
+        ${esc(e.message)} — O servidor do QG  não respondeu aqui.<br>
+        Você pode abrir uma prévia interativa com dados simulados agora mesmo:
+      </small>
+      <div style="display:flex;gap
+:8px"><button onclick="location.search='?demo'">Abrir prévia simulada</button></div>`;
+    return;
+  }
+  G = ForceGraph3D({ controlType: 'orbit' })($('#g'))
+    .backgroundColor('#02060d').showNavInfo(false)
+    .nodeId('id').nodeThreeObject(objetoNo).nodeThreeObjectExtend(false)
+    .nodeLabel(n => `<div style="font:17.5px Inter,sans-serif;background:rgba(4,12,24,.92);border:1px solid rgba(56,189,248,.35);padding:8px 10px;border-radius:8px;max-width:300px"><b style="color:${corReg(n)}">${esc(n.title)}</b></div>`) // 09/12/2026: só o nome (pedido do dono)
+    .linkColor(l => l.origem === 'escritorio' ? '#f59e0b' : l.sugestao ? '#fbbf24' : REL_COR[l.type] || '#38bdf8')
+    .linkCurvature(l => l.sugestao ? .3 : 0)
+    .linkDirectionalParticleWidth(2).linkDirectionalParticleSpeed(.008)
+    .linkDirectionalParticleColor(l => l.sugestao ? '#fbbf24' : '#a5f3fc')
+    .linkThreeObjectExtend(true)
+    .linkThreeObject(l => { const s = new SpriteText(REL_PT[l.type] || l.type); s.textHeight = 1.65 * 1.4; s.color = REL_COR[l.type] || '#bae6fd'; s.visible = false; l.__lab = s; return s; })
+    .linkPositionUpdate((s, { start, end }) => { if (s) Object.assign(s.position, { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 + 1.5, z: (start.z + end.z) / 2 }); })
+    .onNodeClick((n, ev) => { if (ev.shiftKey) return tracar(n.id); if (n.hub && !EXPANDIDO) { const k = n.regiao; REG_ABERTAS.has(k) ? REG_ABERTAS.delete(k) : (semearRegiao(k), REG_ABERTAS.add(k)); filtrar(); aviso(`${n.title}: ${REG_ABERTAS.has(k) ? 'neurônios abertos' : 'recolhidos'}.`); } if (ESC && n.id === ESC.agencia) { REG_ABERTAS.has(n.regiao) ? REG_ABERTAS.delete(n.regiao) : REG_ABERTAS.add(n.regiao); filtrar(); } if (SUBN[n.id]) alternarSub(n.id); selecionar(n.id); })
+    .onBackgroundClick(() => { if (sel) global(); })
+    .onNodeDragEnd(n => { n.fx = n.x; n.fy = n.y; n.fz = n.z; POS[n.id] = [n.x, n.y, n.z].map(Math.round); localStorage.setItem('demo-neuro.pos', JSON.stringify(POS)); })
+    .cooldownTicks(260).warmupTicks(40);
+
+  G.d3Force('regiao', forcaRegiao());
+  const sc = G.scene();
+  sc.fog = new THREE.FogExp2('#02060d', 0.00055);
+  sc.add(casca); sc.add(poeira);
+  sc.add(new THREE.AmbientLight('#274060', 1.6));
+  const l1 = new THREE.PointLight('#7dd3fc', 2.4, 0, 0); l1.position.set(120, 220, 320); sc.add(l1);
+  const l2 = new THREE.PointLight('#2dd4bf', 1.5, 0, 0); l2.position.set(-220, -140, -240); sc.add(l2);
+
+  aplicarLayout(false); filtrar(); controles(); filtroUI();
+
+  // enquadramento cinematográfico do original (AI Studio): o centro do cérebro fica no espaço livre entre os painéis
+  function centroLivre() {
+    const f = $('#filtros'), gv = $('#gaveta'), W = innerWidth, H = innerHeight;
+    const esq = f && !f.classList.contains('recolhido') && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect().right : 0;
+    const baixo = gv && getComputedStyle(gv).display !== 'none' ? H - gv.getBoundingClientRect().top : 0;
+    G.camera().setViewOffset(W, H, -esq / 2, baixo / 2, W, H); G.camera().updateProjectionMatrix();
+  }
+  window.centroLivre = centroLivre;
+  aplicarEstadoFiltros(); centroLivre();
+  window.addEventListener('resize', () => { G.width(innerWidth).height(innerHeight); setTimeout(centroLivre, 50); });
+  new ResizeObserver(() => setTimeout(centroLivre, 30)).observe($('#gaveta'));
+  G.cameraPosition({ x: 0, y: 0, z: 700 }, { x: 0, y: 0, z: 0 }, 0);
+
+  function caber(ms = 900) {
+    const ns = G.graphData().nodes.filter(n => nodeVisivel(n) && n.x != null); if (!ns.length) return null;
+    const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+    for (const n of ns) [n.x, n.y, n.z].forEach((v, i) => { mn[i] = Math.min(mn[i], v); mx[i] = Math.max(mx[i], v); });
+    const c = { x: (mn[0] + mx[0]) / 2, y: (mn[1] + mx[1]) / 2, z: (mn[2] + mx[2]) / 2 };
+    const f = $('#filtros'), gv = $('#gaveta'), W = innerWidth, H = innerHeight;
+    const esq = f && !f.classList.contains('recolhido') && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect().right : 0;
+    const baixo = gv && getComputedStyle(gv).display !== 'none' ? H - gv.getBoundingClientRect().top : 0;
+    const livreW = (W - esq) * .86, livreH = (H - baixo) * .66, tg = Math.tan(G.camera().fov * Math.PI / 360);
+    const d = Math.max((mx[1] - mn[1]) / 2 * H / livreH / tg, (mx[0] - mn[0]) / 2 * W / livreW / (tg * W / H)) + (mx[2] - mn[2]) / 3;
+    G.cameraPosition({ x: c.x, y: c.y, z: c.z + d }, c, ms); G.controls().target.set(c.x, c.y, c.z);
+    return { c, d };
+  }
+  let enquadrado = false;
+  function enquadrar() { if (enquadrado) return; if (!caber(900)) return setTimeout(enquadrar, 800); enquadrado = true; }
+  window.caberCerebro = () => caber(900);
+  G.onEngineStop(enquadrar); setTimeout(enquadrar, 3500);
+
+  $('#estado').classList.add('fora');
+  if (PREF.aba) abrirAba(PREF.aba); else abrirAba('capacidades');
+  const hh = decodeURIComponent(location.hash.slice(1)); if (hh && nodes.get(hh)) setTimeout(() => selecionar(hh), 1500);
+  const abaUrl = new URLSearchParams(location.search).get('aba'); if (abaUrl) abrirAba(abaUrl);
+  setInterval(() => poeira.rotation.y += .0004, 30);
+  pulsar(); setInterval(pulsar, MODO_DEMO ? 1800 : 3000);
+}
+iniciar();
+</script>
+<script>// 09/12/2026: as abas da gaveta (Capacidades, Neurociência...) ficam recolhidas dentro de FILTROS NEURAIS; expande quando precisar
+(() => {
+  const ok = () => {
+    const abas = document.querySelector('#gaveta .abas'), sc = document.querySelector('#hud .f-scroll');
+    if (!abas || !sc) return setTimeout(ok, 200);
+    const d = document.createElement('details');
+    d.id = 'fPaineis';
+    d.innerHTML = '<summary>PAINÉIS DO CÉREBRO <i>▸</i></summary><div class="fp-lista"></div>';
+    const lista = d.querySelector('.fp-lista');
+    abas.querySelectorAll('button[data-aba]').forEach(b => lista.appendChild(b));
+    d.hidden = true;  // 19/12/2026: painéis do cérebro antigo (n8n, neurociência...) fora do IMPERIUM
+    sc.prepend(d);
+  };
+  ok();
+})();
+// 09/12/2026: ao iniciar, o cérebro fica sozinho no centro da tela (a gaveta começa fechada) e gira devagar
+(() => {
+  const t0 = Date.now();
+  const fechar = () => {
+    const g = document.getElementById('gaveta');
+    if (g && g.classList.contains('aberta')) { document.getElementById('gFechar').click(); setTimeout(() => window.caberCerebro && window.caberCerebro(), 400); return; }
+    if (Date.now() - t0 < 6000) setTimeout(fechar, 150);
+  };
+  fechar();
+  setTimeout(() => window.caberCerebro && window.caberCerebro(), 2500);
+})();
+</script><script>// 19/12/2026: seções do card CÉREBRO abrem/fecham; OPERAÇÃO troca a aba do IMPERIUM (página-mãe)
+document.querySelectorAll('#hud .hs-cab').forEach(b => b.addEventListener('click', () => b.parentElement.classList.toggle('aberta')));
+document.querySelectorAll('#hud [data-imp]').forEach(b => b.addEventListener('click', () => {
+  try { parent.document.querySelector(`nav.abas button[data-aba="${b.dataset.imp}"]`).click(); } catch (e) {}
+}));
+</script>
+</body>
+</html>

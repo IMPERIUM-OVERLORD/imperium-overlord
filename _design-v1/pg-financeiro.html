@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Financeiro</title><link rel="stylesheet" href="lic.css"></head>
+<body>
+<span class="frente">FRENTE 7</span><h1>FINANCEIRO</h1>
+<p class="sub">Faturas da empresa: o que vai receber, o que já recebeu e o que está atrasado. Fica salvo neste navegador.</p>
+
+<div class="kpis">
+  <div class="kpi"><small>A receber</small><b id="kAbrir">R$ 0,00</b></div>
+  <div class="kpi"><small>Recebido</small><b id="kPago">R$ 0,00</b></div>
+  <div class="kpi"><small>Vencido</small><b id="kVenc" style="color:var(--rose)">R$ 0,00</b></div>
+  <div class="kpi"><small>Faturas</small><b id="kQtd">0</b></div>
+</div>
+
+<form class="caixa filtros" id="nova">
+  <label>Nº da fatura<input name="numero" required placeholder="NF 0001"></label>
+  <label>Órgão / cliente<input name="cliente" required placeholder="Prefeitura de ..."></label>
+  <label>Contrato<input name="contrato" placeholder="Contrato 12/2026"></label>
+  <label>Valor (R$)<input name="valor" type="number" step="0.01" min="0" required></label>
+  <label>Emissão<input name="emissao" type="date" required></label>
+  <label>Vencimento<input name="vencimento" type="date" required></label>
+  <button>+ Lançar fatura</button>
+</form>
+
+<div class="caixa">
+  <div class="filtros" style="margin-bottom:12px">
+    <label>Mostrar<select id="fStatus"><option value="">Todas</option><option value="aberta">A receber</option><option value="vencida">Vencidas</option><option value="paga">Recebidas</option></select></label>
+    <label>Buscar<input id="fBusca" placeholder="número, órgão ou contrato"></label>
+  </div>
+  <table><thead><tr><th>Fatura</th><th>Órgão / cliente</th><th>Contrato</th><th>Emissão</th><th>Vencimento</th><th>Valor</th><th>Situação</th><th></th></tr></thead><tbody id="lista"></tbody></table>
+</div>
+
+<script>
+const CHAVE = 'licitacao.faturas', $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const dt = d => d ? d.split('-').reverse().join('/') : '';
+const hoje = () => new Date().toISOString().slice(0, 10);
+let fat = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+// 19/12/2026: sem faturas salvas, mostra exemplos (só para ver o design; somem no 1º lançamento)
+let exemplo = !fat.length;
+if (exemplo) fat = [
+  { numero: 'NF 0142', cliente: 'Prefeitura de Nova Serra', contrato: '12/2026', valor: 48200, emissao: '2026-11-05', vencimento: '2026-12-05', pago: true },
+  { numero: 'NF 0151', cliente: 'Tribunal Regional / RS', contrato: '31/2026', valor: 32490, emissao: '2026-11-20', vencimento: '2026-12-15', pago: false },
+  { numero: 'NF 0158', cliente: 'SAAE de Bela Vista', contrato: '07/2026', valor: 18750, emissao: '2026-12-02', vencimento: '2027-01-02', pago: false },
+  { numero: 'NF 0160', cliente: 'Instituto Federal / PR', contrato: '44/2026', valor: 61300, emissao: '2026-12-10', vencimento: '2027-01-10', pago: false }];
+const salvar = () => { if (exemplo) return desenhar(); localStorage.setItem(CHAVE, JSON.stringify(fat)); desenhar(); };
+const sit = f => f.pago ? 'paga' : (f.vencimento < hoje() ? 'vencida' : 'aberta');
+const TAG = { paga: ['Recebida', 't-ok'], vencida: ['Vencida', 't-rs'], aberta: ['A receber', 't-am'] };
+function desenhar() {
+  const st = $('#fStatus').value, q = $('#fBusca').value.toLowerCase();
+  const soma = s => fat.filter(f => sit(f) === s).reduce((a, f) => a + f.valor, 0);
+  $('#kAbrir').textContent = brl(soma('aberta')); $('#kPago').textContent = brl(soma('paga'));
+  $('#kVenc').textContent = brl(soma('vencida')); $('#kQtd').textContent = fat.length;
+  const vis = fat.map((f, i) => [f, i]).filter(([f]) => (!st || sit(f) === st) && (!q || (f.numero + f.cliente + f.contrato).toLowerCase().includes(q)))
+    .sort((a, b) => a[0].vencimento.localeCompare(b[0].vencimento));
+  $('#lista').innerHTML = vis.length ? vis.map(([f, i]) => { const [t, c] = TAG[sit(f)]; return `<tr>
+    <td class="num">${esc(f.numero)}</td><td>${esc(f.cliente)}</td><td>${esc(f.contrato || '')}</td>
+    <td class="num">${dt(f.emissao)}</td><td class="num">${dt(f.vencimento)}</td><td class="num">${brl(f.valor)}</td>
+    <td><span class="tag ${c}">${t}</span></td>
+    <td class="num"><button class="leve" data-pg="${i}">${f.pago ? 'Desfazer' : 'Recebida'}</button><button class="x" data-del="${i}" title="Excluir">✕</button></td></tr>`; }).join('')
+    : '<tr><td colspan="8" class="vazio">Nenhuma fatura ainda. Lance a primeira no formulário acima.</td></tr>';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+$('#nova').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.valor = +d.valor; d.pago = false; if (exemplo) { fat = []; exemplo = false; } fat.push(d); e.target.reset(); salvar(); };
+$('#lista').onclick = e => { const p = e.target.dataset.pg, x = e.target.dataset.del;
+  if (p) { fat[p].pago = !fat[p].pago; salvar(); }
+  if (x && confirm('Excluir esta fatura?')) { fat.splice(x, 1); salvar(); } };
+$('#fStatus').onchange = desenhar; $('#fBusca').oninput = desenhar;
+desenhar();
+</script>
+</body></html>

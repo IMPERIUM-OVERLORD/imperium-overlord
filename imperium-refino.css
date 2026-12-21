@@ -1,0 +1,103 @@
+/* 20/12/2026: refino de motion do IMPERIUM (abas e casca). Arquivo próprio: o integrar_v2.py não sobrescreve.
+   Curvas: entrada suave (expo-out), toque rápido; nada pisca em redesenho, só na entrada da aba. */
+:root{--ease-out:cubic-bezier(.16,1,.3,1);--ease-mola:cubic-bezier(.34,1.4,.64,1);--t-rapido:.18s;--t-medio:.42s}
+
+/* ── Entrada da aba (classe .ent posta pelo imperium-refino.js só na abertura) ── */
+@keyframes imp-sobe{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes imp-surge{from{opacity:0}to{opacity:1}}
+/* barra cresce da esquerda com clip-path: não estica o texto de dentro (funil do Comercial) */
+@keyframes imp-barra{from{clip-path:inset(0 100% 0 0 round 9px)}to{clip-path:inset(0 0 0 0 round 9px)}}
+.ent{animation:imp-sobe .62s var(--ease-out) both;animation-delay:calc(var(--i,0) * 45ms)}
+.ent-tr{animation:imp-surge .5s var(--ease-out) both;animation-delay:calc(160ms + var(--i,0) * 28ms)}
+.ent-barra{animation:imp-barra .9s var(--ease-out) both;animation-delay:calc(220ms + var(--i,0) * 40ms)}
+
+/* ── Toque: cartões levantam, botões afundam ── */
+.kpi,.caixa,.card,.prop,.passo,.lance,.doc-chk,.col,.segs span,.subabas button,.tag,.risco,.chk li{transition:transform var(--t-rapido) var(--ease-out),box-shadow var(--t-rapido) var(--ease-out),border-color var(--t-rapido),background-color var(--t-rapido),color var(--t-rapido)}
+.kpi:hover,.card:hover,.prop:hover,.lance:hover,.doc-chk:hover{transform:translateY(-2px);box-shadow:0 10px 26px -14px rgba(56,189,248,.55)}
+.passo:hover{transform:translateY(-1px)}
+.chk li:hover{background:rgba(56,189,248,.04)}
+.card.on,.prop.on{transform:translateY(-1px)}
+.pagina button{transition:transform .12s var(--ease-out),filter var(--t-rapido),border-color var(--t-rapido),background-color var(--t-rapido)}
+.pagina button:active:not(:disabled){transform:scale(.965)}
+.pagina input,.pagina select{transition:border-color var(--t-rapido),box-shadow var(--t-rapido)}
+.pagina input:focus,.pagina select:focus{box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+.pagina :focus-visible{outline:2px solid rgba(56,189,248,.7);outline-offset:2px}
+/* tema claro: sombra neutra no lugar do brilho azul */
+html.tema-claro .kpi:hover,html.tema-claro .card:hover,html.tema-claro .prop:hover,html.tema-claro .lance:hover,html.tema-claro .doc-chk:hover{box-shadow:0 10px 24px -14px rgba(15,23,42,.35),0 1px 3px rgba(15,23,42,.08)}
+html.tema-claro .chk li:hover{background:rgba(15,23,42,.03)}
+td{transition:background-color .15s}
+.barra i,.auto i{transition:width .5s var(--ease-out)}
+
+/* ── Toast entra deslizando e sai sozinho antes de sumir (o motor remove em 4 s) ── */
+@keyframes imp-toast{0%{opacity:0;transform:translateX(24px) scale(.96)}8%{opacity:1;transform:none}88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(6px)}}
+.toast{animation:imp-toast 4s var(--ease-out) both;backdrop-filter:blur(8px)}
+
+/* ── Modal das Regras: fundo esmaece, caixa cresce ── */
+@keyframes imp-modal{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+#modal-regras.on{animation:imp-surge .25s ease both}
+#modal-regras.on .modal-box{animation:imp-modal .38s var(--ease-mola) both}
+
+/* ── Botões novos de dados (Importar / Começar do zero) ── */
+.acoes-sistema{flex-wrap:wrap;justify-content:flex-end}
+#imp-arquivo{display:none}
+body:has(.acoes-sistema) #toast-wrap{bottom:62px}
+/* a barra fixa da Empresa tinha fundo transparente e ficava por cima do texto: placa própria (pseudo-elemento, sem brigar com o style inline do molde) + espaço no fim da página */
+.acoes-sistema::before{content:'';position:absolute;inset:-7px -9px;z-index:-1;border-radius:13px;background:var(--bg);border:1px solid var(--borda);box-shadow:0 12px 32px -12px rgba(0,0,0,.6)}
+html.tema-claro .acoes-sistema::before{background:#fff;border-color:#dbe3ee;box-shadow:0 10px 28px -14px rgba(15,23,42,.3)}
+#view-empresa{padding-bottom:96px}
+/* confirmação própria (Importar / Começar do zero), sem o confirm() do navegador */
+#imp-confirma{position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(1,4,9,.72);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s ease}
+#imp-confirma.on{opacity:1}
+#imp-confirma .modal-box{width:min(480px,100%);transform:translateY(10px) scale(.97);transition:transform .34s var(--ease-mola)}
+#imp-confirma.on .modal-box{transform:none}
+#imp-confirma h2{margin:0 0 8px;font:700 17px Montserrat,Inter,sans-serif;letter-spacing:.02em}
+#imp-confirma p{margin:0 0 12px;line-height:1.55}
+#imp-confirma .sub{margin-bottom:18px}
+#imp-confirma .imp-erros{margin:0 0 12px;padding-left:18px;line-height:1.6;font-size:13px;max-height:220px;overflow:auto}
+#imp-confirma .imp-erros li{color:var(--rose,#fb7185)}
+html.tema-claro #imp-confirma .imp-erros li{color:#9f1239}
+#imp-confirma .imp-bts{display:flex;gap:8px;justify-content:flex-end}
+html.tema-claro #imp-confirma{background:rgba(15,23,42,.35)}
+
+/* ── Layout: grids não estouram a largura (tabela larga rola dentro da caixa, não empurra a coluna para fora) ── */
+.g21>*,.g12>*,.g2>*,.g3>*,.quadro>*{min-width:0}
+.caixa:has(>table){overflow-x:auto}
+/* a entrada da aba é a escalonada (.ent) deste arquivo: sem a entrada genérica do frame Old Money por cima */
+html.om body>[id^="view-"]{animation:none}
+
+/* ── Casca (index.html): troca de aba com esmaecer e o sublinhado da aba deslizando ── */
+@keyframes imp-aba{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+body>main>section.aba.on{animation:imp-aba .38s var(--ease-out) both}
+nav.abas button{transition:color var(--t-rapido),background-color var(--t-rapido),box-shadow .3s var(--ease-out)}
+nav.abas button:active:not(#temaBtn){transform:translateY(1px)}
+/* 11 abas + chave sol/lua cabem na barra (antes a chave já ficava cortada em 1440 px); tela menor: rótulo encolhe com "…".
+   !important só porque demo.css e tema-imperium.css já fixam estes valores com !important */
+nav.abas button:not(.fixa):not(#temaBtn){flex:0 1 auto!important;min-width:34px;padding:0 6px!important;gap:4px!important;font-size:12.5px!important}
+nav.abas #temaBtn{margin:0 6px!important}
+.faixa .marca{padding-right:12px!important}
+.faixa .marca b{letter-spacing:.12em!important;font-size:13px!important}
+
+@media (prefers-reduced-motion:reduce){
+  .ent,.ent-tr,.ent-barra,.toast,#modal-regras.on,#modal-regras.on .modal-box,body>main>section.aba.on{animation:none!important}
+  #imp-confirma .modal-box{transform:none}
+  *{transition-duration:.01ms!important}
+  .kpi:hover,.card:hover,.prop:hover,.lance:hover,.doc-chk:hover,.passo:hover,.card.on,.prop.on{transform:none}
+}
+
+/* ── Aba Prospecção (imperium-prospeccao.js) ── */
+.pagina textarea{font:13.5px/1.5 Inter,sans-serif;color:var(--fg);background:var(--bg2);border:1px solid var(--borda);border-radius:9px;padding:9px 11px;margin-top:6px;transition:border-color var(--t-rapido),box-shadow var(--t-rapido)}
+.pagina textarea:focus{outline:none;border-color:var(--bordahi);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+html.tema-claro .pagina textarea{background:#fff;color:#0f172a}
+.previa-msg{white-space:pre-wrap;background:rgba(2,10,18,.55);border:1px solid var(--borda);border-left:3px solid var(--teal);border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.6}
+html.tema-claro .previa-msg{background:#f8fafc;color:#0f172a}
+.pagina a.lnk{color:var(--cy);text-decoration:none;font-size:12.5px}
+.pagina a.lnk:hover{text-decoration:underline}
+html.tema-claro .pagina a.lnk{color:#075985}
+#view-prospeccao tr.on td{background:rgba(56,189,248,.06)}
+html.tema-claro #view-prospeccao tr.on td{background:rgba(14,116,144,.06)}
+#view-prospeccao .kpi .auto{margin-top:6px}
+#view-prospeccao .subabas{flex-wrap:wrap;margin-bottom:12px}
+
+/*@NOVAS_ABAS*/
+nav.abas{overflow-x:auto!important;scrollbar-width:none}
+nav.abas::-webkit-scrollbar{display:none}

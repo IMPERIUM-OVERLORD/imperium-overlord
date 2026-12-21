@@ -1,0 +1,10 @@
+/* 09/12/2026: painéis recolhidos dentro de FILTROS NEURAIS */
+#gaveta:not(.aberta){display:none!important}
+#gaveta .abas{justify-content:flex-end}
+#fPaineis{margin:2px 0 12px;border:1px solid rgba(56,189,248,.18);border-radius:10px;background:rgba(8,20,40,.45)}
+#fPaineis summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 12.5px var(--orb,Orbitron,sans-serif);letter-spacing:.14em;color:var(--cy-hi,#7dd3fc);display:flex;justify-content:space-between}
+#fPaineis summary::-webkit-details-marker{display:none}
+#fPaineis summary i{font-style:normal;transition:transform .2s}
+#fPaineis[open] summary i{transform:rotate(90deg)}
+#fPaineis .fp-lista{display:flex;flex-direction:column;gap:4px;padding:0 8px 10px}
+#fPaineis .fp-lista button{text-align:left;width:100%}

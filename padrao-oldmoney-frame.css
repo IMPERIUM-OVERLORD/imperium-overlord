@@ -1,0 +1,14 @@
+/* padrao-oldmoney-frame.css (15/12/2026, Thiago: "padrão em tudo"): fonte, tamanho e entrada da Old Money
+   nas páginas que abrem dentro do QG (iframe). O qg.js injeta este arquivo e põe html.om. Cor fica com cada página. */
+html.om body,html.om body *:not(code,pre,kbd,samp,code *,pre *,.mono,.mono *){font-family:Montserrat,Inter,system-ui,sans-serif!important}
+html.om code,html.om pre,html.om kbd,html.om samp{font-family:'JetBrains Mono',ui-monospace,monospace!important}
+html.om body{-webkit-font-smoothing:antialiased;font-weight:500}
+html.om :is(h1,h2,h3,h4){font-weight:900!important;letter-spacing:-.01em!important}
+html.om :is(h5,h6,b,strong,th,label,summary){font-weight:800}
+html.om :is(button,select,input){font-weight:700}
+/* zoom igual à Old Money; LAB (colunas fixas do terminal) e páginas dentro de páginas ficam sem zoom (html.om-sem-zoom) */
+@media(min-width:1300px){html.om:not(.om-sem-zoom) body{zoom:1.3}}
+@media(min-width:1800px){html.om:not(.om-sem-zoom) body{zoom:1.5}}
+html.om body>*{animation:omFrameEntra .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes omFrameEntra{from{opacity:0;transform:translateY(10px)}}
+@media(prefers-reduced-motion:reduce){html.om body>*{animation:none}}

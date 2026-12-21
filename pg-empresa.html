@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="om">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empresa · IMPERIUM OVERLORD</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="imperium.css?v=3">
+<link rel="stylesheet" href="padrao-oldmoney-frame.css?v=3">
+<link rel="stylesheet" href="imperium-claro.css?v=3">
+<link rel="stylesheet" href="imperium-refino.css?v=4">
+<script>/* 19/12/2026: padrão BRAINSTORM: tema da chave sol/lua (localStorage imperiumTema), lido ao abrir e quando muda em outra aba */
+(function(){const t=()=>{const c=localStorage.getItem('imperiumTema')==='claro',h=document.documentElement;h.classList.toggle('tema-claro',c);h.classList.toggle('tema-escuro',!c);};t();addEventListener('storage',e=>{if(e.key==='imperiumTema')t();});})();</script>
+</head>
+<body>
+<!-- 19/12/2026: aba Empresa do IMPERIUM; conteúdo desenhado pelo imperium-motor.js (v2 do AI Studio). Design antigo em _design-v1/pg-empresa.html -->
+<div id="view-empresa" class="pagina"></div>
+<div class="acoes-sistema pagina" style="height:auto;padding:0;overflow:visible;background:none">
+  <button class="leve sm" id="btnAbrirRegras">⚙ Regras do Arquiteto</button>
+  <button class="leve sm" id="btnExportarTudo">⬇ Backup</button>
+  <button class="leve sm" id="btnResetDemo">↺ Reset Demo</button>
+</div>
+<div id="modal-regras" role="dialog" aria-modal="true">
+  <div class="modal-box pagina" style="height:auto;border:0;padding:22px;overflow:visible">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <div><span class="frente">GOVERNANÇA · ARQUITETO (THIAGO)</span><h1 style="font-size:18px;margin:0">REGRAS DO CÉREBRO</h1></div>
+      <button class="leve sm" id="btnFecharRegras">✕ Fechar</button>
+    </div>
+    <p class="sub" style="margin-bottom:14px">Estas regras travam o piso de lance em <b>Propostas</b> e definem a régua de aprovação em <b>Editais</b>.</p>
+    <form id="form-regras" class="filtros" style="grid-template-columns:1fr 1fr">
+      <label>Margem Mínima Travada (%)<input name="margemMinima" type="number" step="any" min="1" max="60" required></label>
+      <label>Corte de Aderência (0–100)<input name="corteAderencia" type="number" min="30" max="95" required></label>
+      <label>Despesas Indiretas / Adm (%)<input name="despesasAdm" type="number" step="any" min="0" max="30" required></label>
+      <label>Custo Financeiro (% ao mês)<input name="custoCapitalMes" type="number" step="any" min="0" max="15" required></label>
+      <label>Alíquota Empresa 1 · Simples (%)<input name="aliq1" type="number" step="any" min="0" max="40" required></label>
+      <label>Alíquota Empresa 2 · Presumido (%)<input name="aliq2" type="number" step="any" min="0" max="40" required></label>
+      <label>Alíquota Empresa 3 · Real (%)<input name="aliq3" type="number" step="any" min="0" max="40" required></label>
+      <label>Meta Mensal Homologada (R$)<input name="metaMensal" type="number" step="any" min="0" required></label>
+      <div style="grid-column:1/-1;display:flex;justify-content:flex-end;gap:10px;margin-top:8px">
+        <button type="button" class="leve" id="btnCancelarRegras">Cancelar</button>
+        <button type="submit" class="ok">Salvar e Recalcular</button>
+      </div>
+    </form>
+  </div>
+</div>
+<div id="toast-wrap" aria-live="polite"></div>
+<script src="imperium-refino.js?v=7"></script><!-- 20/12: antes do motor (adia redesenho de aba escondida); arquivo próprio -->
+<script src="imperium-motor.js?v=5"></script>
+</body>
+</html>

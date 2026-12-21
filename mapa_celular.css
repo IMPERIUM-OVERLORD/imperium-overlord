@@ -1,0 +1,19 @@
+/* 09/12/2026: mapa 3D no celular, limpo como app (sem filtros laterais, barra só com o essencial) */
+@media (max-width:760px){
+  #filtros,#bFiltrosAbrir,#eeg,#eegtxt,#stats{display:none!important}
+  #hud{top:8px!important;left:8px!important;width:auto!important;max-width:46vw;padding:8px 12px!important}
+  #hud>*:not(.hud-top){display:none!important}
+  #topo{top:8px!important;left:auto!important;right:8px!important;width:50vw;justify-content:flex-end!important}
+  #topo #busca,#topo .busca{width:100%!important;min-width:0!important}
+  #barra{position:fixed!important;left:8px;right:8px;top:58px;justify-content:center;padding:6px!important;border-radius:14px}
+  #barra .grp{border:0!important;padding:0!important}
+  #barra .grp:not(:has(#bExpandir,#bGirar,#bVoltar,#bNomes)){display:none!important}
+  #barra button:not(#bExpandir):not(#bGirar):not(#bVoltar):not(#bNomes){display:none!important}
+  #barra button{font-size:14px!important;padding:8px 12px!important}
+  #gaveta{left:8px!important;right:8px!important;bottom:8px!important;max-height:46vh!important;border-radius:16px}
+  #gaveta [role=tablist],#gaveta .abas-g,#gaveta>div:first-child{overflow-x:auto;flex-wrap:nowrap!important;white-space:nowrap;scrollbar-width:none}
+  #gcont{font-size:15px!important;padding:4px 12px 12px!important}
+  #painel{top:auto!important;left:8px!important;right:8px!important;bottom:8px!important;width:auto!important;max-height:62vh;transform:translateY(calc(100% + 20px))}
+  #painel.on{transform:none!important}
+}
+@media (max-width:760px){#gaveta [role=tablist] button[data-aba="n8n"],#gaveta [role=tablist] button[data-aba="tarefas"],#gaveta [role=tablist] button[data-aba="poda"],#gaveta [role=tablist] button[data-aba="alertas"],#gaveta [role=tablist] button[data-aba="dados"]{display:none!important}}

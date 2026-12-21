@@ -1,0 +1,210 @@
+{
+  "_instrucoes": [
+    "IMPERIUM OVERLORD · modelo de dados (20/12/2026). Preencha as listas e importe em Empresa > 'Importar dados (JSON)'.",
+    "Chaves que começam com '_' são só documentação: o importador ignora. Pode apagar ou deixar.",
+    "Cada lista que aparece no arquivo SUBSTITUI a lista atual. Lista que não aparece continua como está. Antes de gravar, um backup é baixado.",
+    "empresas e frentes vazias ([]) = mantém as atuais. config sem números = mantém as regras atuais.",
+    "Datas sempre AAAA-MM-DD. Valores em reais como número, sem 'R$' e com ponto decimal (ex.: 1240000.50).",
+    "'emp' e 'empresaId' apontam para o 'id' de uma empresa (ex.: \"1\"). 'editalId' aponta para o 'id' de um edital; 'fornecedorId' para o de um fornecedor.",
+    "Campo 'id' é opcional nas listas: se faltar, o IMPERIUM cria um. Use ids próprios quando quiser ligar itens (proposta -> edital).",
+    "Arquivo com erro (JSON quebrado, campo obrigatório faltando, número como texto, data fora do formato) é recusado inteiro e nada é alterado."
+  ],
+  "config": {
+    "_comentario": "Regras do Arquiteto. Para trocar, copie os campos de _exemplo para cá (fora do _exemplo). Todos números.",
+    "_campos": {
+      "margemMinima": "% mínima de margem: abaixo disso o lance é BLOQUEADO",
+      "corteAderencia": "nota 0-100 mínima para um edital seguir",
+      "despesasAdm": "% de despesas administrativas no BDI",
+      "custoCapitalMes": "% ao mês do custo do dinheiro até o órgão pagar",
+      "aliq1": "% de impostos da Empresa 1",
+      "aliq2": "% da Empresa 2",
+      "aliq3": "% da Empresa 3",
+      "metaMensal": "meta de faturamento em R$"
+    },
+    "_exemplo": {
+      "margemMinima": 12,
+      "corteAderencia": 70,
+      "despesasAdm": 5,
+      "custoCapitalMes": 1.5,
+      "aliq1": 6.0,
+      "aliq2": 11.33,
+      "aliq3": 14.5,
+      "metaMensal": 800000
+    }
+  },
+  "empresas": [],
+  "_campos_empresas": {
+    "id*": "texto curto único (\"1\", \"2\"…)",
+    "nome*": "nome da empresa",
+    "cnpj": "00.000.000/0001-00",
+    "regime": "Simples Nacional | Lucro Presumido | Lucro Real",
+    "enq": "ME | EPP | Normal",
+    "teto": "número (4800000 para ME/EPP) ou null",
+    "fatAnual": "faturamento dos últimos 12 meses (número)"
+  },
+  "_exemplo_empresas": [
+    {
+      "id": "1",
+      "nome": "Minha Empresa Ltda",
+      "cnpj": "11.222.333/0001-01",
+      "regime": "Simples Nacional",
+      "enq": "EPP",
+      "teto": 4800000,
+      "fatAnual": 2150000
+    }
+  ],
+  "frentes": [],
+  "_campos_frentes": {
+    "nome*": "nome da frente",
+    "etapas*": "lista de \"A\" (agente), \"S\" (sócio) ou \"T\" (Arquiteto)",
+    "n": "número de ordem",
+    "aba": "search | fornecedores | editais | propostas | documentos | comercial | contratos",
+    "agente": "nome do agente"
+  },
+  "editais": [],
+  "_campos_editais": {
+    "orgao*": "Órgão / UF",
+    "objeto*": "o que está sendo comprado",
+    "id": "opcional",
+    "pncpId": "id no PNCP (cnpj-ano-sequencial)",
+    "modalidade": "Pregão Eletrônico | Concorrência Eletrônica | Dispensa Eletrônica",
+    "valor": "estimado em R$ (número)",
+    "abertura": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "fase": "triagem | analise | vai | descartados",
+    "decisao": "Pendente | VAI | NÃO VAI | VAI COM IMPUGNAÇÃO",
+    "motivo": "texto",
+    "srp": "true/false",
+    "meEpp": "true/false",
+    "scores": "{obj 0-30, hab 0-25, log 0-20, fin 0-15, comp 0-10}",
+    "checklist": "[{txt, st: ok | at | no}]",
+    "riscos": "[{txt, nivel: alto | medio}]"
+  },
+  "_exemplo_editais": [
+    {
+      "id": "ed1",
+      "orgao": "Prefeitura de Vale Alto / SP",
+      "objeto": "Limpeza e conservação predial",
+      "modalidade": "Pregão Eletrônico",
+      "valor": 1240000,
+      "abertura": "2027-01-15",
+      "fase": "triagem",
+      "decisao": "Pendente",
+      "scores": {
+        "obj": 25,
+        "hab": 20,
+        "log": 16,
+        "fin": 13,
+        "comp": 6
+      },
+      "checklist": [
+        {
+          "txt": "Atestado técnico",
+          "st": "at"
+        }
+      ],
+      "riscos": []
+    }
+  ],
+  "fornecedores": [],
+  "_campos_fornecedores": {
+    "razao*": "razão social",
+    "cnpj": "texto",
+    "seg": "segmento",
+    "ufs": "\"SC, PR\"",
+    "prazo": "dias de entrega (número)",
+    "cndVal": "validade da CND: AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "pont": "pontualidade 0-5",
+    "qual": "qualidade 0-5",
+    "status": "Aprovado | Em avaliação | Bloqueado"
+  },
+  "cotacoes": [],
+  "_campos_cotacoes": {
+    "item*": "nome do item",
+    "editalId": "id do edital",
+    "qtd": "número",
+    "ofertas": "[{fornecedorId, preco, frete, prazo}] (números)"
+  },
+  "propostas": [],
+  "_campos_propostas": {
+    "titulo*": "título",
+    "editalId": "id do edital",
+    "orgao": "texto",
+    "empresaId": "id da empresa",
+    "etapa": "Rascunho | Planilha | Revisão | Enviada | Disputa | Resultado",
+    "estimadoOrgao": "R$ (número)",
+    "prazoPagDias": "dias",
+    "margemPlanejada": "% (nunca abaixo da margem mínima)",
+    "itens": "[{nome, qtd, custoUnit}]",
+    "docs": "[{nome, ok: true/false}]"
+  },
+  "documentos": [],
+  "_campos_documentos": {
+    "nome*": "nome do documento",
+    "emp*": "id da empresa dona",
+    "grupo": "Fiscal | Trabalhista | Econômica | Jurídica | Técnica | Cadastros",
+    "emissao": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "validade": "AAAA-MM-DD (ex.: \"2027-01-31\") ou \"\" (sem vencimento)",
+    "obs": "texto"
+  },
+  "historicoComercial": [],
+  "_campos_historicoComercial": {
+    "orgao*": "texto",
+    "resultado*": "Ganha | Perdida",
+    "objeto": "texto",
+    "nossoPreco": "R$",
+    "precoVencedor": "R$",
+    "vencedor": "\"Nossa Empresa\" ou nome do concorrente",
+    "motivo": "por que ganhou/perdeu",
+    "licao": "texto",
+    "desconto": "% (número negativo, ex.: -15)"
+  },
+  "orgaosStats": [],
+  "_campos_orgaosStats": {
+    "orgao*": "texto",
+    "editaisAno": "número",
+    "ganhos": "número",
+    "pag": "\"em dia\" ou \"atrasa 30 d\""
+  },
+  "contratos": [],
+  "_campos_contratos": {
+    "numero*": "\"12/2026\"",
+    "orgao*": "texto",
+    "emp*": "id da empresa",
+    "valorTotal*": "R$ (número)",
+    "fim*": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "tipo": "Contrato | Ata SRP",
+    "objeto": "texto",
+    "valorConsumido": "R$ já usado",
+    "inicio": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "reajuste": "IPCA | INPC | IGP-M"
+  },
+  "faturas": [],
+  "_campos_faturas": {
+    "nf*": "\"NF 0142\"",
+    "emp*": "id da empresa",
+    "valor*": "R$ (número)",
+    "vencimento*": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "cliente": "órgão",
+    "contrato": "número do contrato",
+    "custoReal": "R$",
+    "emissao": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+    "dataPag": "AAAA-MM-DD (ex.: \"2027-01-31\") ou \"\"",
+    "pago": "true/false"
+  },
+  "prospeccao": {
+    "leads": [],
+    "_campos_leads": {
+      "razao*": "razão social da empresa a captar",
+      "cnpj": "texto",
+      "cidade": "texto",
+      "uf": "SP",
+      "whatsapp": "(11) 99999-0000",
+      "contato": "nome",
+      "segmento": "texto",
+      "status": "Novo | Contatado | Respondeu | Interessado | Cliente | Sem interesse",
+      "ultimoContato": "AAAA-MM-DD (ex.: \"2027-01-31\")",
+      "obs": "texto"
+    }
+  },
+  "_legenda": "* = obrigatório"
+}

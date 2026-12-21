@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Propostas</title><link rel="stylesheet" href="lic.css">
+<style>
+/* 19/12/2026: design da aba Propostas (só visual, dados de exemplo) */
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.exemplo{font-size:11px;color:var(--am);border:1px dashed rgba(251,191,36,.5);border-radius:99px;padding:3px 10px;white-space:nowrap}
+h2{font:600 13px Orbitron,sans-serif;letter-spacing:.1em;color:var(--cy);margin:0 0 14px}
+.grade{display:grid;grid-template-columns:340px 1fr;gap:14px}
+.prop{background:#061224;border:1px solid var(--borda);border-radius:11px;padding:12px;margin-bottom:10px}
+.prop.on{border-color:var(--bordahi);box-shadow:0 0 0 1px rgba(56,189,248,.25) inset}
+.prop .org{font-size:12px;color:var(--dim)}.prop .obj{font-weight:600;margin:3px 0 8px}
+.prop .pe{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--dim)}
+.etapas{display:flex;gap:0;margin:4px 0 20px}
+.etapa{flex:1;text-align:center;font-size:12px;color:var(--dim);position:relative;padding-top:26px}
+.etapa::before{content:"";position:absolute;top:8px;left:0;right:0;height:2px;background:rgba(56,189,248,.15)}
+.etapa i{position:absolute;top:0;left:50%;transform:translateX(-50%);width:18px;height:18px;border-radius:50%;background:#061224;border:2px solid rgba(56,189,248,.3);z-index:1}
+.etapa.feita i{background:var(--teal);border-color:var(--teal)}.etapa.feita::before{background:var(--teal)}
+.etapa.agora i{background:var(--bg);border-color:var(--am);box-shadow:0 0 0 4px rgba(251,191,36,.15)}.etapa.agora{color:var(--am);font-weight:600}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.lance{background:linear-gradient(135deg,rgba(45,212,191,.12),rgba(56,189,248,.06));border:1px solid rgba(45,212,191,.35);border-radius:12px;padding:14px}
+.lance small{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.06em}.lance b{display:block;font:600 22px 'JetBrains Mono',monospace;color:var(--teal);margin-top:4px}
+tfoot td{font-weight:700;border-top:1px solid var(--bordahi)}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.doc{font-size:13px;padding:9px 11px;border:1px solid var(--borda);border-radius:9px;display:flex;justify-content:space-between}
+</style></head>
+<body>
+<div class="topo">
+  <div><span class="frente">FRENTE 4 · PREÇOS</span><h1>PROPOSTAS</h1><p class="sub">Cada proposta da montagem ao resultado: planilha de preços, margem, lance mínimo e documentos.</p></div>
+  <span class="exemplo">DESIGN · dados de exemplo</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Em montagem</small><b>4</b></div>
+  <div class="kpi"><small>Enviadas</small><b>7</b></div>
+  <div class="kpi"><small>Em disputa</small><b style="color:var(--am)">2</b></div>
+  <div class="kpi"><small>Taxa de vitória</small><b style="color:var(--teal)">38%</b></div>
+</div>
+
+<div class="grade">
+  <div class="caixa"><h2>PROPOSTAS</h2>
+    <div class="prop on"><div class="org">Prefeitura de Nova Serra / SC</div><div class="obj">Merenda escolar: hortifrúti</div>
+      <div class="pe"><span class="tag t-am">Revisão</span><span class="num">R$ 612.400</span></div></div>
+    <div class="prop"><div class="org">Tribunal Regional / RS</div><div class="obj">Manutenção de ar-condicionado</div>
+      <div class="pe"><span class="tag t-ok">Enviada</span><span class="num">R$ 389.900</span></div></div>
+    <div class="prop"><div class="org">Instituto Federal / PR</div><div class="obj">Serviços de TI e suporte</div>
+      <div class="pe"><span class="tag" style="color:var(--dim);border-color:var(--borda)">Rascunho</span><span class="num">—</span></div></div>
+    <div class="prop"><div class="org">Prefeitura de Lagoa Clara / GO</div><div class="obj">Material de escritório</div>
+      <div class="pe"><span class="tag t-rs">Perdida</span><span class="num">R$ 88.150</span></div></div>
+  </div>
+
+  <div class="caixa"><h2>MERENDA ESCOLAR · HORTIFRÚTI · PE 041/2026</h2>
+    <div class="etapas">
+      <div class="etapa feita"><i></i>Rascunho</div><div class="etapa feita"><i></i>Planilha</div>
+      <div class="etapa agora"><i></i>Revisão</div><div class="etapa"><i></i>Enviada</div>
+      <div class="etapa"><i></i>Disputa</div><div class="etapa"><i></i>Resultado</div>
+    </div>
+    <table>
+      <thead><tr><th>Item</th><th>Qtd</th><th>Custo un.</th><th>BDI</th><th>Preço un.</th><th>Total</th></tr></thead>
+      <tbody>
+        <tr><td>Banana prata (kg)</td><td class="num">18.000</td><td class="num">R$ 3,90</td><td class="num">22%</td><td class="num">R$ 4,76</td><td class="num">R$ 85.680</td></tr>
+        <tr><td>Tomate (kg)</td><td class="num">12.500</td><td class="num">R$ 5,20</td><td class="num">22%</td><td class="num">R$ 6,34</td><td class="num">R$ 79.250</td></tr>
+        <tr><td>Alface crespa (un.)</td><td class="num">40.000</td><td class="num">R$ 1,80</td><td class="num">22%</td><td class="num">R$ 2,20</td><td class="num">R$ 88.000</td></tr>
+        <tr><td>Batata (kg)</td><td class="num">22.000</td><td class="num">R$ 4,10</td><td class="num">22%</td><td class="num">R$ 5,00</td><td class="num">R$ 110.000</td></tr>
+        <tr><td>Outros 14 itens</td><td class="num">—</td><td class="num">—</td><td class="num">22%</td><td class="num">—</td><td class="num">R$ 249.470</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="5">Total da proposta</td><td class="num">R$ 612.400</td></tr></tfoot>
+    </table>
+    <div class="resumo">
+      <div class="kpi"><small>Estimado do órgão</small><b>R$ 680.000</b></div>
+      <div class="kpi"><small>Custo total</small><b>R$ 502.000</b></div>
+      <div class="kpi"><small>Margem</small><b style="color:var(--teal)">18%</b></div>
+      <div class="lance"><small>Lance mínimo</small><b>R$ 548.900</b></div>
+    </div>
+    <div class="docs">
+      <div class="doc">Proposta assinada <span style="color:var(--teal)">✓</span></div>
+      <div class="doc">Planilha de custos <span style="color:var(--teal)">✓</span></div>
+      <div class="doc">Declaração ME/EPP <span style="color:var(--teal)">✓</span></div>
+      <div class="doc">Catálogo dos produtos <span style="color:var(--am)">pendente</span></div>
+      <div class="doc">Atestado técnico <span style="color:var(--teal)">✓</span></div>
+      <div class="doc">Certidões em dia <span style="color:var(--am)">vence 30/12</span></div>
+    </div>
+  </div>
+</div>
+</body></html>

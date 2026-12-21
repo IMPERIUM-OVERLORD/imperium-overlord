@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Contratos</title><link rel="stylesheet" href="lic.css"></head>
+<body>
+<span class="frente">FRENTE 7</span><h1>CONTRATOS</h1>
+<p class="sub">Contratos ganhos, separados por empresa. Fica salvo neste navegador.</p>
+
+<div class="subabas" id="empresas">
+  <button data-e="1" class="on">Empresa 1</button>
+  <button data-e="2">Empresa 2</button>
+  <button data-e="3">Empresa 3</button>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Contratos</small><b id="kQtd">0</b></div>
+  <div class="kpi"><small>Valor total</small><b id="kTotal">R$ 0,00</b></div>
+  <div class="kpi"><small>Vencem em 60 dias</small><b id="kVence" style="color:var(--am)">0</b></div>
+</div>
+
+<form class="caixa filtros" id="novo">
+  <label>Nº do contrato<input name="numero" required placeholder="12/2026"></label>
+  <label>Órgão<input name="orgao" required placeholder="Prefeitura de ..."></label>
+  <label>Objeto<input name="objeto" required placeholder="O que foi contratado"></label>
+  <label>Valor (R$)<input name="valor" type="number" step="0.01" min="0" required></label>
+  <label>Início<input name="inicio" type="date" required></label>
+  <label>Fim da vigência<input name="fim" type="date" required></label>
+  <button>+ Adicionar contrato</button>
+</form>
+
+<div class="caixa">
+  <table><thead><tr><th>Contrato</th><th>Órgão</th><th>Objeto</th><th>Valor</th><th>Vigência</th><th>Situação</th><th></th></tr></thead><tbody id="lista"></tbody></table>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const brl = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const dt = d => d ? d.split('-').reverse().join('/') : '';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let emp = '1';
+const chave = () => 'licitacao.contratos.empresa' + emp;
+// 19/12/2026: empresa sem contratos salvos mostra exemplos (só para ver o design)
+const EX = { '1': [{ numero: '12/2026', orgao: 'Prefeitura de Nova Serra', objeto: 'Merenda escolar: hortifrúti', valor: 612400, inicio: '2026-03-01', fim: '2027-02-28' }, { numero: '31/2026', orgao: 'Tribunal Regional / RS', objeto: 'Manutenção de ar-condicionado', valor: 389900, inicio: '2026-01-15', fim: '2027-01-14' }],
+  '2': [{ numero: '07/2026', orgao: 'SAAE de Bela Vista', objeto: 'Produtos químicos para ETA', valor: 225000, inicio: '2025-12-01', fim: '2026-11-30' }],
+  '3': [{ numero: '44/2026', orgao: 'Instituto Federal / PR', objeto: 'Serviços de TI e suporte', valor: 1980000, inicio: '2026-06-01', fim: '2028-05-31' }] };
+const ler = () => { const l = JSON.parse(localStorage.getItem(chave()) || '[]'); return l.length ? l : EX[emp].map(c => ({ ...c, ex: 1 })); };
+const gravar = l => { localStorage.setItem(chave(), JSON.stringify(l)); desenhar(); };
+function situacao(c) {
+  const h = new Date().toISOString().slice(0, 10), em60 = new Date(Date.now() + 60 * 864e5).toISOString().slice(0, 10);
+  if (c.fim < h) return ['Encerrado', 't-rs'];
+  if (c.fim <= em60) return ['Vence logo', 't-am'];
+  return ['Vigente', 't-ok'];
+}
+function desenhar() {
+  const l = ler();
+  $('#kQtd').textContent = l.length;
+  $('#kTotal').textContent = brl(l.reduce((a, c) => a + c.valor, 0));
+  $('#kVence').textContent = l.filter(c => situacao(c)[0] === 'Vence logo').length;
+  $('#lista').innerHTML = l.length ? l.map((c, i) => { const [t, k] = situacao(c); return `<tr>
+    <td class="num">${esc(c.numero)}</td><td>${esc(c.orgao)}</td><td>${esc(c.objeto)}</td><td class="num">${brl(c.valor)}</td>
+    <td class="num">${dt(c.inicio)} → ${dt(c.fim)}</td><td><span class="tag ${k}">${t}</span></td>
+    <td><button class="x" data-del="${i}" title="Excluir">✕</button></td></tr>`; }).join('')
+    : `<tr><td colspan="7" class="vazio">Nenhum contrato na Empresa ${emp} ainda.</td></tr>`;
+}
+$('#empresas').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#empresas button').forEach(x => x.classList.toggle('on', x === b)); emp = b.dataset.e; desenhar(); };
+$('#novo').onsubmit = e => { e.preventDefault(); const d = Object.fromEntries(new FormData(e.target)); d.valor = +d.valor; const l = ler().filter(c => !c.ex); l.push(d); e.target.reset(); gravar(l); };
+$('#lista').onclick = e => { const x = e.target.dataset.del; if (x && confirm('Excluir este contrato?')) { const l = ler(); if (l[0]?.ex) return; l.splice(x, 1); gravar(l); } };
+desenhar();
+</script>
+</body></html>

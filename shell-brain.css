@@ -1,0 +1,21 @@
+/* Casca do sistema IMPERIUM OVERLORD: cabeçalho e barra de abas (só no QG). */
+header.brain{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 28px 12px;flex-wrap:wrap}
+header.brain .marca{display:flex;align-items:center;gap:12px}
+header.brain .pulso{width:9px;height:9px;border-radius:50%;background:#2dd4bf;box-shadow:0 0 12px #2dd4bf;animation:bt 2.4s infinite ease-in-out}
+@keyframes bt{0%,100%{transform:scale(.9);opacity:.75}50%{transform:scale(1.3);opacity:1}}
+header.brain h1{margin:0;font:700 22px/1 'Orbitron',sans-serif;letter-spacing:.16em;background:linear-gradient(90deg,#fff 0%,#7dd3fc 60%,#2dd4bf 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0}
+header.brain p{margin:0;font:600 10px 'Orbitron',sans-serif;letter-spacing:.22em;color:#47687c}
+header.brain .relogio{font:500 12px 'JetBrains Mono',monospace;color:#769bb0;display:flex;gap:10px;align-items:center}
+header.brain .relogio b{color:#dcf2fc;font-weight:600}
+nav{position:sticky;top:0;z-index:5;margin:0 16px;padding:6px 8px;gap:4px;background:rgba(5,13,24,.82)!important;border:1px solid rgba(56,189,248,.16)!important;border-radius:14px;backdrop-filter:blur(18px) saturate(145%);box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06)}
+nav button,nav a{padding:8px 13px!important;border-radius:9px!important;font:500 12.5px 'Inter',sans-serif!important;color:#769bb0!important;border:1px solid transparent!important;transition:all .16s}
+nav button:hover,nav a:hover{color:#fff!important;background:rgba(56,189,248,.1)!important;border-color:rgba(56,189,248,.22)!important}
+nav button.on{color:#fff!important;background:linear-gradient(135deg,rgba(14,116,144,.75),rgba(56,189,248,.28))!important;border-color:#38bdf8!important;box-shadow:0 0 16px rgba(56,189,248,.25),inset 0 1px 0 rgba(255,255,255,.16)}
+nav button.on:after{display:none!important}
+nav #abrirCyberdeck{color:#7dd3fc!important;opacity:.75}
+main{padding:20px 24px 48px!important}
+#aba-mapa iframe{height:calc(100vh - 128px)!important;border:1px solid rgba(56,189,248,.16)!important;border-radius:14px!important;background:#02060d!important;box-shadow:0 12px 40px rgba(0,0,0,.55)}
+#aba-mapa{margin:-8px -10px 0}
+.aba iframe{border-color:rgba(56,189,248,.16)!important;border-radius:14px!important;background:#02060d!important}
+#aviso{background:rgba(5,13,24,.92)!important;color:#dcf2fc!important;border:1px solid #38bdf8;border-radius:10px!important;font-family:'JetBrains Mono',monospace}
+#aba-vozes iframe,#aba-escritorio3d iframe,#aba-paperclip iframe,#aba-n8n iframe,#aba-edicao iframe,#aba-x1 iframe,#aba-dropshipping iframe,#aba-marketing iframe,#aba-avatares iframe,#aba-lab iframe{width:100%;height:calc(100vh - 128px)!important;min-height:520px;border:1px solid rgba(56,189,248,.16)!important;display:block}

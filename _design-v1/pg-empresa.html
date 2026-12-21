@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Empresa</title><link rel="stylesheet" href="lic.css">
+<style>
+/* 19/12/2026: layout da aba Empresa (empresa autossuficiente) */
+.ciclo{display:flex;align-items:stretch;gap:0;margin-bottom:18px}
+.passo{flex:1;background:var(--vidro);border:1px solid var(--borda);padding:14px 12px;position:relative;text-align:center}
+.passo:first-child{border-radius:12px 0 0 12px}.passo:last-child{border-radius:0 12px 12px 0}
+.passo b{display:block;font:600 11px Orbitron,sans-serif;letter-spacing:.08em;color:var(--cy);margin-bottom:4px}
+.passo span{font-size:12px;color:var(--dim)}
+.passo .n{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--bg);border:1px solid var(--bordahi);border-radius:99px;font:600 10px 'JetBrains Mono';padding:1px 7px;color:var(--cy)}
+.linha-f{display:grid;grid-template-columns:28px 1.3fr 1fr 1.6fr 110px;gap:12px;align-items:center;padding:11px 8px;border-bottom:1px solid rgba(56,189,248,.07)}
+.linha-f .num{color:var(--teal);font-weight:600}
+.nos{display:flex;gap:4px;flex-wrap:wrap}
+.no{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:700}
+.n-ag{background:rgba(45,212,191,.18);color:var(--teal)}.n-soc{background:rgba(56,189,248,.18);color:var(--cy)}.n-arq{background:rgba(251,191,36,.18);color:var(--am)}
+.auto{height:6px;background:rgba(56,189,248,.12);border-radius:9px;overflow:hidden}.auto i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--teal))}
+.big{font:700 42px 'JetBrains Mono',monospace;color:var(--teal);line-height:1}
+</style></head>
+<body>
+<div class="topo">
+  <div><span class="frente">VISÃO GERAL</span><h1>EMPRESA AUTOSSUFICIENTE</h1>
+  <p class="sub">As 7 frentes funcionam como linhas de produção. Cada etapa tem um dono: agente, sócio ou Arquiteto. A meta é que cada vez menos etapas dependam de vocês.</p></div>
+  <span class="exemplo">LAYOUT · dados de exemplo</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Etapas no total</small><b>42</b></div>
+  <div class="kpi"><small>Feitas por agentes</small><b style="color:var(--teal)">26</b></div>
+  <div class="kpi"><small>Dependem do sócio</small><b style="color:var(--cy)">12</b></div>
+  <div class="kpi"><small>Dependem do Arquiteto</small><b style="color:var(--am)">4</b></div>
+  <div class="kpi"><small>Autonomia</small><b style="color:var(--teal)">62%</b></div>
+</div>
+
+<h2>O CICLO</h2>
+<div class="ciclo">
+  <div class="passo"><span class="n">1</span><b>ACHAR</b><span>editais aderentes</span></div>
+  <div class="passo"><span class="n">2</span><b>DECIDIR</b><span>vai / não vai</span></div>
+  <div class="passo"><span class="n">3</span><b>COTAR</b><span>3 fornecedores</span></div>
+  <div class="passo"><span class="n">4</span><b>PRECIFICAR</b><span>preço e piso</span></div>
+  <div class="passo"><span class="n">5</span><b>DISPUTAR</b><span>lances e habilitação</span></div>
+  <div class="passo"><span class="n">6</span><b>EXECUTAR</b><span>entregar e faturar</span></div>
+  <div class="passo"><span class="n">7</span><b>APRENDER</b><span>o lucro e a lição voltam</span></div>
+</div>
+
+<div class="g21">
+  <div class="caixa"><h2>LINHAS DE PRODUÇÃO · QUEM FAZ CADA ETAPA</h2>
+    <div class="linha-f mini" style="border-bottom:1px solid var(--borda)"><span>#</span><span>FRENTE</span><span>AGENTE</span><span>ETAPAS</span><span>AUTONOMIA</span></div>
+    <div class="linha-f"><span class="num">1</span><span>Oportunidades</span><span class="mini">Agente Radar</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span></div><div class="auto"><i style="width:83%"></i></div></div>
+    <div class="linha-f"><span class="num">2</span><span>Fornecedores</span><span class="mini">Agente Compras</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span><span class="no n-soc">S</span></div><div class="auto"><i style="width:60%"></i></div></div>
+    <div class="linha-f"><span class="num">3</span><span>Análise de editais</span><span class="mini">Agente Leitor</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span><span class="no n-soc">S</span><span class="no n-arq">T</span></div><div class="auto"><i style="width:57%"></i></div></div>
+    <div class="linha-f"><span class="num">4</span><span>Formação de preços</span><span class="mini">Agente Preço</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span><span class="no n-arq">T</span></div><div class="auto"><i style="width:60%"></i></div></div>
+    <div class="linha-f"><span class="num">5</span><span>Assessoria documental</span><span class="mini">Agente Cofre</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span></div><div class="auto"><i style="width:80%"></i></div></div>
+    <div class="linha-f"><span class="num">6</span><span>Gestão comercial</span><span class="mini">Agente Funil</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span><span class="no n-soc">S</span><span class="no n-arq">T</span></div><div class="auto"><i style="width:50%"></i></div></div>
+    <div class="linha-f"><span class="num">7</span><span>Execução contratual</span><span class="mini">Agente Contrato</span><div class="nos"><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-ag">A</span><span class="no n-soc">S</span><span class="no n-soc">S</span><span class="no n-soc">S</span><span class="no n-arq">T</span></div><div class="auto"><i style="width:50%"></i></div></div>
+    <p class="mini" style="margin:12px 0 0"><span class="quem q-ag">A · agente</span> <span class="quem q-soc">S · sócio</span> <span class="quem q-arq">T · Arquiteto (Thiago)</span></p>
+  </div>
+  <div>
+    <div class="caixa" style="text-align:center"><h2>ETAPAS QUE AINDA DEPENDEM DE VOCÊS</h2><div class="big">16</div><p class="mini">eram 23 no mês passado · meta: 10</p></div>
+    <div class="caixa"><h2>PAPÉIS</h2>
+      <p style="margin:0 0 10px"><span class="quem q-arq">ARQUITETO</span><br><span class="mini">Desenha regras, margens e automações. Revisa os números todo mês.</span></p>
+      <p style="margin:0 0 10px"><span class="quem q-soc">SÓCIO</span><br><span class="mini">Opera as licitações dentro das regras: decide, disputa, habilita e acompanha.</span></p>
+      <p style="margin:0"><span class="quem q-ag">AGENTES</span><br><span class="mini">Fazem o repetitivo: buscam, leem, cotam, calculam, avisam e registram.</span></p>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440">
+<title>IMPERIUM OVERLORD · Cérebro de licitação</title>
+<!-- 19/12/2026: prévia do link (WhatsApp, Telegram, Discord, LinkedIn, X) + ícones; imagem em marca/og-image.jpg (molde: marca/og-molde.html) -->
+<meta name="description" content="Acha o edital certo, diz se vale a pena, monta a proposta sem passar do piso e acompanha o contrato até o dinheiro cair na conta.">
+<meta name="theme-color" content="#030914">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IMPERIUM OVERLORD">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://imperium-overlord.github.io/imperium-overlord/">
+<meta property="og:title" content="IMPERIUM OVERLORD · O cérebro que caça licitação por você">
+<meta property="og:description" content="Acha o edital certo, diz se vale a pena, monta a proposta sem passar do piso e acompanha o contrato até o dinheiro cair na conta.">
+<meta property="og:image" content="https://imperium-overlord.github.io/imperium-overlord/marca/og-image.jpg?v=1">
+<meta property="og:image:secure_url" content="https://imperium-overlord.github.io/imperium-overlord/marca/og-image.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="IMPERIUM OVERLORD: cérebro com martelo e a tela de Editais">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IMPERIUM OVERLORD · O cérebro que caça licitação por você">
+<meta name="twitter:description" content="Acha o edital certo, diz se vale a pena, monta a proposta sem passar do piso e acompanha o contrato até o dinheiro cair na conta.">
+<meta name="twitter:image" content="https://imperium-overlord.github.io/imperium-overlord/marca/og-image.jpg?v=1">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="marca/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="marca/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="marca/apple-touch-icon.png">
+<link rel="manifest" href="marca/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="IMPERIUM">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="qg.css">
+<link rel="stylesheet" href="tema-brain.css">
+<link rel="stylesheet" href="shell-brain.css">
+<link rel="stylesheet" href="abas-chrome.css">
+<link rel="stylesheet" href="empresa.css">
+<link rel="stylesheet" href="demo.css?v=31">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Orbitron:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tema-imperium.css?v=2">
+<link rel="stylesheet" href="tema-claro.css?v=2">
+<link rel="stylesheet" href="imperium-refino.css?v=4"><!-- 20/12: motion da troca de aba (arquivo próprio) -->
+</head>
+<body>
+<div class="cromo">
+<div class="faixa">
+  <div class="marca"><span class="pulso"></span><b>IMPERIUM OVERLORD</b></div>
+<nav class="abas">
+  <button data-aba="mapa" class="on">Arquiteto</button>
+  <button data-aba="readequada">Prop. Readequada</button>
+  <button data-aba="exequibilidade">Exequibilidade</button>
+  <button data-aba="documentos">Documentos</button>
+  <button data-aba="garimpo">Garimpo</button>
+  <button data-aba="autonomia">Empresa</button>
+  <button data-aba="search">Search</button>
+  <button data-aba="prospeccao">Prospecção</button><!-- 20/12: aba nova (ideia do sócio: editais abertos como isca para captar empresas) -->
+  <button data-aba="dinheiro">Editais</button>
+  <button data-aba="fornecedores">Fornecedores</button>
+  <button data-aba="dropshipping">Propostas</button>
+  <button data-aba="comercial">Comercial</button>
+  <button data-aba="marketing">Contratos</button>
+  <button data-aba="financeiro">Financeiro</button>
+  <button hidden data-aba="monetizacao">Monetização</button>
+  <button hidden data-aba="empresa">Empresa</button>
+  <button hidden data-aba="fabrica">Fábrica</button>
+  <button hidden data-aba="areas">Áreas da vida</button>
+  <button hidden data-aba="skills">Skills</button>
+  <button hidden data-aba="edicao">Edição 🎛️</button>
+  <button hidden data-aba="x1">X1 🤝</button>
+  <button hidden data-aba="scripts">Scripts</button>
+  <button hidden data-aba="lab">LAB ◈</button>
+  <button hidden data-aba="avatares">Avatares</button>
+  <span class="sep" hidden></span>
+  <button hidden data-aba="vozes">Vozes</button>
+  <button hidden data-aba="paperclip">Paperclip</button>
+  <button hidden data-aba="n8n">n8n</button>
+  <a hidden class="fora" href="#">Escritório 3D<svg viewBox="0 0 10 10"><path d="M3 2h5v5M8 2 2 8"/></svg></a>
+  <button hidden class="fora" id="abrirCyberdeck" type="button">Cyberdeck<svg viewBox="0 0 10 10"><path d="M3 2h5v5M8 2 2 8"/></svg></button>
+  <!-- 19/12/2026: chave sol/lua do tema, igual à do BRAINSTORM -->
+  <button id="temaBtn" type="button" title="Trocar claro / escuro" aria-label="Trocar claro / escuro"><span class="tb-trilho"><i class="tb-estrela"></i><i class="tb-estrela"></i><i class="tb-estrela"></i></span><span class="tb-bola"><svg class="tb-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg><svg class="tb-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span></button>
+</nav>
+</div>
+<div class="ferramentas">
+  <button class="bt" id="btVoltar" type="button" title="Voltar"><svg viewBox="0 0 16 16"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button class="bt" id="btAvancar" type="button" title="Avançar"><svg viewBox="0 0 16 16"><path d="m6 3 5 5-5 5"/></svg></button>
+  <button class="bt" id="btRecarregar" type="button" title="Recarregar esta aba"><svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.5-3.6M13 2.5v3h-3"/></svg></button>
+  <label class="omni"><span class="o-ico"></span><span class="end"></span><input type="text" spellcheck="false" autocomplete="off" placeholder="Ir para a aba… (digite o nome)"><span class="selo"></span><kbd>Ctrl L</kbd><div class="sugest"></div></label>
+  <div class="relogio" id="relogioBrain"></div>
+</div>
+</div>
+<div id="aviso" role="status"></div>
+<div id="tarefa"></div>
+
+<main>
+  <section id="aba-mapa" class="aba on"><iframe id="mapaFrame" title="Cérebro"></iframe></section>
+  <section id="aba-dinheiro" class="aba"></section>
+  <section id="aba-dropshipping" class="aba"></section>
+  <section id="aba-marketing" class="aba"></section>
+  <section id="aba-financeiro" class="aba"></section>
+  <section id="aba-garimpo" class="aba"></section>
+  <section id="aba-readequada" class="aba"></section>
+  <section id="aba-exequibilidade" class="aba"></section>
+  <section id="aba-search" class="aba"></section>
+  <section id="aba-prospeccao" class="aba"></section>
+  <section id="aba-autonomia" class="aba"></section>
+  <section id="aba-fornecedores" class="aba"></section>
+  <section id="aba-documentos" class="aba"></section>
+  <section id="aba-comercial" class="aba"></section>
+  <section id="aba-monetizacao" class="aba"></section>
+  <section id="aba-empresa" class="aba"></section>
+  <section id="aba-fabrica" class="aba"></section>
+  <section id="aba-areas" class="aba"></section>
+  <section id="aba-skills" class="aba"></section>
+  <section id="aba-edicao" class="aba"></section>
+  <section id="aba-x1" class="aba"></section>
+  <section id="aba-scripts" class="aba"></section>
+  <section id="aba-lab" class="aba"></section>
+  <section id="aba-avatares" class="aba"></section>
+  <section id="aba-vozes" class="aba"></section>
+  <section id="aba-paperclip" class="aba"></section>
+  <section id="aba-n8n" class="aba"></section>
+</main>
+<script src="demo.js?v=39"></script>
+<script src="abas-chrome.js?v=5"></script>
+<script src="tema.js?v=1"></script>
+<script src="app_celular.js?v=1"></script>
+<script src="imperium-refino.js?v=7"></script><!-- 20/12: pré-carga das abas + entrada ao trocar (arquivo próprio) -->
+</body>
+</html>

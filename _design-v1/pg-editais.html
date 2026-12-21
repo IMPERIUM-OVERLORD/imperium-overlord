@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Editais</title><link rel="stylesheet" href="lic.css">
+<style>
+/* 19/12/2026: design da aba Editais (só visual, dados de exemplo) */
+.topo{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.exemplo{font-size:11px;color:var(--am);border:1px dashed rgba(251,191,36,.5);border-radius:99px;padding:3px 10px;white-space:nowrap}
+.quadro{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.col{background:var(--vidro);border:1px solid var(--borda);border-radius:14px;padding:12px;min-height:420px}
+.col h3{margin:0 0 12px;font:600 12px Orbitron,sans-serif;letter-spacing:.1em;display:flex;justify-content:space-between;color:var(--dim)}
+.col h3 b{color:var(--fg)}
+.card{background:#061224;border:1px solid var(--borda);border-radius:11px;padding:12px;margin-bottom:10px;cursor:default;transition:border-color .2s}
+.card:hover{border-color:var(--bordahi)}
+.card .org{font-size:12px;color:var(--dim)}
+.card .obj{font-weight:600;margin:4px 0 8px;font-size:14px}
+.card .linha{display:flex;justify-content:space-between;font-size:12px;color:var(--dim)}
+.card .linha b{color:var(--fg);font-family:'JetBrains Mono',monospace;font-weight:500}
+.barra{height:5px;background:rgba(56,189,248,.12);border-radius:9px;margin-top:9px;overflow:hidden}
+.barra i{display:block;height:100%;border-radius:9px}
+.lado{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:18px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid rgba(56,189,248,.07);font-size:14px}
+.chk .i{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px;flex:none}
+.ok{background:rgba(45,212,191,.15);color:var(--teal)}.no{background:rgba(251,113,133,.15);color:var(--rose)}.at{background:rgba(251,191,36,.15);color:var(--am)}
+.risco{padding:10px 12px;border-left:3px solid var(--rose);background:rgba(251,113,133,.06);border-radius:0 9px 9px 0;margin-bottom:8px;font-size:14px}
+.risco.m{border-color:var(--am);background:rgba(251,191,36,.06)}
+h2{font:600 13px Orbitron,sans-serif;letter-spacing:.1em;color:var(--cy);margin:0 0 12px}
+</style></head>
+<body>
+<div class="topo">
+  <div><span class="frente">FRENTE 3</span><h1>EDITAIS</h1><p class="sub">Os editais que a empresa está olhando: da triagem até a decisão de participar.</p></div>
+  <span class="exemplo">DESIGN · dados de exemplo</span>
+</div>
+
+<div class="kpis">
+  <div class="kpi"><small>Em triagem</small><b>12</b></div>
+  <div class="kpi"><small>Em análise</small><b>5</b></div>
+  <div class="kpi"><small>Vai participar</small><b style="color:var(--teal)">3</b></div>
+  <div class="kpi"><small>Valor em jogo</small><b>R$ 4,8 mi</b></div>
+  <div class="kpi"><small>Próxima sessão</small><b style="color:var(--am)">22/12 09:00</b></div>
+</div>
+
+<div class="quadro">
+  <div class="col"><h3>TRIAGEM <b>12</b></h3>
+    <div class="card"><div class="org">Prefeitura de Vale Alto / SP</div><div class="obj">Limpeza e conservação predial</div>
+      <div class="linha"><span>Estimado</span><b>R$ 1.240.000</b></div><div class="linha"><span>Proposta até</span><b>08/01</b></div>
+      <div class="barra"><i style="width:82%;background:var(--teal)"></i></div></div>
+    <div class="card"><div class="org">Secretaria de Saúde / MG</div><div class="obj">Material de higiene hospitalar</div>
+      <div class="linha"><span>Estimado</span><b>R$ 310.500</b></div><div class="linha"><span>Proposta até</span><b>05/01</b></div>
+      <div class="barra"><i style="width:64%;background:var(--am)"></i></div></div>
+    <div class="card"><div class="org">Câmara Municipal de Rio Claro</div><div class="obj">Locação de veículos</div>
+      <div class="linha"><span>Estimado</span><b>R$ 96.000</b></div><div class="linha"><span>Proposta até</span><b>29/12</b></div>
+      <div class="barra"><i style="width:35%;background:var(--rose)"></i></div></div>
+  </div>
+  <div class="col"><h3>EM ANÁLISE <b>5</b></h3>
+    <div class="card" style="border-color:var(--bordahi)"><div class="org">Instituto Federal / PR</div><div class="obj">Serviços de TI e suporte</div>
+      <div class="linha"><span>Estimado</span><b>R$ 2.100.000</b></div><div class="linha"><span>Proposta até</span><b>12/01</b></div>
+      <div class="barra"><i style="width:76%;background:var(--teal)"></i></div></div>
+    <div class="card"><div class="org">SAAE de Bela Vista</div><div class="obj">Produtos químicos para ETA</div>
+      <div class="linha"><span>Estimado</span><b>R$ 540.000</b></div><div class="linha"><span>Proposta até</span><b>03/01</b></div>
+      <div class="barra"><i style="width:58%;background:var(--am)"></i></div></div>
+  </div>
+  <div class="col"><h3>VAI PARTICIPAR <b>3</b></h3>
+    <div class="card"><div class="org">Prefeitura de Nova Serra / SC</div><div class="obj">Merenda escolar: hortifrúti</div>
+      <div class="linha"><span>Estimado</span><b>R$ 680.000</b></div><div class="linha"><span>Sessão</span><b>22/12 09:00</b></div>
+      <div class="barra"><i style="width:91%;background:var(--teal)"></i></div></div>
+    <div class="card"><div class="org">Tribunal Regional / RS</div><div class="obj">Manutenção de ar-condicionado</div>
+      <div class="linha"><span>Estimado</span><b>R$ 420.000</b></div><div class="linha"><span>Sessão</span><b>27/12 10:00</b></div>
+      <div class="barra"><i style="width:87%;background:var(--teal)"></i></div></div>
+  </div>
+  <div class="col"><h3>DESCARTADOS <b>9</b></h3>
+    <div class="card" style="opacity:.55"><div class="org">Governo do Estado / BA</div><div class="obj">Obra de pavimentação</div>
+      <div class="linha"><span>Motivo</span><b>sem atestado</b></div></div>
+    <div class="card" style="opacity:.55"><div class="org">Prefeitura de Porto Novo</div><div class="obj">Uniformes escolares</div>
+      <div class="linha"><span>Motivo</span><b>margem baixa</b></div></div>
+  </div>
+</div>
+
+<div class="lado">
+  <div class="caixa"><h2>LEITURA DO EDITAL · Serviços de TI e suporte</h2>
+    <ul class="chk">
+      <li><span class="i ok">✓</span>Certidões fiscais (federal, estadual, municipal, FGTS e trabalhista)</li>
+      <li><span class="i ok">✓</span>Capital social mínimo de 10% do valor estimado</li>
+      <li><span class="i at">!</span>Atestado de capacidade técnica de 50% do volume: temos 40%, falta somar contratos</li>
+      <li><span class="i no">✕</span>Certificação ISO 27001 exigida no item 9.4</li>
+      <li><span class="i ok">✓</span>Balanço patrimonial do último exercício</li>
+      <li><span class="i at">!</span>Visita técnica obrigatória até 08/01</li>
+    </ul>
+  </div>
+  <div class="caixa"><h2>RISCOS ACHADOS</h2>
+    <div class="risco">Exigência de ISO 27001 pode restringir a competição: cabe impugnação até 3 dias úteis antes.</div>
+    <div class="risco m">Prazo de início em 5 dias após a assinatura: apertado para mobilizar a equipe.</div>
+    <div class="risco m">Multa de 20% por atraso, acima do usual.</div>
+  </div>
+</div>
+</body></html>
