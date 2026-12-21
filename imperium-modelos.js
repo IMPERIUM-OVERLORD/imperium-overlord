@@ -248,34 +248,8 @@ ${D.map((t, i) => `<p><b>${i + 1}- DECLARAMOS</b> ${t}</p>`).join('')}
   }
 
   // ═════════════ EXEQUIBILIDADE (layout GM) ═════════════
-  function exequibilidade(ctx) {
-    const P = { ...PERFIL_VAZIO, ...(ctx.perfil || {}) }, E = ctx.edital || {}, aliq = +ctx.aliqTributos || 6.5;
-    P.razaoCurta = P.razaoCurta || P.razao; P.emailRodape = P.emailRodape || String(P.email).toUpperCase(); P.assinNome = P.assinNome || P.rep; P.assinCargoLongo = P.assinCargoLongo || P.assinCargo;
-    const itens = ctx.itens, cs = itens.map(it => ({ it, c: contas(it, aliq) }));
-    const tot = cs.reduce((a, { c }) => ({ q: a.q + c.qtd, rec: a.rec + c.receita, cus: a.cus + c.custoTotal, luc: a.luc + c.lucroTotal }), { q: 0, rec: 0, cus: 0, luc: 0 });
-    const margemTot = tot.rec ? tot.luc / tot.rec * 100 : 0, prazo = +ctx.prazoEntregaDias || 25;
-    const lotes = [...new Set(itens.map(i => i.lote))], rotLote = lotes.length === 1 ? `Lote ${lotes[0]}` : `Lotes ${lotes.join(', ')}`;
-    const volume = cs.map(({ it, c }) => `${inteiro(c.qtd)} ${nomeLimpo(it).toLowerCase()}`).join(', ');
-    const mp = E.insumos || 'matérias-primas, insumos e produtos acabados exigidos no Termo de Referência';
-    const conformidade = E.conformidade || 'especificações técnicas, normas e laudos exigidos no Termo de Referência';
-    const marcaPropria = itens.every(i => /PR[OÓ]PRI/i.test(i.marca || ''));
-    const iniciais = String(P.razao).replace(/\b(LTDA|ME|EPP|EIRELI|S\/?A|COMERCIO|COMÉRCIO|E|DE|DA|DO)\b\.?/gi, ' ').trim().split(/\s+/).filter(Boolean);
-    const sigla = iniciais.filter(w => w.length === 1).join('') || iniciais.slice(0, 2).map(w => w[0]).join('');
-    const marcaNome = iniciais.find(w => w.length > 1) || P.razao;
-    const uf = String(P.cidadeUf).split('/')[1] || '', UFN = { PA: 'Pará', BA: 'Bahia', SP: 'São Paulo', RJ: 'Rio de Janeiro', MG: 'Minas Gerais', PE: 'Pernambuco', CE: 'Ceará', MA: 'Maranhão', AM: 'Amazonas', GO: 'Goiás', DF: 'Distrito Federal', PR: 'Paraná', SC: 'Santa Catarina', RS: 'Rio Grande do Sul', ES: 'Espírito Santo', PB: 'Paraíba', RN: 'Rio Grande do Norte', AL: 'Alagoas', SE: 'Sergipe', PI: 'Piauí', TO: 'Tocantins', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', RO: 'Rondônia', AC: 'Acre', AP: 'Amapá', RR: 'Roraima' };
-    const tabelaItem = ({ it, c }, i) => `
-<h3>3.${i + 1}. Item ${+it.item} – ${esc(nomeLimpo(it))} (Modelo/Marca ${esc(it.marca && it.marca !== 'PRÓPRIA' ? it.marca : 'Própria')})</h3>
-<p class="qt"><b>Quantidade:</b> ${inteiro(c.qtd)} unidades &nbsp;|&nbsp; <b>Preço Unitário Ofertado:</b> ${brl(c.preco)} &nbsp;|&nbsp; <b>Valor Total:</b> ${brl(c.receita)}</p>
-<table class="cc"><thead><tr><th style="width:24%">Grupo de Custo / Despesa</th><th>Descrição Detalhada dos Componentes</th><th class="n" style="width:11%">Unit. (R$)</th><th class="n" style="width:11%">% Venda</th></tr></thead><tbody>
-${c.comp.map(x => `<tr><td>${esc(x.g)}</td><td>${esc(x.d)}</td><td class="n">${num(x.v)}</td><td class="n">${c.preco ? pct((+x.v || 0) / c.preco * 100) : '—'}</td></tr>`).join('')}
-<tr><td>Tributos Federais/Estaduais</td><td>Estimativa Simples Nacional (alíquota média estimada de ${pct(aliq)} sobre faturamento)</td><td class="n">${num(c.trib)}</td><td class="n">${c.preco ? pct(c.trib / c.preco * 100) : '—'}</td></tr>
-<tr class="sub"><td>Subtotal (Custos + Desp.)</td><td>Custo Total Unitário</td><td class="n">${num(c.custo)}</td><td class="n">${c.preco ? pct(c.custo / c.preco * 100) : '—'}</td></tr>
-<tr class="sub"><td>Lucro Líquido Estimado</td><td>Margem de Resultado Operacional</td><td class="n">${num(c.lucro)}</td><td class="n">${pct(c.margem)}</td></tr>
-<tr class="fin"><td>PREÇO UNITÁRIO FINAL</td><td>Valor Ofertado na Proposta</td><td class="n">${num(c.preco)}</td><td class="n">100,00%</td></tr></tbody></table>`;
-    const negativo = cs.filter(({ c }) => c.lucro < 0);
-    return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Exequibilidade · ${esc(P.razao)} · PE ${esc(ctx.numero)} · ${esc(rotLote)}</title>
-<style>${CSS_BARRA}
-@page{size:A4;margin:10mm 12mm}
+  // 20/12: CSS do layout que dá certo (Exequibilidade), compartilhado com as peças do dossiê
+  const CSS_GM = `@page{size:A4;margin:10mm 12mm}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
 body{margin:0;background:#e5e7eb;color:#1f2937}
 .folha{width:210mm;margin:12px auto;background:#fff;padding:9mm 12mm;box-shadow:0 2px 12px rgba(0,0,0,.25)}
@@ -305,7 +279,36 @@ table.cons tr.t td{background:#1e3a5f;color:#fff;font-weight:bold}
 .alerta{border:2px solid #dc2626;background:#fef2f2;color:#991b1b;font:bold 8pt Arial,sans-serif;padding:3mm;margin:3mm 0}
 .assin{text-align:center;margin-top:12mm;font:8.5pt Arial,sans-serif;line-height:1.5}.assin .l{width:70mm;border-top:1px solid #111;margin:0 auto 1.5mm}
 .assin b{display:block}
-</style></head><body>${BARRA}<div class="folha"><table class="pag">
+`;
+
+  function exequibilidade(ctx) {
+    const P = { ...PERFIL_VAZIO, ...(ctx.perfil || {}) }, E = ctx.edital || {}, aliq = +ctx.aliqTributos || 6.5;
+    P.razaoCurta = P.razaoCurta || P.razao; P.emailRodape = P.emailRodape || String(P.email).toUpperCase(); P.assinNome = P.assinNome || P.rep; P.assinCargoLongo = P.assinCargoLongo || P.assinCargo;
+    const itens = ctx.itens, cs = itens.map(it => ({ it, c: contas(it, aliq) }));
+    const tot = cs.reduce((a, { c }) => ({ q: a.q + c.qtd, rec: a.rec + c.receita, cus: a.cus + c.custoTotal, luc: a.luc + c.lucroTotal }), { q: 0, rec: 0, cus: 0, luc: 0 });
+    const margemTot = tot.rec ? tot.luc / tot.rec * 100 : 0, prazo = +ctx.prazoEntregaDias || 25;
+    const lotes = [...new Set(itens.map(i => i.lote))], rotLote = lotes.length === 1 ? `Lote ${lotes[0]}` : `Lotes ${lotes.join(', ')}`;
+    const volume = cs.map(({ it, c }) => `${inteiro(c.qtd)} ${nomeLimpo(it).toLowerCase()}`).join(', ');
+    const mp = E.insumos || 'matérias-primas, insumos e produtos acabados exigidos no Termo de Referência';
+    const conformidade = E.conformidade || 'especificações técnicas, normas e laudos exigidos no Termo de Referência';
+    const marcaPropria = itens.every(i => /PR[OÓ]PRI/i.test(i.marca || ''));
+    const iniciais = String(P.razao).replace(/\b(LTDA|ME|EPP|EIRELI|S\/?A|COMERCIO|COMÉRCIO|E|DE|DA|DO)\b\.?/gi, ' ').trim().split(/\s+/).filter(Boolean);
+    const sigla = iniciais.filter(w => w.length === 1).join('') || iniciais.slice(0, 2).map(w => w[0]).join('');
+    const marcaNome = iniciais.find(w => w.length > 1) || P.razao;
+    const uf = String(P.cidadeUf).split('/')[1] || '', UFN = { PA: 'Pará', BA: 'Bahia', SP: 'São Paulo', RJ: 'Rio de Janeiro', MG: 'Minas Gerais', PE: 'Pernambuco', CE: 'Ceará', MA: 'Maranhão', AM: 'Amazonas', GO: 'Goiás', DF: 'Distrito Federal', PR: 'Paraná', SC: 'Santa Catarina', RS: 'Rio Grande do Sul', ES: 'Espírito Santo', PB: 'Paraíba', RN: 'Rio Grande do Norte', AL: 'Alagoas', SE: 'Sergipe', PI: 'Piauí', TO: 'Tocantins', MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', RO: 'Rondônia', AC: 'Acre', AP: 'Amapá', RR: 'Roraima' };
+    const tabelaItem = ({ it, c }, i) => `
+<h3>3.${i + 1}. Item ${+it.item} – ${esc(nomeLimpo(it))} (Modelo/Marca ${esc(it.marca && it.marca !== 'PRÓPRIA' ? it.marca : 'Própria')})</h3>
+<p class="qt"><b>Quantidade:</b> ${inteiro(c.qtd)} unidades &nbsp;|&nbsp; <b>Preço Unitário Ofertado:</b> ${brl(c.preco)} &nbsp;|&nbsp; <b>Valor Total:</b> ${brl(c.receita)}</p>
+<table class="cc"><thead><tr><th style="width:24%">Grupo de Custo / Despesa</th><th>Descrição Detalhada dos Componentes</th><th class="n" style="width:11%">Unit. (R$)</th><th class="n" style="width:11%">% Venda</th></tr></thead><tbody>
+${c.comp.map(x => `<tr><td>${esc(x.g)}</td><td>${esc(x.d)}</td><td class="n">${num(x.v)}</td><td class="n">${c.preco ? pct((+x.v || 0) / c.preco * 100) : '—'}</td></tr>`).join('')}
+<tr><td>Tributos Federais/Estaduais</td><td>Estimativa Simples Nacional (alíquota média estimada de ${pct(aliq)} sobre faturamento)</td><td class="n">${num(c.trib)}</td><td class="n">${c.preco ? pct(c.trib / c.preco * 100) : '—'}</td></tr>
+<tr class="sub"><td>Subtotal (Custos + Desp.)</td><td>Custo Total Unitário</td><td class="n">${num(c.custo)}</td><td class="n">${c.preco ? pct(c.custo / c.preco * 100) : '—'}</td></tr>
+<tr class="sub"><td>Lucro Líquido Estimado</td><td>Margem de Resultado Operacional</td><td class="n">${num(c.lucro)}</td><td class="n">${pct(c.margem)}</td></tr>
+<tr class="fin"><td>PREÇO UNITÁRIO FINAL</td><td>Valor Ofertado na Proposta</td><td class="n">${num(c.preco)}</td><td class="n">100,00%</td></tr></tbody></table>`;
+    const negativo = cs.filter(({ c }) => c.lucro < 0);
+    return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Exequibilidade · ${esc(P.razao)} · PE ${esc(ctx.numero)} · ${esc(rotLote)}</title>
+<style>${CSS_BARRA}
+${CSS_GM}</style></head><body>${BARRA}<div class="folha"><table class="pag">
 <tfoot class="rod"><tr><td>${esc(P.razaoCurta)} ${esc(P.rua.toUpperCase())}, ${esc(P.bairro.toUpperCase())} - ${esc(P.cidadeUf.toUpperCase().replace('/', ' - '))}. CEP: ${esc(P.cep)} | CNPJ: ${esc(P.cnpj)} | INSC. ESTADUAL: ${esc(P.ie)}<br>E-MAIL: ${esc(P.emailRodape)} | FONE: ${esc(P.fones)}<div class="pe"><span>Pregão Eletrônico nº ${esc(ctx.numero)} – ${esc(E.municipio)}</span><span></span></div></td></tr></tfoot>
 <tbody><tr><td>
 <div class="topo"><div class="mar"><div class="gm">${esc(sigla)}</div><div><b>${esc(marcaNome)}</b><span>${esc(P.razao)}</span></div></div>
@@ -349,6 +352,83 @@ ${cs.map(({ it, c }) => `<tr><td><b>${+it.item}</b></td><td>${esc(nomeLimpo(it))
 </td></tr></tbody></table></div></body></html>`;
   }
 
+  // ═════════════ PEÇAS DO DOSSIÊ (20/12/2026): mesmo layout do Exequibilidade (CSS_GM, topo, info, h2, tabela, rodapé, assinatura) ═════════════
+  const dtBr = d => d ? String(d).split('-').reverse().join('/') : '—';
+  function perfilGM(ctx) {
+    const P = { ...PERFIL_VAZIO, ...(ctx.perfil || {}) };
+    P.razaoCurta = P.razaoCurta || P.razao; P.emailRodape = P.emailRodape || String(P.email).toUpperCase(); P.assinNome = P.assinNome || P.rep; P.assinCargoLongo = P.assinCargoLongo || P.assinCargo;
+    const iniciais = String(P.razao).replace(/\b(LTDA|ME|EPP|EIRELI|S\/?A|COMERCIO|COMÉRCIO|E|DE|DA|DO)\b\.?/gi, ' ').trim().split(/\s+/).filter(Boolean);
+    const sigla = iniciais.filter(w => w.length === 1).join('') || iniciais.slice(0, 2).map(w => w[0]).join('');
+    const marcaNome = iniciais.find(w => w.length > 1) || P.razao, uf = String(P.cidadeUf).split('/')[1] || '';
+    const UFN = { PA: 'Pará', BA: 'Bahia', SP: 'São Paulo', TO: 'Tocantins', MA: 'Maranhão', AM: 'Amazonas' };
+    return { P, sigla, marcaNome, estado: UFN[uf] || uf };
+  }
+  const folhaGM = ({ P, sigla, marcaNome, estado }, titulo, rodapeTxt, corpo) => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(titulo)} · ${esc(P.razao)}</title>
+<style>${CSS_BARRA}
+${CSS_GM}
+h2{break-after:avoid;page-break-after:avoid}table.cons tr{break-inside:avoid}table.cons td.st{font-weight:bold}.st-ok{color:#166534}.st-am{color:#92400e}.st-rs{color:#991b1b}</style></head><body>${BARRA}<div class="folha"><table class="pag">
+<tfoot class="rod"><tr><td>${esc(P.razaoCurta)} ${esc(P.rua.toUpperCase())}, ${esc(P.bairro.toUpperCase())} - ${esc(P.cidadeUf.toUpperCase().replace('/', ' - '))}. CEP: ${esc(P.cep)} | CNPJ: ${esc(P.cnpj)} | INSC. ESTADUAL: ${esc(P.ie)}<br>E-MAIL: ${esc(P.emailRodape)} | FONE: ${esc(P.fones)}<div class="pe"><span>${esc(rodapeTxt)}</span><span></span></div></td></tr></tfoot>
+<tbody><tr><td>
+<div class="topo"><div class="mar"><div class="gm">${esc(sigla)}</div><div><b>${esc(marcaNome)}</b><span>${esc(P.razao)}</span></div></div>
+<div class="dir">CNPJ: ${esc(P.cnpj)}<br>Insc. Estadual: ${esc(P.ie)}<br>${esc(P.cidadeAssin)} – ${esc(estado)}</div></div>
+${corpo}
+</td></tr></tbody></table></div></body></html>`;
+  const assinGM = (P, extra = '') => `<p style="text-align:center;margin-top:5mm">${esc(P.cidadeUf)}, ${dataHoje(false)}.</p>
+<div class="assin"><div class="l"></div><b>${esc(P.razao.replace('COMERCIO', 'COMÉRCIO'))}</b>CNPJ: ${esc(P.cnpj)}<b>${esc(P.assinNome.startsWith('Dra.') ? 'Dra. ' + P.rep : P.rep)}</b>${esc(P.assinCargoLongo)} | CPF: ${esc(P.repCpf)}</div>${extra}`;
+
+  // ctx: { perfil, docs, pastas, interna (true = revisão com situação e pendências; false = relação para anexar), pastasIncluir, titulo2 }
+  function relacaoDocumentos(ctx) {
+    const G = perfilGM(ctx), P = G.P, interna = !!ctx.interna;
+    const docs = (ctx.docs || []).filter(d => interna || (!['vencido', 'irregular'].includes(d.classe) && (!ctx.pastasIncluir || ctx.pastasIncluir.includes(String(d.codigo).slice(0, 2))) && !(ctx.excluir || []).includes(d.codigo)));
+    const stCls = { ok: 'st-ok', atencao: 'st-am', vence: 'st-am', vencido: 'st-rs', irregular: 'st-rs' };
+    const pend = docs.filter(d => d.classe && d.classe !== 'ok');
+    const blocos = Object.entries(ctx.pastas || {}).map(([k, nome]) => {
+      const ds = docs.filter(d => String(d.codigo).startsWith(k + '.')); if (!ds.length) return '';
+      return `<h2>${esc(nome.replace(/^\d+ - /, k + '. '))}</h2>
+<table class="cons"><thead><tr><th style="width:9%">Nº</th><th>Documento</th><th style="width:20%">Emissor</th><th class="n" style="width:10%">Emissão</th><th class="n" style="width:10%">Validade</th>${interna ? '<th style="width:11%">Situação</th>' : ''}</tr></thead><tbody>
+${ds.map(d => `<tr><td><b>${esc(d.codigo)}</b></td><td>${esc(String(d.nome).replace(/^[\d.]+ · /, ''))}</td><td>${esc(d.emissor)}</td><td class="n">${dtBr(d.emissao)}</td><td class="n">${d.validade ? dtBr(d.validade) : 'indeterminada'}</td>${interna ? `<td class="st ${stCls[d.classe] || ''}">${esc(d.situacao)}</td>` : ''}</tr>`).join('')}
+</tbody></table>`;
+    }).join('');
+    const titulo = interna ? 'RELATÓRIO DE REVISÃO DO DOSSIÊ DE HABILITAÇÃO' : 'RELAÇÃO DE DOCUMENTOS DE HABILITAÇÃO';
+    const corpo = `<h1>${titulo}</h1>
+<p class="sub1">${esc(ctx.titulo2 || (interna ? 'Uso interno – não anexar ao certame' : 'Documentos apresentados para habilitação – Lei nº 14.133/2021, arts. 62 a 70'))}</p>
+<div class="info"><b>LICITANTE:</b> ${esc(P.razao)} (${esc(P.regime)})<br>
+<b>CNPJ:</b> ${esc(P.cnpj)} &nbsp;|&nbsp; <b>INSC. ESTADUAL:</b> ${esc(P.ie)}<br>
+<b>ENDEREÇO:</b> ${esc(P.rua)}, ${esc(P.bairro)}, ${esc(P.cidadeUf)}, CEP ${esc(P.cep)}<br>
+<b>${interna ? 'CONFERIDO EM' : 'DATA'}:</b> ${dtBr(ctx.dataRef)} &nbsp;|&nbsp; <b>DOCUMENTOS:</b> ${docs.length}</div>
+${interna && pend.length ? `<div class="alerta">${pend.filter(d => ['vencido', 'irregular'].includes(d.classe)).length} documento(s) vencido(s) ou irregular(es) e ${pend.filter(d => !['vencido', 'irregular'].includes(d.classe)).length} em atenção. Resolver antes do próximo certame (seção final).</div>` : ''}
+${blocos}
+${interna ? `<h2>Pendências antes do próximo certame</h2><ul>${pend.map(d => `<li><b>${esc(d.codigo)} · ${esc(d.situacao)}:</b> ${esc(d.alerta || ('Validade ' + dtBr(d.validade) + '.'))}</li>`).join('')}</ul>
+<p class="nota">Documentos oficiais (certidões, atestados, balanços e contrato social) foram mantidos no original: só foram renomeados e organizados. Alterar o layout de documento emitido ou assinado por terceiros o invalida.</p>`
+      : `<h2>Declaração</h2><p>A empresa <b>${esc(P.razao)}</b>, por sua representante legal, declara que os documentos acima relacionados são cópias fiéis dos originais, encontram-se dentro do prazo de validade na data de sua apresentação e comprovam a habilitação jurídica, a regularidade fiscal, social e trabalhista, a qualificação econômico-financeira e a qualificação técnica exigidas no instrumento convocatório, comprometendo-se a apresentar os originais ou a promover diligência sempre que solicitado pelo agente de contratação.</p>${assinGM(P)}`}`;
+    return folhaGM(G, titulo, interna ? 'Dossiê de habilitação – uso interno' : 'Relação de documentos de habilitação', corpo);
+  }
+
+  // ctx: { perfil, exercicio, ac, rlp, pc, elp, at, contadora:{nome, crc}, fonte }
+  function declaracaoIndices(ctx) {
+    const G = perfilGM(ctx), P = G.P, x = k => +ctx[k] || 0;
+    const ind = (a, b) => b ? Math.round(a / b * 100) / 100 : 0;
+    const LC = ind(x('ac'), x('pc')), LG = ind(x('ac') + x('rlp'), x('pc') + x('elp')), SG = ind(x('at'), x('pc') + x('elp'));
+    const C = ctx.contadora || {};
+    const corpo = `<h1>DECLARAÇÃO DE ÍNDICES FINANCEIROS</h1>
+<p class="sub1">Qualificação Econômico-Financeira – Exercício Social de ${esc(ctx.exercicio)} (Lei nº 14.133/2021, art. 69)</p>
+<div class="info"><b>LICITANTE:</b> ${esc(P.razao)} (${esc(P.regime)})<br>
+<b>CNPJ:</b> ${esc(P.cnpj)} &nbsp;|&nbsp; <b>INSC. ESTADUAL:</b> ${esc(P.ie)}<br>
+<b>FONTE:</b> ${esc(ctx.fonte || 'Balanço Patrimonial do exercício')}</div>
+<h2>1. Declaração</h2>
+<p>A empresa <b>${esc(P.razao)}</b>, inscrita no CNPJ sob o nº ${esc(P.cnpj)}, com sede na ${esc(P.rua)}, ${esc(P.bairro)}, ${esc(P.cidadeUf)}, CEP ${esc(P.cep)}, neste ato representada por ${esc(P.rep)}, ${esc(String(P.repNac).toLowerCase())}, ${esc(String(P.repProf).toLowerCase())}, CPF nº ${esc(P.repCpf)}, juntamente com sua contadora responsável${C.nome ? `, ${esc(C.nome)}, CRC nº ${esc(C.crc)}` : ''}, DECLARA que os índices abaixo foram extraídos integralmente do Balanço Patrimonial do exercício social de ${esc(ctx.exercicio)} e correspondem à real situação econômico-financeira da empresa, comprometendo-se a apresentar as demonstrações contábeis sempre que solicitado.</p>
+<h2>2. Índices do Exercício ${esc(ctx.exercicio)}</h2>
+<table class="cons"><thead><tr><th>Índice</th><th>Fórmula</th><th class="n">Numerador (R$)</th><th class="n">Denominador (R$)</th><th class="n">Resultado</th></tr></thead><tbody>
+<tr><td><b>Liquidez Geral (LG)</b></td><td>(AC + RLP) / (PC + ELP)</td><td class="n">${num(x('ac') + x('rlp'))}</td><td class="n">${num(x('pc') + x('elp'))}</td><td class="n"><b>${num(LG)}</b></td></tr>
+<tr><td><b>Solvência Geral (SG)</b></td><td>AT / (PC + ELP)</td><td class="n">${num(x('at'))}</td><td class="n">${num(x('pc') + x('elp'))}</td><td class="n"><b>${num(SG)}</b></td></tr>
+<tr><td><b>Liquidez Corrente (LC)</b></td><td>AC / PC</td><td class="n">${num(x('ac'))}</td><td class="n">${num(x('pc'))}</td><td class="n"><b>${num(LC)}</b></td></tr>
+<tr class="t"><td>RESULTADO</td><td colspan="3">Todos os índices ${LG > 1 && SG > 1 && LC > 1 ? 'SUPERIORES a 1 (um), atendendo ao parâmetro usual dos editais' : 'devem ser conferidos: há índice igual ou inferior a 1 (um)'}</td><td class="n"></td></tr>
+</tbody></table>
+<p class="nota">AC = Ativo Circulante · RLP = Realizável a Longo Prazo · PC = Passivo Circulante · ELP = Exigível a Longo Prazo (Passivo Não Circulante) · AT = Ativo Total.</p>
+${assinGM(P, C.nome ? `<div class="assin"><div class="l"></div><b>${esc(C.nome)}</b>Contadora – CRC nº ${esc(C.crc)}</div>` : '')}`;
+    return folhaGM(G, `Declaração de Índices Financeiros ${ctx.exercicio}`, `Declaração de índices financeiros – exercício ${ctx.exercicio}`, corpo);
+  }
+
   function abrir(html, nome) {
     const w = window.open('', '_blank');
     if (!w) { alert('O navegador bloqueou a janela nova. Libere pop-ups para o IMPERIUM.'); return; }
@@ -356,5 +436,5 @@ ${cs.map(({ it, c }) => `<tr><td><b>${+it.item}</b></td><td>${esc(nomeLimpo(it))
     if (nome) try { w.document.title = nome; } catch (e) {}
   }
 
-  window.IMP_MODELOS = { proposta, exequibilidade, abrir, contas, composicaoPadrao, extenso, semearPE071, PERFIL_GM, PERFIL_VAZIO, CAMPOS_PERFIL, EDITAL_071, PRODUTO };
+  window.IMP_MODELOS = { proposta, exequibilidade, relacaoDocumentos, declaracaoIndices, abrir, contas, composicaoPadrao, extenso, semearPE071, PERFIL_GM, PERFIL_VAZIO, CAMPOS_PERFIL, EDITAL_071, PRODUTO };
 })();

@@ -96,7 +96,8 @@ ponte = ('<script>/* páginas das abas embutidas: cada uma vira blob: na 1ª vez
          '  if (!__IMP_PAGINAS[n]) return n;\n'
          "  return __IMP_BLOB[n] || (__IMP_BLOB[n] = URL.createObjectURL(new Blob([__IMP_PAGINAS[n].replace(/\\/\\*@IMP:([^*]+)\\*\\//g, (m, a) => '/* ' + a + ' */\\n' + __IMP_ARQ[a])], { type: 'text/html' }))); }\n"
          '</script>\n')
-casca = trocar(casca, '<head>', '<head>\n' + ponte, 'index.html')
+# 20/12: a ponte (1 MB+) vai DEPOIS do <meta charset>: antes dele o navegador não acha a codificação e mostra 'Ã©'
+casca = trocar(casca, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + ponte, 'index.html')
 
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(casca, encoding='utf-8')

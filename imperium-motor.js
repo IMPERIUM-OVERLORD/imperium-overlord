@@ -32,7 +32,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       config: { margemMinima: 12, corteAderencia: 70, despesasAdm: 5, custoCapitalMes: 1.5, aliq1: 6.0, aliq2: 11.33, aliq3: 14.5, metaMensal: 800000 },
       semExemplos: true, dadosReais: 1,   // 20/12: dados reais (imperium-real.js), sem exemplos de fábrica
       empresas: [
-        { id:'1', nome:'G M ESTUMANO COMERCIO LTDA', cnpj:'41.452.284/0001-34', regime:'Simples Nacional', enq:'EPP', teto:4800000, fatAnual:null }
+        { id:'1', nome:'G M ESTUMANO COMERCIO LTDA', cnpj:'41.452.284/0001-34', regime:'Simples Nacional', enq:'EPP', teto:4800000, fatAnual: window.__IMP_DOCS ? window.__IMP_DOCS.fatAnual.valor : null }
       ],
       frentes: [
         { n:1, nome:'Oportunidades', aba:'search', agente:'Agente Radar', etapas:['A','A','A','A','A','S'] },
@@ -47,7 +47,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       fornecedores: [],
       cotacoes: [],
       propostas: [window.__IMP_REAL.copia(window.__IMP_REAL.PR)],
-      documentos: [],
+      docsGerado: window.__IMP_DOCS ? window.__IMP_DOCS.gerado : '',
+      documentos: window.__IMP_DOCS ? window.__IMP_DOCS.docs.map(d => ({ ...d })) : [],   // 20/12: dossiê real da GM (imperium-docs.js)
       historicoComercial: [window.__IMP_REAL.copia(window.__IMP_REAL.HIST)],
       orgaosStats: [window.__IMP_REAL.copia(window.__IMP_REAL.ORGAO)],
       contratos: [window.__IMP_REAL.copia(window.__IMP_REAL.CONTRATO)],
@@ -622,9 +623,11 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
 
   // ── ABA 7 · DOCUMENTOS (COFRE MULTI-CNPJ) ──
   function sitDoc(d) {
-    if (!d.validade) return ['Em dia','t-ok'];
     const h = hojeISO(), em15 = addDias(15);
-    if (d.validade < h) return ['Vencida','t-rs'];
+    if (d.validade && d.validade < h) return ['Vencida','t-rs'];
+    // 20/12: o dossiê (documentos_gm.py) marca certidão positiva e atestado com erro: sem isso apareciam "Em dia"
+    if (d.classe === 'irregular') return ['Irregular','t-rs'];
+    if (!d.validade) return d.classe === 'atencao' ? ['Atenção','t-am'] : ['Em dia','t-ok'];
     if (d.validade <= em15) return ['Vence em 15d','t-am'];
     return ['Em dia','t-ok'];
   }
@@ -633,7 +636,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     const docs = STATE.documentos.filter(d=>d.emp===UI.docEmp);
     const emDia = docs.filter(d=>sitDoc(d)[0]==='Em dia').length;
     const venc15 = docs.filter(d=>sitDoc(d)[0]==='Vence em 15d').length;
-    const venc = docs.filter(d=>sitDoc(d)[0]==='Vencida').length;
+    const venc = docs.filter(d=>['Vencida','Irregular'].includes(sitDoc(d)[0])).length, atenc = docs.filter(d=>sitDoc(d)[0]==='Atenção').length;
 
 
     const edsComDoc = STATE.editais.filter(e => Array.isArray(e.docExigencias) && e.docExigencias.length);
@@ -677,7 +680,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Documentos (${esc(emp.nome)})</small><b>${docs.length}</b></div>
         <div class="kpi"><small>Em dia</small><b style="color:var(--teal)">${emDia}</b></div>
         <div class="kpi"><small>Vencem &le; 15 dias</small><b style="color:var(--am)">${venc15}</b></div>
-        <div class="kpi"><small>Vencidos</small><b style="color:var(--rose)">${venc}</b></div>
+        <div class="kpi"><small>Vencidos / irregulares</small><b style="color:var(--rose)">${venc}</b></div>
+        <div class="kpi"><small>Atenção</small><b style="color:var(--am)">${atenc}</b></div>
       </div>
       <form id="f-ndoc" class="caixa filtros">
         <label>Documento<input name="nome" required placeholder="CND Estadual / Atestado..."></label>
@@ -687,15 +691,22 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <label>Observação / Acervo<input name="obs" placeholder="Capacidade ou protocolo"></label>
         <button class="ok">+ Adicionar ao Cofre</button>
       </form>
+      ${window.__IMP_DOCS && window.IMP_MODELOS && emp.id === '1' ? `<div class="caixa" style="border-color:var(--bordahi)"><h2>PEÇAS DO DOSSIÊ · LAYOUT GM (EXEQUIBILIDADE)</h2>
+        <p class="mini" style="margin:0 0 10px">Arquivos organizados em <b>documentos-gm/</b> (clique no 📄 de cada linha). Documento oficial fica no original; estas peças são da própria GM.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="ok" data-peca="relacao">📄 Relação de Documentos (anexar · malharia)</button>
+          <button type="button" class="leve" data-peca="revisao">🔎 Relatório de Revisão do Dossiê (interno)</button>
+          <button type="button" class="leve" data-peca="indices">📊 Declaração de Índices ${window.__IMP_DOCS.indices.exercicio} (para assinar)</button>
+        </div></div>` : ''}
       ${exHtml}
       <div class="g21">
         <div class="caixa"><h2>COFRE · ${esc(emp.nome)} (${esc(emp.cnpj)})</h2>
           <table><thead><tr><th>Documento</th><th>Grupo</th><th>Emissão</th><th>Validade</th><th>Situação</th><th></th></tr></thead>
-          <tbody>${docs.map(d=>{const [t,k]=sitDoc(d);return `<tr><td><b>${esc(d.nome)}</b><br><span class="mini">${esc(d.obs||'')}</span></td><td>${esc(d.grupo)}</td><td class="num">${dtBR(d.emissao)}</td><td class="num">${d.validade?dtBR(d.validade):'—'}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-ren="${d.id}">Renovar +90d</button> <button class="x" data-deld="${d.id}">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="vazio">Nenhum documento nesta empresa.</td></tr>'}</tbody></table>
+          <tbody>${docs.map(d=>{const [t,k]=sitDoc(d);return `<tr><td>${d.arquivo?`<a href="${esc(encodeURI(d.arquivo))}" target="_blank" rel="noopener" title="Abrir o PDF">📄</a> `:''}<b>${esc(d.nome)}</b><br><span class="mini">${esc(d.obs||'')}</span></td><td>${esc(d.grupo)}</td><td class="num">${dtBR(d.emissao)}</td><td class="num">${d.validade?dtBR(d.validade):'—'}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-ren="${d.id}">Renovar +90d</button> <button class="x" data-deld="${d.id}">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="vazio">Nenhum documento nesta empresa.</td></tr>'}</tbody></table>
         </div>
         <div>
           <div class="caixa"><h2>ALERTAS AUTOMÁTICOS</h2>
-            ${docs.filter(d=>sitDoc(d)[0]!=='Em dia').map(d=>{const [t]=sitDoc(d);return `<div class="alerta ${t==='Vencida'?'al-r':'al-a'}">${t==='Vencida'?'✕':'!'} ${esc(d.nome)} (${dtBR(d.validade)})</div>`;}).join('')||'<div class="alerta al-v">✓ 100% da documentação em dia!</div>'}
+            ${docs.filter(d=>sitDoc(d)[0]!=='Em dia').sort((a,b)=>['Irregular','Vencida','Vence em 15d','Atenção'].indexOf(sitDoc(a)[0])-['Irregular','Vencida','Vence em 15d','Atenção'].indexOf(sitDoc(b)[0])).map(d=>{const [t]=sitDoc(d), r=t==='Vencida'||t==='Irregular';return `<div class="alerta ${r?'al-r':'al-a'}">${r?'✕':'!'} ${esc(d.nome)}${d.validade?` (${dtBR(d.validade)})`:''}${d.alerta?`<br><span class="mini">${esc(d.alerta)}</span>`:''}</div>`;}).join('')||'<div class="alerta al-v">✓ 100% da documentação em dia!</div>'}
           </div>
           <div class="caixa"><h2>PRAZOS LEGAIS (LEI 14.133/2021)</h2>
             <div class="mini" style="line-height:1.8">• <b>Esclarecimento / Impugnação:</b> até 3 dias úteis antes da abertura (Art. 164).<br>• <b>Intenção de recurso:</b> imediata após declaração do vencedor.<br>• <b>Razões do recurso:</b> 3 dias úteis (Art. 165).</div>
@@ -703,6 +714,13 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         </div>
       </div>`;
     $$('[data-demp]', root).forEach(b => b.onclick = () => { UI.docEmp = b.dataset.demp; renderDocumentos(); });
+    $$('[data-peca]', root).forEach(b => b.onclick = () => {   // 20/12: peças do dossiê no layout do Exequibilidade
+      const Mo = window.IMP_MODELOS, D = window.__IMP_DOCS, perfil = emp.perfil || Mo.PERFIL_GM, base = { perfil, pastas: D.pastas, dataRef: hojeISO() };
+      const dd = docs.filter(d => d.codigo).sort((a, b) => a.codigo.localeCompare(b.codigo));
+      const html = b.dataset.peca === 'indices' ? Mo.declaracaoIndices({ ...D.indices, perfil })
+        : Mo.relacaoDocumentos({ ...base, docs: dd, interna: b.dataset.peca === 'revisao', pastasIncluir: ['01', '02', '03', '04'], excluir: ['03.03', '03.04', '03.05', '03.06'] });   // históricos e declaração superada
+      Mo.abrir(html);
+    });
     $('#f-ndoc', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.documentos.unshift({id:uid('d'),emp:UI.docEmp,...d}); saveState(); toast('Documento adicionado.'); renderDocumentos(); };
     $$('[data-ren]', root).forEach(b => b.onclick = () => { const d=STATE.documentos.find(x=>x.id===b.dataset.ren); if(d){d.emissao=hojeISO();d.validade=addDias(90);saveState();toast('Renovado por +90 dias!');renderDocumentos();} });
     $$('[data-deld]', root).forEach(b => b.onclick = () => { STATE.documentos=STATE.documentos.filter(x=>x.id!==b.dataset.deld); saveState(); renderDocumentos(); });

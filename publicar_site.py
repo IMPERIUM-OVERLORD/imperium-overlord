@@ -15,7 +15,9 @@ PUB = Path.home() / '.cache' / 'imperium-publicacao'
 REPO = 'IMPERIUM-OVERLORD/imperium-overlord'
 SITE = 'https://imperium-overlord.github.io/imperium-overlord/'
 EXCLUIR = ['.git', 'README.md', '.nojekyll', '*.bak*', '__pycache__', '_fonte-aistudio/imperium-v2-PARCIAL.html',
-           '_aistudio/', 'testes/prints/', 'testes/ruim-*.json', 'testes/leads.csv']
+           '_aistudio/', 'testes/prints/', 'testes/ruim-*.json', 'testes/leads.csv',
+           # 20/12: dossiê de habilitação da GM (certidões, CNH, balanços) = só local; o site recebe imperium-docs.js vazio
+           'documentos-gm/', 'documentos_gm.py', 'imperium-docs.js']
 TEXTO = {'.js', '.html', '.json', '.css', '.py', '.md', '.txt', '.csv', '.yaml', '.yml'}
 FICT = {'repCpf': '123.456.789-09', 'repRg': '0000000', 'agencia': '0000', 'conta': '000.000.000-0', 'operacao': '0000',
         'oab': '00000', 'repEnd': 'Rua Exemplo, 100, Centro, Belém/PA, CEP 66000-000'}
@@ -52,6 +54,7 @@ def main():
     sh('git', '-C', str(PUB), 'fetch', '-q', 'origin')   # pasta só do publicador: parte sempre do que está no GitHub
     sh('git', '-C', str(PUB), 'reset', '-q', '--hard', 'origin/main')
     sh('rsync', '-a', '--delete', *[f'--exclude={e}' for e in EXCLUIR], f'{SRC}/', f'{PUB}/')
+    (PUB / 'imperium-docs.js').write_text('/* dossiê de habilitação: só na cópia local do IMPERIUM */\nwindow.__IMP_DOCS = null;\n', encoding='utf-8')
     regras = trocas(r)
     for p in PUB.rglob('*'):
         if '.git' in p.parts or not p.is_file() or p.suffix.lower() not in TEXTO:
@@ -67,6 +70,8 @@ def main():
              and any(a.encode() in p.read_bytes() for a in alvos)]
     if sobra:
         sys.exit(f'PARADO: dado pessoal real ainda em {sobra}. Nada foi publicado.')
+    if (PUB / 'documentos-gm').exists() or 'window.__IMP_DOCS = null;' not in (PUB / 'imperium-docs.js').read_text(encoding='utf-8'):
+        sys.exit('PARADO: o dossiê de habilitação da GM ia para o site público. Nada foi publicado.')
     if '--seco' in sys.argv:
         return print(sh('git', '-C', str(PUB), 'diff', '--stat'))
     msg = sys.argv[sys.argv.index('-m') + 1] if '-m' in sys.argv else 'Atualiza o IMPERIUM'

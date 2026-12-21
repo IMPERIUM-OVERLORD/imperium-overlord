@@ -316,6 +316,7 @@
       const nome = backup('antes-zerar');
       const s = salvo() || {};
       const z = { semExemplos: true, dadosReais: 1 };
+      if (s.docsGerado) z.docsGerado = s.docsGerado;   // 20/12: zerou = o dossiê da GM não volta sozinho (só quando for gerado de novo)
       ['config', 'frentes', 'empresas'].forEach(k => { if (s[k] != null) z[k] = s[k]; });   // não salvos = os de fábrica do motor
       Object.keys(LISTAS).forEach(k => { z[k] = []; });
       z.prospeccao = Object.assign({}, s.prospeccao || {}, { leads: [] });
