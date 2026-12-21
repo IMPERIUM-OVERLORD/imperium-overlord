@@ -79,13 +79,17 @@ def main():
         git('add', '-A')
         if not sh('git', '-C', str(PUB), 'status', '--porcelain').strip():
             return print('Nada mudou: site já está igual.')
-        git('commit', '-q', '-m', msg); git('push', '-q')
+        git('commit', '-q', '-m', msg); git('push', '-q', 'origin', 'main')
     print('Enviado:', sh('git', '-C', str(PUB), 'log', '--oneline', '-1').strip(), '| aguardando o GitHub Pages...')
-    marca = (PUB / 'imperium-modelos.js').read_text(encoding='utf-8')[-200:]
-    for _ in range(40):
+    # no ar = o GitHub Pages terminou o build DESTE commit e o site serve o fictício, não o real
+    head = sh('git', '-C', str(PUB), 'rev-parse', 'HEAD').strip()
+    for _ in range(60):
         try:
-            if marca in urllib.request.urlopen(f'{SITE}imperium-modelos.js?nc={time.time()}', timeout=20).read().decode():
-                return print('NO AR:', SITE)
+            b = sh('gh', 'api', f'repos/{REPO}/pages/builds/latest', '--jq', '.status + " " + .commit').split()
+            if b == ['built', head]:
+                js = urllib.request.urlopen(f'{SITE}imperium-modelos.js?nc={time.time()}', timeout=20).read().decode()
+                if FICT['repCpf'] in js and r['repCpf'] not in js:
+                    return print('NO AR:', SITE)
         except Exception:
             pass
         time.sleep(10)
