@@ -584,7 +584,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Margem planejada média</small><b style="color:var(--teal)">${medM}%</b></div>
       </div>
       <div class="g12">
-        <div class="caixa"><h2>PROPOSTAS</h2>${props.map(p=>{const c=calcPrecoProposta(p);return `<div class="prop ${p.id===UI.propSelId?'on':''}" data-sel-pr="${p.id}"><div class="org">${esc(p.orgao)} · Emp.${p.empresaId}</div><div class="obj">${esc(p.titulo)}</div><div class="pe"><span class="tag t-cy">${esc(p.etapa)}</span><span class="num">${brl(c.precoTotal)}</span></div></div>`;}).join('')}</div>
+        <div class="caixa"><h2>PROPOSTAS</h2>${props.map(p=>{const c=calcPrecoProposta(p);return `<div class="prop ${p.id===UI.propSelId?'on':''}" data-sel-pr="${p.id}"><div class="org">${esc(p.orgao)} · Emp.${p.empresaId}</div><div class="obj">${esc(p.titulo)}</div><div class="pe"><span class="tag t-cy">${esc(p.etapa)}</span><span class="num">${brl(+p.valorArrematado||c.precoTotal)}</span></div></div>`;}).join('')}</div>
         ${detHtml}
       </div>`;
 

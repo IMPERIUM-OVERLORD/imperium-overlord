@@ -35,7 +35,11 @@ AJUSTES = {
                 ('src="${REAL[k]}"', 'src="${__impURL(REAL[k])}"')],
     'imperium-refino.js': [('/\\/pg-[a-z]+\\.html/.test(location.pathname)', '(window.__IMP_PG === 1 || /\\/pg-[a-z]+\\.html/.test(location.pathname))'),
                            ('src="${PAGINAS[k]}"', 'src="${__impURL(PAGINAS[k])}"')],
+    # 20/12: o painel 📚 Mestre carrega o saber sob demanda; no pacote ele vem da casca (guardado 1 vez só)
+    'imperium-mestre.js': [("if (window.IMP_SABER) return ok(window.IMP_SABER);",
+                            "if (!window.IMP_SABER && parent.__impArq) (0, eval)(parent.__impArq('imperium-saber.js')); if (window.IMP_SABER) return ok(window.IMP_SABER);")],
 }
+SEMPRE_COMUM = {'imperium-saber.js'}  # 385 KB: o mapa e as abas usam o mesmo, então vai 1 vez no pacote
 
 
 COMUM = {}  # arquivos que as 10 abas repetem: guardados 1 vez, colados na página quando ela abre
@@ -54,7 +58,7 @@ def embutir(html, nome, comum=False):
         cod = ler(arq)
         for v, n in AJUSTES.get(arq, []):
             cod = trocar(cod, v, n, arq)
-        if comum:
+        if comum or arq in SEMPRE_COMUM:
             COMUM[arq] = cod
             return f'<script{attrs}>/*@IMP:{arq}*/</script>'
         return f'<script{attrs}>/* {arq} */\n{js_seguro(cod)}\n</script>'
@@ -87,6 +91,7 @@ ponte = ('<script>/* páginas das abas embutidas: cada uma vira blob: na 1ª vez
          f'const __IMP_PAGINAS = {js_seguro(json.dumps(paginas, ensure_ascii=False))};\n'
          f'const __IMP_ARQ = {js_seguro(json.dumps(COMUM, ensure_ascii=False))};\n'
          'const __IMP_BLOB = {};\n'
+         'function __impArq(a) { return __IMP_ARQ[a]; }\n'
          'function __impURL(n) { n = String(n).split(/[?#]/)[0];\n'
          '  if (!__IMP_PAGINAS[n]) return n;\n'
          "  return __IMP_BLOB[n] || (__IMP_BLOB[n] = URL.createObjectURL(new Blob([__IMP_PAGINAS[n].replace(/\\/\\*@IMP:([^*]+)\\*\\//g, (m, a) => '/* ' + a + ' */\\n' + __IMP_ARQ[a])], { type: 'text/html' }))); }\n"
