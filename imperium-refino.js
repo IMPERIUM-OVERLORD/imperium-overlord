@@ -307,7 +307,7 @@
       // listas que não vieram no arquivo e nunca foram salvas viriam com os exemplos do motor: entram vazias
       const antes = salvo() || {};
       Object.keys(LISTAS).forEach(k => { if (!(k in r.dados) && !Array.isArray(antes[k])) s[k] = []; });
-      s.semExemplos = true;
+      s.semExemplos = true; s.dadosReais = 1;
       gravar(s);
       avisoDepois(`Importado: ${r.resumo}. Backup salvo: ${nome}`);
     };
@@ -315,7 +315,7 @@
       if (!await confirmar('Começar do zero', '<p>Tira <b>todos os exemplos e dados operacionais</b> (editais, fornecedores, cotações, propostas, documentos, comercial, contratos, faturas e leads da Prospecção) e deixa as abas prontas para os seus dados.</p><p>Ficam <b>intactas</b> as Regras do Arquiteto, as frentes e as empresas. Antes, um backup completo é baixado.</p>', { txt: 'Zerar e começar', perigo: true })) return;
       const nome = backup('antes-zerar');
       const s = salvo() || {};
-      const z = { semExemplos: true };
+      const z = { semExemplos: true, dadosReais: 1 };
       ['config', 'frentes', 'empresas'].forEach(k => { if (s[k] != null) z[k] = s[k]; });   // não salvos = os de fábrica do motor
       Object.keys(LISTAS).forEach(k => { z[k] = []; });
       z.prospeccao = Object.assign({}, s.prospeccao || {}, { leads: [] });

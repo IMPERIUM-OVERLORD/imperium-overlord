@@ -11,8 +11,10 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const brl = v => Number(v || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   const mi = v => v >= 1e6 ? 'R$ ' + (v / 1e6).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mi' : brl(v);
-  const hoje = () => new Date().toISOString().slice(0, 10);
-  const addDias = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // data LOCAL (Brasil): toISOString() é UTC e virava o dia às 21h (20/12/2026)
+  const diaLocal = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const hoje = () => diaLocal(Date.now());
+  const addDias = n => diaLocal(Date.now() + n * 864e5);
   const dtBR = d => d ? String(d).slice(0, 10).split('-').reverse().join('/') : '—';
   const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const uid = () => 'ld_' + Math.random().toString(36).slice(2, 8);

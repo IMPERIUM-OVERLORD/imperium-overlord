@@ -1,6 +1,4 @@
 window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "processo": "187/2026", "orgao": "Prefeitura Municipal de Remanso / BA · Fundo Municipal de Educação", "cnpjOrgao": "31.058.259/0001-17", "portal": "www.portaldecompraspublicas.com.br", "modalidade": "Pregão Eletrônico SRP", "criterio": "Menor Preço por Lote", "disputa": "Aberto e Fechado (intervalo R$ 100,00)", "abertura": "2026-12-10", "objeto": "Confecção de mochilas, estojos, cadernos e agendas escolares personalizados para distribuição gratuita aos alunos da rede municipal de ensino de Remanso/BA.", "valorTotalGlobal": 1465692.74, "validadeDias": 60, "prazoEntregaDias": 25, "prazoReadequadaHoras": 2, "prazoAmostrasDiasUteis": 5, "gatilhoInexequibilidadePct": 75, "decretoInexequibilidade": "Decreto Municipal nº 2970/2023 (item 10.3.1)", "srp": true, "meEpp": true}, "empresaModelo": {"razaoSocial": "G M ESTUMANO COMERCIO LTDA", "cnpj": "41.452.284/0001-34", "ie": "15.754.374-9", "endereco": "Rua Avertano Rocha, nº 192, Campina, Belém/PA, CEP 66.023-120", "email": "licitacoesle2021@gmail.com", "telefone": "(91) 98027-3820 / (91) 98567-0302", "representante": "Glaucia Estumano de Almeida", "rg": "0000000", "cpf": "123.456.789-09", "cargo": "Sócia Proprietária (OAB/PA 00000)", "banco": "Caixa Econômica Federal", "agencia": "0000", "conta": "000.000.000-0 (Op. 0000)"}, "validacaoLayout": [{"campo": "Identificação da Proponente e CNPJ", "status": "COMPATIVEL", "obs": "CNPJ 41.452.284/0001-34 e dados da representante presentes. Corrigir OCR no corpo: IE '15.754.374-S' -> '15.754.374-9', endereço 'nº 1S2' -> 'Nº 192' e padronizar e-mail único (licitacoesle2021@gmail.com)."}, {"campo": "Referência ao Pregão e Objeto", "status": "AJUSTAR", "obs": "Pregão 071/2026 e Proc. 187/2026 corretos, porém o preâmbulo menciona 'execução dos serviços'; ajustar para 'fornecimento/confecção de bens' conforme Edital."}, {"campo": "Tabela de Itens (Lote/Item/Modelo/Marca/Qtd/Unid/Unit/Total)", "status": "COMPATIVEL", "obs": "Colunas completas e compatíveis com o Anexo II. Para Lotes 01, 03 e 04, replicar a mesma estrutura com as quantidades e marcas/modelos."}, {"campo": "Prazo de Entrega (Declaração nº 5)", "status": "INCOMPATIVEL", "obs": "CRÍTICO: Proposta GM declara '30 dias corridos', mas o TR (itens 3.2 e 6.4.2) exige no máximo 25 dias corridos. Corrigir antes do envio!"}, {"campo": "Exequibilidade (<75% · Decreto Municipal 2970/2023)", "status": "ALERTA", "obs": "Lote 02 ofertado por R$ 132.999,88 (56,86% do estimado R$ 233.918,88). Abaixo do piso de 75% (R$ 175.439,16): manter Planilha pág. 56 + NFs/cotações prontas para diligência de 2h."}, {"campo": "Validade da Proposta e Dados Bancários", "status": "COMPATIVEL", "obs": "Validade de 60 dias e CEF Ag 0000 CC 000.000.000-0 Op. 0000 presentes. Corrigir grafia 'CAIXA ECONOMECA' -> 'Caixa Econômica Federal'."}, {"campo": "Declarações e Reserva de Cargos (Declaração nº 12)", "status": "AJUSTAR", "obs": "Declaração 12 cita Constituição do Pará; adequar também à Lei Federal nº 14.133/2021 (Anexo III) para Remanso/BA."}, {"campo": "Assinatura Digital e PDF Pesquisável", "status": "COMPATIVEL", "obs": "Assinatura ICP-Brasil válida (Lei 14.063/2020, item 6.12). Incluir campo explícito 'Cargo' conforme Anexo II e exportar em PDF pesquisável (Res. TCM/BA 1.383/2019)."}], "lotes": [{"lote": "01", "tipo": "Ampla Participação", "estimado": 702176.28}, {"lote": "02", "tipo": "Cota Reservada MEI/ME/EPP", "estimado": 233918.88}, {"lote": "03", "tipo": "Ampla Participação", "estimado": 397234.9}, {"lote": "04", "tipo": "Cota Reservada MEI/ME/EPP", "estimado": 132362.68}], "itens": [{"lote": "01", "item": "01", "nome": "Mochila com rodas", "unidade": "Und", "qtd": 2264, "qtdMin": 1132, "valorEstimadoUnit": 127.83, "valorPropUnit": 127.83, "custoUnit": 64.0, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 Pantone 17-5102 TPG >=600g/m² (ABNT NBR 10591:2008) + PVC, 400x290x135mm, 4 compartimentos + 2 bolsos laterais spacer 150g/m², zíper 08, carrinho alumínio 400mm. Exige amostra + laudo ABNT/ASTM."}, {"lote": "01", "item": "02", "nome": "Mochila Escolar", "unidade": "Und", "qtd": 3121, "qtdMin": 1561, "valorEstimadoUnit": 89.31, "valorPropUnit": 89.31, "custoUnit": 39.5, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 Pantone 17-5102 TPG >=600g/m² + PVC, 460x300x140mm, 4 compartimentos + 2 bolsos laterais spacer 150g/m², zíper 08, alças S almofadadas. Exige amostra + laudo ABNT/ASTM."}, {"lote": "01", "item": "03", "nome": "Estojo Escolar", "unidade": "Und", "qtd": 5385, "qtdMin": 2693, "valorEstimadoUnit": 24.89, "valorPropUnit": 24.89, "custoUnit": 8.6, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 Pantone 17-5102 TPG >=600g/m² + PVC, 7,5x21x7,5cm, zíper nº 06, layout personalizado frontal. Exige amostra + laudo ABNT NBR 10591:2008 / ASTM D1424."}, {"lote": "02", "item": "01", "nome": "Mochila com rodas (Cota ME/EPP)", "unidade": "Und", "qtd": 754, "qtdMin": 377, "valorEstimadoUnit": 127.83, "valorPropUnit": 81.54, "custoUnit": 64.0, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 >=600g/m² + PVC, carrinho alumínio, zíper 08, tela spacer, forro 50g/m². Ofertado GM: R$ 81,54 (63,79% do estimado). Exige amostra + laudo."}, {"lote": "02", "item": "02", "nome": "Mochila Escolar (Cota ME/EPP)", "unidade": "Und", "qtd": 1040, "qtdMin": 520, "valorEstimadoUnit": 89.31, "valorPropUnit": 50.0, "custoUnit": 39.5, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 >=600g/m² + PVC, 460x300x140mm, spacer 150g/m², forro 50g/m². Ofertado GM: R$ 50,00 (55,98% do estimado). Exige amostra + laudo."}, {"lote": "02", "item": "03", "nome": "Estojo Escolar (Cota ME/EPP)", "unidade": "Und", "qtd": 1794, "qtdMin": 897, "valorEstimadoUnit": 24.89, "valorPropUnit": 10.88, "custoUnit": 8.6, "marca": "PRÓPRIA", "modelo": "PRÓPRIO", "spec": "Poliéster 1200 >=600g/m² + PVC, 7,5x21x7,5cm, zíper nº 06. Ofertado GM: R$ 10,88 (43,71% do estimado — atenção máxima diligência!). Exige amostra + laudo."}, {"lote": "03", "item": "01", "nome": "Caderno de Desenho com Espiral", "unidade": "Und", "qtd": 5967, "qtdMin": 2984, "valorEstimadoUnit": 11.43, "valorPropUnit": 11.43, "custoUnit": 6.5, "marca": "", "modelo": "", "spec": "Espiral fio grosso, 80 fls offset 75g/m² lisas, 29,5x20cm fechado, capa/contracapa duplex 250g 4 cores CMYK personalizada."}, {"lote": "03", "item": "02", "nome": "Caderno Universitário 200 fls – 10 Mat", "unidade": "Und", "qtd": 2687, "qtdMin": 1344, "valorEstimadoUnit": 21.35, "valorPropUnit": 21.35, "custoUnit": 12.2, "marca": "", "modelo": "", "spec": "200 fls úteis offset >=56g/m², capa dura papelão >=750g/m² + couchê 115g/m² 4x0, guarda 100g/m², coil lock 1,20mm, NBR 15733."}, {"lote": "03", "item": "03", "nome": "Caderno Universitário 240 fls – 12 Mat", "unidade": "Und", "qtd": 3734, "qtdMin": 1867, "valorEstimadoUnit": 24.45, "valorPropUnit": 24.45, "custoUnit": 14.0, "marca": "", "modelo": "", "spec": "240 fls úteis offset >=56g/m², capa dura papelão >=750g/m² + couchê 115g/m², guarda 120g/m², coil lock 1,20mm, NBR 15733."}, {"lote": "03", "item": "04", "nome": "Caderno Brochurão com 96 fls", "unidade": "Und", "qtd": 5010, "qtdMin": 2505, "valorEstimadoUnit": 16.6, "valorPropUnit": 16.6, "custoUnit": 9.4, "marca": "", "modelo": "", "spec": "Costurado 96 fls offset >=56g/m², capa dura papelão >=750g/m² + couchê 115g/m² + UV/plastificação, guarda 120g/m², NBR 15733, FSC ou CERFLOR obrigatório."}, {"lote": "03", "item": "05", "nome": "Agenda Escolar", "unidade": "Und", "qtd": 3518, "qtdMin": 1759, "valorEstimadoUnit": 27.63, "valorPropUnit": 27.63, "custoUnit": 15.8, "marca": "", "modelo": "", "spec": "Diária 21x15cm, capa dura couchê 150g CMYK + laminação brilho, 200 págs offset 63g, 12 divisórias couchê 115g, espiral transparente + elástico."}, {"lote": "04", "item": "01", "nome": "Caderno de Desenho com Espiral (Cota ME/EPP)", "unidade": "Und", "qtd": 1989, "qtdMin": 995, "valorEstimadoUnit": 11.43, "valorPropUnit": 11.43, "custoUnit": 6.5, "marca": "", "modelo": "", "spec": "Mesmas especificações do Lote 03 Item 01 (cota exclusiva MEI/ME/EPP)."}, {"lote": "04", "item": "02", "nome": "Caderno Universitário 200 fls – 10 Mat (Cota ME/EPP)", "unidade": "Und", "qtd": 895, "qtdMin": 448, "valorEstimadoUnit": 21.35, "valorPropUnit": 21.35, "custoUnit": 12.2, "marca": "", "modelo": "", "spec": "Mesmas especificações do Lote 03 Item 02 (cota exclusiva MEI/ME/EPP)."}, {"lote": "04", "item": "03", "nome": "Caderno Universitário 240 fls – 12 Mat (Cota ME/EPP)", "unidade": "Und", "qtd": 1244, "qtdMin": 622, "valorEstimadoUnit": 24.45, "valorPropUnit": 24.45, "custoUnit": 14.0, "marca": "", "modelo": "", "spec": "Mesmas especificações do Lote 03 Item 03 (cota exclusiva MEI/ME/EPP)."}, {"lote": "04", "item": "04", "nome": "Caderno Brochurão com 96 fls (Cota ME/EPP)", "unidade": "Und", "qtd": 1670, "qtdMin": 835, "valorEstimadoUnit": 16.6, "valorPropUnit": 16.6, "custoUnit": 9.4, "marca": "", "modelo": "", "spec": "Mesmas especificações do Lote 03 Item 04 + FSC/CERFLOR (cota exclusiva MEI/ME/EPP)."}, {"lote": "04", "item": "05", "nome": "Agenda Escolar (Cota ME/EPP)", "unidade": "Und", "qtd": 1172, "qtdMin": 586, "valorEstimadoUnit": 27.63, "valorPropUnit": 27.63, "custoUnit": 15.8, "marca": "", "modelo": "", "spec": "Mesmas especificações do Lote 03 Item 05 (cota exclusiva MEI/ME/EPP)."}], "docExigencias": [{"grupo": "Jurídica", "nome": "Contrato Social Consolidado / Registro Comercial / CCMEI", "clausula": "Item 7.1 TR", "assinalado": true, "matchAny": ["contrato social", "ccmei", "registro comercial"]}, {"grupo": "Jurídica", "nome": "RG/CPF ou Procuração do Representante Legal", "clausula": "Item 6.9 / 7.1 TR", "assinalado": true, "matchAny": ["rg/cpf", "procuracao", "representante legal", "identidade"]}, {"grupo": "Fiscal", "nome": "Cartão CNPJ Ativo", "clausula": "Item 7.2, I TR", "assinalado": true, "matchAny": ["cartao cnpj", "cadastro nacional da pessoa juridica"]}, {"grupo": "Fiscal", "nome": "Inscrição Estadual e/ou Municipal", "clausula": "Item 7.2, II TR", "assinalado": true, "matchAny": ["inscricao estadual", "inscricao municipal"]}, {"grupo": "Fiscal", "nome": "CND Federal (Receita/PGFN Unificada)", "clausula": "Item 7.2, III TR", "assinalado": true, "matchAny": ["cnd federal", "pgfn", "receita/pgfn"]}, {"grupo": "Fiscal", "nome": "CND Estadual (sede da licitante)", "clausula": "Item 7.2, IV TR", "assinalado": true, "matchAny": ["cnd estadual", "fazenda estadual"]}, {"grupo": "Fiscal", "nome": "CND Municipal (sede da licitante)", "clausula": "Item 7.2, IV TR", "assinalado": true, "matchAny": ["cnd municipal", "certidao municipal"]}, {"grupo": "Fiscal", "nome": "Certidão FGTS (CRF - Caixa)", "clausula": "Item 7.2, V TR", "assinalado": true, "matchAny": ["fgts", "crf"]}, {"grupo": "Trabalhista", "nome": "Certidão Negativa Débitos Trabalhistas (CNDT)", "clausula": "Item 7.2, VI TR", "assinalado": true, "matchAny": ["cndt", "trabalhista"]}, {"grupo": "Econômica", "nome": "Certidão Negativa de Falência / Recuperação Judicial", "clausula": "Item 7.3, I TR", "assinalado": true, "matchAny": ["falencia", "recuperacao judicial"]}, {"grupo": "Econômica", "nome": "Balanço Patrimonial + DRE (2 últimos exercícios - inclusive ME/EPP!)", "clausula": "Item 7.3, II e II.3 TR", "assinalado": true, "matchAny": ["balanco patrimonial", "ecd", "sped"]}, {"grupo": "Econômica", "nome": "Índices Contábeis assinados por Contador (LG, SG, LC > 1,00 ou PL 5%)", "clausula": "Item 7.3, II.5 TR / Anexo V", "assinalado": true, "matchAny": ["indices contabeis", "liquidez", "ilc"]}, {"grupo": "Técnica", "nome": "Atestado(s) de Capacidade Técnica (mín. 01 equivalente)", "clausula": "Item 6.7.2 / 7.4.1 TR", "assinalado": true, "matchAny": ["atestado"]}, {"grupo": "Técnica", "nome": "Amostras Físicas + Laudos Laboratoriais ABNT/ASTM (5 dias úteis pós-convocação)", "clausula": "Item 12 Edital / 3.7 TR", "assinalado": true, "matchAny": ["laudo", "amostra", "abnt"]}, {"grupo": "Cadastros", "nome": "Declarações Unificadas (Anexo III)", "clausula": "Item 11.14.1 Edital", "assinalado": true, "matchAny": ["declaracoes unificadas", "anexo iii"]}, {"grupo": "Cadastros", "nome": "Declaração ME/EPP (Anexo IV) + Certidão Simplificada Junta Comercial", "clausula": "Item 11.14.2, a e b Edital", "assinalado": true, "matchAny": ["junta comercial", "simplificada", "anexo iv"]}, {"grupo": "Cadastros", "nome": "Formato PDF Pesquisável + Assinatura Digital ICP-Brasil (sem assinatura escaneada)", "clausula": "Item 6.12 / 11.12, I (TCM/BA 1.383/19)", "assinalado": true, "matchAny": ["pdf pesquisavel", "icp-brasil", "certificado digital"]}]};
-window.__IMP_ED_071 = {"id": "ed_remanso_071", "orgao": "Prefeitura de Remanso / BA (FME)", "objeto": "PE SRP 071/2026 · Mochilas, estojos, cadernos e agendas escolares (4 Lotes)", "modalidade": "Pregão Eletrônico", "srp": true, "meEpp": true, "valor": 1465692.74, "abertura": "2026-12-10", "fase": "analise", "decisao": "VAI", "motivo": "Lote 02 já cotado pela GM Remanso (R$ 132.999,88). Corrigir prazo 30d->25d e preparar planilha de exequibilidade (<75% Dec. 2970/2023).", "scores": {"obj": 28, "hab": 20, "log": 15, "fin": 12, "comp": 10}, "checklist": [{"txt": "Lotes 02 e 04 exclusivos MEI/ME/EPP", "st": "ok"}, {"txt": "Assinatura digital ICP-Brasil + PDF pesquisável (TCM/BA 1.383/19)", "st": "ok"}, {"txt": "Balanço 2 últimos exercícios obrigatório mesmo ME/EPP (LG/SG/LC > 1)", "st": "at"}, {"txt": "Amostras + Laudos ABNT NBR 10591 / ASTM D1424 em 5 dias úteis", "st": "at"}, {"txt": "Corrigir prazo de entrega na Proposta GM: 30d -> 25d corridos", "st": "no"}, {"txt": "Preparar Planilha de Composição de Custos (pág. 56) para Lote 02 (56,86% < 75%)", "st": "at"}], "riscos": [{"txt": "Proposta GM está com 30 dias na Declaração 5; Edital TR 3.2 exige máximo 25 dias corridos.", "nivel": "alto"}, {"txt": "Lote 02 em 56,86% do estimado (<75% Dec. 2970/2023): pregoeiro pode exigir exequibilidade em 2h.", "nivel": "alto"}, {"txt": "Exige amostras físicas + laudos laboratoriais em Remanso/BA no prazo de 5 dias úteis.", "nivel": "medio"}], "docExigencias": [{"grupo": "Jurídica", "nome": "Contrato Social Consolidado / Registro Comercial / CCMEI", "clausula": "Item 7.1 TR", "assinalado": true, "matchAny": ["contrato social", "ccmei", "registro comercial"]}, {"grupo": "Jurídica", "nome": "RG/CPF ou Procuração do Representante Legal", "clausula": "Item 6.9 / 7.1 TR", "assinalado": true, "matchAny": ["rg/cpf", "procuracao", "representante legal", "identidade"]}, {"grupo": "Fiscal", "nome": "Cartão CNPJ Ativo", "clausula": "Item 7.2, I TR", "assinalado": true, "matchAny": ["cartao cnpj", "cadastro nacional da pessoa juridica"]}, {"grupo": "Fiscal", "nome": "Inscrição Estadual e/ou Municipal", "clausula": "Item 7.2, II TR", "assinalado": true, "matchAny": ["inscricao estadual", "inscricao municipal"]}, {"grupo": "Fiscal", "nome": "CND Federal (Receita/PGFN Unificada)", "clausula": "Item 7.2, III TR", "assinalado": true, "matchAny": ["cnd federal", "pgfn", "receita/pgfn"]}, {"grupo": "Fiscal", "nome": "CND Estadual (sede da licitante)", "clausula": "Item 7.2, IV TR", "assinalado": true, "matchAny": ["cnd estadual", "fazenda estadual"]}, {"grupo": "Fiscal", "nome": "CND Municipal (sede da licitante)", "clausula": "Item 7.2, IV TR", "assinalado": true, "matchAny": ["cnd municipal", "certidao municipal"]}, {"grupo": "Fiscal", "nome": "Certidão FGTS (CRF - Caixa)", "clausula": "Item 7.2, V TR", "assinalado": true, "matchAny": ["fgts", "crf"]}, {"grupo": "Trabalhista", "nome": "Certidão Negativa Débitos Trabalhistas (CNDT)", "clausula": "Item 7.2, VI TR", "assinalado": true, "matchAny": ["cndt", "trabalhista"]}, {"grupo": "Econômica", "nome": "Certidão Negativa de Falência / Recuperação Judicial", "clausula": "Item 7.3, I TR", "assinalado": true, "matchAny": ["falencia", "recuperacao judicial"]}, {"grupo": "Econômica", "nome": "Balanço Patrimonial + DRE (2 últimos exercícios - inclusive ME/EPP!)", "clausula": "Item 7.3, II e II.3 TR", "assinalado": true, "matchAny": ["balanco patrimonial", "ecd", "sped"]}, {"grupo": "Econômica", "nome": "Índices Contábeis assinados por Contador (LG, SG, LC > 1,00 ou PL 5%)", "clausula": "Item 7.3, II.5 TR / Anexo V", "assinalado": true, "matchAny": ["indices contabeis", "liquidez", "ilc"]}, {"grupo": "Técnica", "nome": "Atestado(s) de Capacidade Técnica (mín. 01 equivalente)", "clausula": "Item 6.7.2 / 7.4.1 TR", "assinalado": true, "matchAny": ["atestado"]}, {"grupo": "Técnica", "nome": "Amostras Físicas + Laudos Laboratoriais ABNT/ASTM (5 dias úteis pós-convocação)", "clausula": "Item 12 Edital / 3.7 TR", "assinalado": true, "matchAny": ["laudo", "amostra", "abnt"]}, {"grupo": "Cadastros", "nome": "Declarações Unificadas (Anexo III)", "clausula": "Item 11.14.1 Edital", "assinalado": true, "matchAny": ["declaracoes unificadas", "anexo iii"]}, {"grupo": "Cadastros", "nome": "Declaração ME/EPP (Anexo IV) + Certidão Simplificada Junta Comercial", "clausula": "Item 11.14.2, a e b Edital", "assinalado": true, "matchAny": ["junta comercial", "simplificada", "anexo iv"]}, {"grupo": "Cadastros", "nome": "Formato PDF Pesquisável + Assinatura Digital ICP-Brasil (sem assinatura escaneada)", "clausula": "Item 6.12 / 11.12, I (TCM/BA 1.383/19)", "assinalado": true, "matchAny": ["pdf pesquisavel", "icp-brasil", "certificado digital"]}]};
-window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "titulo": "PE 071/2026 · Lote 02 Mochilas e Estojos (GM Remanso)", "orgao": "Prefeitura de Remanso / BA", "empresaId": "1", "etapa": "Revisão", "estimadoOrgao": 233918.88, "prazoPagDias": 30, "margemPlanejada": 14, "itens": [{"nome": "Mochila com rodas", "qtd": 754, "custoUnit": 64.0}, {"nome": "Mochila Escolar", "qtd": 1040, "custoUnit": 39.5}, {"nome": "Estojo Escolar", "qtd": 1794, "custoUnit": 8.6}], "docs": [{"nome": "Proposta Readequada corrigida (25d)", "ok": false}, {"nome": "Planilha Exequibilidade (pág. 56)", "ok": false}, {"nome": "Declarações Anexo III e IV", "ok": true}, {"nome": "Balanço 2 exercícios + índices", "ok": false}, {"nome": "Atestado capacidade técnica", "ok": true}, {"nome": "Laudos ABNT NBR 10591 / ASTM D1424", "ok": false}]};
 /* 19/12/2026: motor das abas do IMPERIUM, vindo do v2 do AI Studio (integrar_v2.py).
    Estado único no localStorage 'imperium.v2.state', compartilhado por todas as abas. */
 
@@ -11,8 +9,10 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const brl = v => (isNaN(v) || v == null) ? '—' : Number(v).toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
   const dtBR = d => d ? d.split('-').reverse().join('/') : '—';
-  const hojeISO = () => new Date().toISOString().slice(0, 10);
-  const addDias = n => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10);
+  // data LOCAL (Brasil): toISOString() é UTC e virava o dia às 21h (20/12/2026)
+  const diaLocal = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  const hojeISO = () => diaLocal(Date.now());
+  const addDias = n => diaLocal(Date.now() + n * 864e5);
   const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 8);
   const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -30,10 +30,9 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
   function defaultState() {
     return {
       config: { margemMinima: 12, corteAderencia: 70, despesasAdm: 5, custoCapitalMes: 1.5, aliq1: 6.0, aliq2: 11.33, aliq3: 14.5, metaMensal: 800000 },
+      semExemplos: true, dadosReais: 1,   // 20/12: dados reais (imperium-real.js), sem exemplos de fábrica
       empresas: [
-        { id:'1', nome:'G M ESTUMANO COMERCIO LTDA', cnpj:'41.452.284/0001-34', regime:'Simples Nacional', enq:'EPP', teto:4800000, fatAnual:2150000 },
-        { id:'2', nome:'Empresa 2', cnpj:'22.333.444/0001-02', regime:'Lucro Presumido', enq:'ME', teto:4800000, fatAnual:1420000 },
-        { id:'3', nome:'Empresa 3', cnpj:'33.444.555/0001-03', regime:'Lucro Real', enq:'Normal', teto:null, fatAnual:5900000 }
+        { id:'1', nome:'G M ESTUMANO COMERCIO LTDA', cnpj:'41.452.284/0001-34', regime:'Simples Nacional', enq:'EPP', teto:4800000, fatAnual:null }
       ],
       frentes: [
         { n:1, nome:'Oportunidades', aba:'search', agente:'Agente Radar', etapas:['A','A','A','A','A','S'] },
@@ -44,72 +43,15 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
         { n:6, nome:'Gestão comercial', aba:'comercial', agente:'Agente Funil', etapas:['A','A','A','S','S','T'] },
         { n:7, nome:'Execução contratual', aba:'contratos', agente:'Agente Contrato', etapas:['A','A','A','A','S','S','S','T'] }
       ],
-      editais: [
-        window.__IMP_ED_071,
-        { id:'ed1', orgao:'Prefeitura de Nova Serra / SC', objeto:'Merenda escolar: fornecimento de hortifrúti', modalidade:'Pregão Eletrônico', srp:true, meEpp:true, valor:680000, abertura:addDias(6), fase:'vai', decisao:'VAI', motivo:'Aderência 91. Fornecedores em SC/PR e atestado cobre 100% do volume.', scores:{obj:28,hab:25,log:18,fin:12,comp:8}, checklist:[{txt:'Objeto e lotes compatíveis',st:'ok'},{txt:'Habilitação jurídica e declarações',st:'ok'},{txt:'Certidões fiscais e trabalhista',st:'ok'},{txt:'Atestado técnico 50%',st:'ok'},{txt:'Balanço patrimonial e índices',st:'ok'},{txt:'Visita técnica dispensada',st:'ok'},{txt:'Garantia não exigida',st:'ok'},{txt:'Prazo entrega 5d úteis',st:'ok'},{txt:'Penalidades padrão',st:'ok'},{txt:'Pagamento até 30 dias',st:'ok'}], riscos:[] },
-        { id:'ed2', orgao:'Instituto Federal / PR', objeto:'Serviços continuados de suporte de TI e service desk', modalidade:'Concorrência Eletrônica', srp:false, meEpp:false, valor:2100000, abertura:addDias(14), fase:'analise', decisao:'Pendente', motivo:'', scores:{obj:26,hab:16,log:18,fin:12,comp:4}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Habilitação jurídica',st:'ok'},{txt:'Certidões fiscais',st:'ok'},{txt:'Atestado 50%: temos 40%',st:'at'},{txt:'Capital social mínimo 10%',st:'ok'},{txt:'Visita técnica obrigatória',st:'at'},{txt:'Garantia de 5%',st:'at'},{txt:'Início em 5 dias (apertado)',st:'at'},{txt:'Exigência ISO 27001 item 9.4',st:'no'},{txt:'Pagamento 30 dias',st:'ok'}], riscos:[{txt:'Exigência de ISO 27001 restringe competição: impugnar até '+prazoImpugnacao(addDias(14)),nivel:'alto'},{txt:'Multa de 20% por atraso, acima do usual.',nivel:'medio'}] },
-        { id:'ed3', orgao:'Prefeitura de Vale Alto / SP', objeto:'Limpeza, asseio e conservação predial', modalidade:'Pregão Eletrônico', srp:false, meEpp:false, valor:1240000, abertura:addDias(11), fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:25,hab:20,log:16,fin:13,comp:6}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico (conferir)',st:'at'},{txt:'Balanço patrimonial',st:'ok'}], riscos:[{txt:'Validar CCT vigente na planilha.',nivel:'medio'}] },
-        { id:'ed4', orgao:'Tribunal Regional / RS', objeto:'Manutenção preventiva e corretiva de ar-condicionado', modalidade:'Pregão Eletrônico', srp:false, meEpp:true, valor:420000, abertura:addDias(5), fase:'vai', decisao:'VAI', motivo:'Aderência 87. Órgão ótimo pagador.', scores:{obj:27,hab:22,log:18,fin:12,comp:8}, checklist:[{txt:'CREA/TRT e atestado ok',st:'ok'},{txt:'Certidões em dia',st:'ok'}], riscos:[] },
-        { id:'ed5', orgao:'Governo do Estado / BA', objeto:'Obra de pavimentação asfáltica', modalidade:'Concorrência', srp:false, meEpp:false, valor:3500000, abertura:addDias(20), fase:'descartados', decisao:'NÃO VAI', motivo:'Sem atestado compatível e fora da região logística.', scores:{obj:10,hab:5,log:5,fin:10,comp:2}, checklist:[], riscos:[] }
-      ],
-      fornecedores: [
-        { id:'f1', razao:'Hortifrúti Serra Verde Ltda', cnpj:'14.520.100/0001-10', seg:'Alimentação', ufs:'SC, PR', prazo:2, cndVal:addDias(90), pont:5, qual:4, status:'Aprovado' },
-        { id:'f2', razao:'Ceasa Norte Distribuidora', cnpj:'23.810.220/0001-44', seg:'Alimentação', ufs:'SC, PR, RS', prazo:1, cndVal:addDias(45), pont:4, qual:4, status:'Aprovado' },
-        { id:'f3', razao:'Frutas do Vale Atacado', cnpj:'31.902.450/0001-88', seg:'Alimentação', ufs:'SC', prazo:3, cndVal:addDias(10), pont:4, qual:3, status:'Em avaliação' },
-        { id:'f4', razao:'Clima Total Refrigeração', cnpj:'42.111.890/0001-22', seg:'Manutenção', ufs:'RS, SC', prazo:5, cndVal:addDias(120), pont:4, qual:5, status:'Aprovado' },
-        { id:'f5', razao:'Limpa Mais Distribuidora', cnpj:'55.309.770/0001-65', seg:'Limpeza', ufs:'SP', prazo:4, cndVal:addDias(-5), pont:2, qual:3, status:'Bloqueado' }
-      ],
-      cotacoes: [
-        { id:'cot1', editalId:'ed1', item:'Banana prata (kg)', qtd:18000, ofertas:[{fornecedorId:'f1',preco:3.70,frete:0.20,prazo:2},{fornecedorId:'f2',preco:3.90,frete:0.25,prazo:1},{fornecedorId:'f3',preco:4.10,frete:0.30,prazo:3}] },
-        { id:'cot2', editalId:'ed1', item:'Tomate selecionado (kg)', qtd:12500, ofertas:[{fornecedorId:'f1',preco:4.95,frete:0.25,prazo:2},{fornecedorId:'f2',preco:5.15,frete:0.25,prazo:1},{fornecedorId:'f3',preco:5.40,frete:0.30,prazo:3}] }
-      ],
-      propostas: [
-        window.__IMP_PR_071,
-        { id:'pr1', editalId:'ed1', titulo:'Merenda escolar: hortifrúti · PE 041/2026', orgao:'Prefeitura de Nova Serra / SC', empresaId:'1', etapa:'Revisão', estimadoOrgao:680000, prazoPagDias:30, margemPlanejada:18,
-          itens:[{nome:'Banana prata (kg)',qtd:18000,custoUnit:3.90},{nome:'Tomate selecionado (kg)',qtd:12500,custoUnit:5.20},{nome:'Alface crespa (un.)',qtd:40000,custoUnit:1.80},{nome:'Batata inglesa (kg)',qtd:22000,custoUnit:4.10}],
-          docs:[{nome:'Proposta assinada',ok:true},{nome:'Planilha BDI',ok:true},{nome:'Declaração ME/EPP',ok:true},{nome:'Catálogo técnico',ok:false},{nome:'Atestado técnico',ok:true},{nome:'Certidões em dia',ok:true}] },
-        { id:'pr2', editalId:'ed4', titulo:'Manutenção ar-condicionado · PE 19/2026', orgao:'Tribunal Regional / RS', empresaId:'2', etapa:'Enviada', estimadoOrgao:420000, prazoPagDias:30, margemPlanejada:16,
-          itens:[{nome:'Manutenção preventiva (equip.)',qtd:240,custoUnit:450},{nome:'Peças e insumos (lote)',qtd:1,custoUnit:145000}],
-          docs:[{nome:'Proposta assinada',ok:true},{nome:'Planilha BDI',ok:true},{nome:'Declaração ME/EPP',ok:true},{nome:'Registro CREA',ok:true},{nome:'Atestado técnico',ok:true},{nome:'Certidões em dia',ok:true}] }
-      ],
-      documentos: [
-        { id:'d1', emp:'1', nome:'CND Federal (Receita/PGFN)', grupo:'Fiscal', emissao:addDias(-60), validade:addDias(120), obs:'Regular' },
-        { id:'d2', emp:'1', nome:'Certidão FGTS (CRF)', grupo:'Fiscal', emissao:addDias(-20), validade:addDias(10), obs:'Vence em <= 15d' },
-        { id:'d3', emp:'1', nome:'Certidão Trabalhista (CNDT)', grupo:'Trabalhista', emissao:addDias(-50), validade:addDias(130), obs:'Regular' },
-        { id:'d4', emp:'1', nome:'Certidão Municipal', grupo:'Fiscal', emissao:addDias(-95), validade:addDias(-4), obs:'Emitir nova guia' },
-        { id:'d5', emp:'1', nome:'Certidão de Falência', grupo:'Econômica', emissao:addDias(-15), validade:addDias(45), obs:'TJ estadual' },
-        { id:'d6', emp:'1', nome:'Balanço Patrimonial 2025', grupo:'Econômica', emissao:'2026-04-30', validade:'2027-04-30', obs:'ILC 2,4 · ILG 2,1' },
-        { id:'d7', emp:'1', nome:'Contrato Social Consolidado', grupo:'Jurídica', emissao:'2025-03-12', validade:'', obs:'Sem vencimento' },
-        { id:'d8', emp:'1', nome:'Atestado Técnico · Merenda Escolar', grupo:'Técnica', emissao:'2026-06-18', validade:'', obs:'Acervo: 65 ton/ano' },
-        { id:'d9', emp:'1', nome:'Cadastro SICAF', grupo:'Cadastros', emissao:addDias(-10), validade:addDias(170), obs:'Níveis I–VI ok' },
-        { id:'d10', emp:'2', nome:'CND Federal (Empresa 2)', grupo:'Fiscal', emissao:addDias(-30), validade:addDias(150), obs:'Regular' },
-        { id:'d11', emp:'3', nome:'Balanço Patrimonial (Empresa 3)', grupo:'Econômica', emissao:'2026-04-30', validade:'2027-04-30', obs:'Lucro Real' }
-      ],
-      historicoComercial: [
-        { id:'h1', orgao:'Prefeitura de Nova Serra / SC', objeto:'Gêneros alimentícios secos', nossoPreco:342000, precoVencedor:342000, vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Melhor cotação + ME/EPP', licao:'Cotar com 10d de antecedência garante 4% de margem extra.', desconto:-14 },
-        { id:'h2', orgao:'Prefeitura de Lagoa Clara / GO', objeto:'Material de escritório', nossoPreco:88150, precoVencedor:79400, vencedor:'Concorrente A', resultado:'Perdida', motivo:'Preço acima do vencedor', licao:'Só entrar com frete CIF direto do distribuidor.', desconto:-18 },
-        { id:'h3', orgao:'Câmara Municipal de Pinheiros / SP', objeto:'Equipamentos de áudio', nossoPreco:156000, precoVencedor:149000, vencedor:'Concorrente B', resultado:'Perdida', motivo:'Atestado insuficiente', licao:'Somar atestados antes da sessão.', desconto:-12 },
-        { id:'h4', orgao:'SAAE de Bela Vista / MS', objeto:'Produtos químicos ETA', nossoPreco:225000, precoVencedor:225000, vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Margem protegida no piso', licao:'Manter custo financeiro de 30d no BDI.', desconto:-11 },
-        { id:'h5', orgao:'Hospital Regional Sul / PR', objeto:'Higiene hospitalar', nossoPreco:410000, precoVencedor:365000, vencedor:'Concorrente C', resultado:'Perdida', motivo:'Preço acima do vencedor', licao:'Buscar fábrica direta neste segmento.', desconto:-22 },
-        { id:'h6', orgao:'Prefeitura de Porto Verde / SC', objeto:'Uniformes escolares', nossoPreco:198000, precoVencedor:185000, vencedor:'Concorrente A', resultado:'Perdida', motivo:'Inabilitação por documento', licao:'Alerta de 15d obrigatório.', desconto:-16 }
-      ],
-      orgaosStats: [
-        { orgao:'Prefeitura de Nova Serra / SC', editaisAno:14, ganhos:3, pag:'em dia' },
-        { orgao:'Tribunal Regional / RS', editaisAno:9, ganhos:2, pag:'em dia' },
-        { orgao:'SAAE de Bela Vista / MS', editaisAno:6, ganhos:1, pag:'atrasa 30 d' }
-      ],
-      contratos: [
-        { id:'c1', emp:'1', numero:'12/2026', tipo:'Ata SRP', orgao:'Prefeitura de Nova Serra / SC', objeto:'Gêneros alimentícios secos', valorTotal:342000, valorConsumido:285000, inicio:'2026-03-01', fim:addDias(42), reajuste:'IPCA' },
-        { id:'c2', emp:'1', numero:'31/2026', tipo:'Contrato', orgao:'Tribunal Regional / RS', objeto:'Manutenção predial preventiva', valorTotal:389900, valorConsumido:195000, inicio:'2026-04-15', fim:addDias(180), reajuste:'INPC' },
-        { id:'c3', emp:'2', numero:'07/2026', tipo:'Ata SRP', orgao:'SAAE de Bela Vista / MS', objeto:'Produtos químicos para ETA', valorTotal:225000, valorConsumido:192000, inicio:'2026-02-01', fim:addDias(35), reajuste:'IPCA' },
-        { id:'c4', emp:'3', numero:'44/2026', tipo:'Contrato', orgao:'Instituto Federal / PR', objeto:'Infraestrutura de rede e TI', valorTotal:1980000, valorConsumido:640000, inicio:'2026-06-01', fim:addDias(520), reajuste:'IGP-M' }
-      ],
-      faturas: [
-        { id:'fat1', emp:'1', nf:'NF 0142', cliente:'Prefeitura de Nova Serra / SC', contrato:'12/2026', valor:48200, custoReal:39100, emissao:addDias(-35), vencimento:addDias(-10), dataPag:addDias(-12), pago:true },
-        { id:'fat2', emp:'1', nf:'NF 0151', cliente:'Tribunal Regional / RS', contrato:'31/2026', valor:32490, custoReal:25900, emissao:addDias(-22), vencimento:addDias(-3), dataPag:'', pago:false },
-        { id:'fat3', emp:'2', nf:'NF 0158', cliente:'SAAE de Bela Vista / MS', contrato:'07/2026', valor:18750, custoReal:15100, emissao:addDias(-10), vencimento:addDias(20), dataPag:'', pago:false },
-        { id:'fat4', emp:'3', nf:'NF 0160', cliente:'Instituto Federal / PR', contrato:'44/2026', valor:61300, custoReal:49650, emissao:addDias(-40), vencimento:addDias(-15), dataPag:addDias(-14), pago:true }
-      ]
+      editais: [window.__IMP_REAL.copia(window.__IMP_REAL.ED)],
+      fornecedores: [],
+      cotacoes: [],
+      propostas: [window.__IMP_REAL.copia(window.__IMP_REAL.PR)],
+      documentos: [],
+      historicoComercial: [window.__IMP_REAL.copia(window.__IMP_REAL.HIST)],
+      orgaosStats: [window.__IMP_REAL.copia(window.__IMP_REAL.ORGAO)],
+      contratos: [window.__IMP_REAL.copia(window.__IMP_REAL.CONTRATO)],
+      faturas: []
     };
   }
 
@@ -151,7 +93,7 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
       type:'IMPERIUM_SYNC',
       payload:{
         fases:{
-          prospeccao:UI.searchCache.length||3,
+          prospeccao:UI.searchCache.length,
           triagem:STATE.editais.filter(e=>e.fase==='triagem').length,
           analise:STATE.editais.filter(e=>e.fase==='analise').length,
           vai:STATE.editais.filter(e=>e.fase==='vai').length,
@@ -295,7 +237,7 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:var(--cy)">${esc(emp.nome)}</b><span class="tag ${emp.enq==='Normal'?'t-dim':'t-ok'}">${esc(emp.enq)} · ${esc(emp.regime)}</span></div>
             <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${getAliquota(emp.id)}%</b></div>
             <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span>Contratos ativos (${vcs.length})</span><b class="num">${brl(valC)}</b></div>
-            ${emp.teto ? `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--dim)"><span>Teto R$ 4,8 mi</span><b class="num" style="color:${pct>=80?'var(--am)':'var(--teal)'}">${pct}% (${brl(emp.fatAnual)})</b></div><div class="auto" style="margin-top:4px"><i style="width:${pct}%;background:${pct>=80?'var(--am)':'var(--teal)'}"></i></div>` : `<div class="mini" style="margin-top:8px">Faturamento anual: <b class="num">${brl(emp.fatAnual)}</b></div>`}
+            ${emp.teto ? `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--dim)"><span>Teto R$ 4,8 mi</span><b class="num" style="color:${pct>=80?'var(--am)':'var(--teal)'}">${emp.fatAnual==null?'faturamento a informar':pct+'% ('+brl(emp.fatAnual)+')'}</b></div><div class="auto" style="margin-top:4px"><i style="width:${pct}%;background:${pct>=80?'var(--am)':'var(--teal)'}"></i></div>` : `<div class="mini" style="margin-top:8px">Faturamento anual: <b class="num">${brl(emp.fatAnual)}</b></div>`}
           </div>`;
         }).join('')}
       </div>`;
@@ -409,7 +351,7 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
         <div class="linha"><span>Estimado</span><b>${brl(e.valor)}</b></div>
         <div class="linha"><span>Abertura</span><b>${dtBR(e.abertura)}</b></div>
         <div class="linha" style="margin-top:4px"><span>Aderência</span><b style="color:${cor}">${sc}/100</b></div>
-        ${e.decisao&&e.decisao!=='Pendente'?`<div style="margin-top:6px"><span class="tag ${e.decisao==='VAI'?'t-ok':e.decisao==='NÃO VAI'?'t-rs':'t-am'}">${esc(e.decisao)}</span></div>`:''}
+        ${e.decisao&&e.decisao!=='Pendente'?`<div style="margin-top:6px"><span class="tag ${e.decisao==='VAI'?'t-ok':e.decisao==='NÃO VAI'?'t-rs':'t-am'}">${esc(e.decisao)}</span>${e.resultado?` <span class="tag t-cy">🏆 ${esc(e.resultado)}</span>`:''}</div>`:''}
         <div class="barra"><i style="width:${sc}%;background:${cor}"></i></div>
       </div>`;
     };
@@ -469,7 +411,7 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
         <div class="kpi"><small>Em análise</small><b>${cols.analise.length}</b></div>
         <div class="kpi"><small>Vai participar</small><b style="color:var(--teal)">${cols.vai.length}</b></div>
         <div class="kpi"><small>Com impugnação</small><b style="color:var(--am)">${eds.filter(e=>e.decisao==='VAI COM IMPUGNAÇÃO').length}</b></div>
-        <div class="kpi"><small>Valor em jogo</small><b>${brl([...cols.analise,...cols.vai].reduce((s,e)=>s+(+e.valor||0),0))}</b></div>
+        <div class="kpi"><small>Valor em jogo</small><b>${brl([...cols.analise,...cols.vai].filter(e=>!e.resultado).reduce((s,e)=>s+(+e.valor||0),0))}</b></div>
       </div>
       <div class="quadro">
         <div class="col"><h3>TRIAGEM <b>${cols.triagem.length}</b></h3>${cols.triagem.map(card).join('')||'<div class="vazio">—</div>'}</div>
@@ -666,13 +608,14 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
     $('#btnTestarLance', root).onclick = () => { UI.lanceSimulado = $('#inpSimLance', root).value; renderPropostas(); };
     $('#btnHomologar', root).onclick = () => {
       const calc = calcPrecoProposta(sel);
-      const nc = { id:uid('c'), emp:sel.empresaId, numero:'CT-'+Math.floor(100+Math.random()*900)+'/2026', tipo:'Contrato', orgao:sel.orgao, objeto:sel.titulo, valorTotal:Math.round(calc.precoTotal), valorConsumido:0, inicio:hojeISO(), fim:addDias(365), reajuste:'IPCA' };
+      const ed = STATE.editais.find(e=>e.id===sel.editalId);
+      const nc = { id:uid('c'), emp:sel.empresaId, editalId:sel.editalId||'', numero:'', tipo:ed&&ed.srp?'Ata SRP':'Contrato', orgao:sel.orgao, objeto:sel.titulo, valorTotal:+sel.valorArrematado||Math.round(calc.precoTotal), valorConsumido:0, inicio:'', fim:'', reajuste:'IPCA', custoPct: calc.precoTotal ? Math.round(calc.custoTotal/calc.precoTotal*10000)/100 : null };
       STATE.contratos.unshift(nc); sel.etapa='Resultado'; UI.contEmp=sel.empresaId; saveState();
       toast('Contrato gerado na aba Contratos!'); abrirAba('contratos');
     };
     $('#btnRegCom', root).onclick = () => {
       const calc = calcPrecoProposta(sel);
-      STATE.historicoComercial.unshift({ id:uid('h'), orgao:sel.orgao, objeto:sel.titulo, nossoPreco:Math.round(calc.precoTotal), precoVencedor:Math.round(calc.precoTotal), vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Proposta registrada', licao:'Registrado via Propostas.', desconto:-15 });
+      STATE.historicoComercial.unshift({ id:uid('h'), orgao:sel.orgao, objeto:sel.titulo, nossoPreco:Math.round(calc.precoTotal), precoVencedor:Math.round(calc.precoTotal), vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Proposta registrada', licao:'Registrado via Propostas.', desconto: sel.estimadoOrgao ? Math.round((calc.precoTotal/sel.estimadoOrgao-1)*100) : null });
       saveState(); toast('Registrado no Comercial!'); abrirAba('comercial');
     };
   }
@@ -774,21 +717,21 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
     const ganhas = hist.filter(h=>h.resultado==='Ganha'), perd = hist.filter(h=>h.resultado==='Perdida');
     const txVit = hist.length ? Math.round((ganhas.length/hist.length)*100) : 0;
     const valGanho = STATE.contratos.reduce((s,c)=>s+c.valorTotal,0);
-    const valJogo = STATE.editais.filter(e=>e.fase==='analise'||e.fase==='vai').reduce((s,e)=>s+e.valor,0);
-    const ticket = STATE.contratos.length ? Math.round(valGanho/STATE.contratos.length) : 0;
+    const valJogo = STATE.editais.filter(e=>(e.fase==='analise'||e.fase==='vai')&&!e.resultado).reduce((s,e)=>s+e.valor,0);
+    const ticket = STATE.contratos.length ? Math.round(valGanho/STATE.contratos.length*100)/100 : 0;
 
     const motivos = {}; perd.forEach(p => motivos[p.motivo] = (motivos[p.motivo]||0)+1);
     const maxMot = Math.max(1, ...Object.values(motivos));
     const conc = {}; hist.filter(h=>h.vencedor!=='Nossa Empresa').forEach(h => {
       if (!conc[h.vencedor]) conc[h.vencedor] = { enc:0, vit:0, desc:[] };
-      conc[h.vencedor].enc++; conc[h.vencedor].vit++; conc[h.vencedor].desc.push(h.desconto||-15);
+      conc[h.vencedor].enc++; conc[h.vencedor].vit++; if (h.desconto != null) conc[h.vencedor].desc.push(h.desconto);
     });
     const fStages = [
       ['Prospecção', UI.searchCache.length+(STATE.semExemplos?0:12), STATE.semExemplos?UI.searchCache.reduce((s,c)=>s+(+c.valor||0),0):18000000, 100],
       ['Análise', STATE.editais.filter(e=>e.fase==='analise'||e.fase==='triagem').length, STATE.editais.reduce((s,e)=>s+e.valor,0), 65],
       ['Proposta', STATE.propostas.length, STATE.propostas.reduce((s,p)=>s+(p.estimadoOrgao||0),0), 45],
       ['Disputa', STATE.propostas.filter(p=>p.etapa==='Disputa').length+(STATE.semExemplos?0:2), valJogo, 35],
-      ['Habilitação', ganhas.length+(STATE.semExemplos?0:1), valGanho*1.1, 25],
+      ['Habilitação', ganhas.length+(STATE.semExemplos?0:1), valGanho, 25],
       ['Recurso', STATE.editais.filter(e=>e.decisao==='VAI COM IMPUGNAÇÃO').length, (STATE.semExemplos?0:420000), 14],
       ['Homologado', ganhas.length, ganhas.reduce((s,g)=>s+g.nossoPreco,0), 20],
       ['Contrato', STATE.contratos.length, valGanho, 18]
@@ -827,12 +770,12 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
         </div>
         <div class="caixa"><h2>CONCORRENTES RECORRENTES</h2>
           <table><thead><tr><th>Concorrente</th><th>Encontros</th><th>Vitórias</th><th>Desconto médio</th></tr></thead>
-          <tbody>${Object.entries(conc).map(([nm,c])=>`<tr><td>${esc(nm)}</td><td class="num">${c.enc}</td><td class="num">${c.vit}</td><td class="num">${Math.round(c.desc.reduce((a,b)=>a+b,0)/c.desc.length)}%</td></tr>`).join('')}</tbody></table>
+          <tbody>${Object.entries(conc).map(([nm,c])=>`<tr><td>${esc(nm)}</td><td class="num">${c.enc}</td><td class="num">${c.vit}</td><td class="num">${c.desc.length ? Math.round(c.desc.reduce((a,b)=>a+b,0)/c.desc.length)+'%' : '—'}</td></tr>`).join('')}</tbody></table>
         </div>
       </div>`;
     $('#f-enc', root).onsubmit = e => {
       e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
-      STATE.historicoComercial.unshift({ id:uid('h'), orgao:d.orgao, objeto:d.objeto, nossoPreco:+d.nosso, precoVencedor:+d.vencP, vencedor:d.res==='Ganha'?'Nossa Empresa':d.venc, resultado:d.res, motivo:d.motivo, licao:d.motivo, desconto:-15 });
+      STATE.historicoComercial.unshift({ id:uid('h'), orgao:d.orgao, objeto:d.objeto, nossoPreco:+d.nosso, precoVencedor:+d.vencP, vencedor:d.res==='Ganha'?'Nossa Empresa':d.venc, resultado:d.res, motivo:d.motivo, licao:d.motivo, desconto:null });
       saveState(); toast('Licitação encerrada gravada na memória!'); renderComercial();
     };
   }
@@ -840,6 +783,7 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
   // ── ABA 9 · CONTRATOS & ATAS SRP ──
   function sitContrato(c) {
     const h = hojeISO(), em60 = addDias(60);
+    if (!c.fim) return ['Aguardando assinatura','t-am'];
     if (c.fim < h) return ['Encerrado','t-rs'];
     if (c.fim <= em60) return ['Vence em <=60d','t-am'];
     return ['Vigente','t-ok'];
@@ -873,11 +817,11 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
         <tbody>${lista.map(c=>{
           const [t,k]=sitContrato(c), saldo=Math.max(0,c.valorTotal-c.valorConsumido), pct=c.valorTotal?Math.round((saldo/c.valorTotal)*100):0;
           return `<tr>
-            <td class="num"><b>${esc(c.numero)}</b><br><span class="tag t-cy">${esc(c.tipo)}</span></td>
+            <td class="num"><b>${c.numero ? esc(c.numero) : '<span class="mini">nº a informar</span>'}</b><br><span class="tag t-cy">${esc(c.tipo)}</span></td>
             <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.objeto)} · Reajuste: ${esc(c.reajuste||'IPCA')}</span></td>
             <td class="num">${brl(c.valorTotal)}</td>
             <td class="num"><b style="color:${pct<20?'var(--rose)':'var(--teal)'}">${brl(saldo)} (${pct}%)</b><div class="auto" style="margin-top:4px;width:110px"><i style="width:${pct}%;background:${pct<20?'var(--rose)':'var(--teal)'}"></i></div></td>
-            <td class="num">${dtBR(c.inicio)} → ${dtBR(c.fim)}</td>
+            <td class="num">${c.fim ? dtBR(c.inicio)+' → '+dtBR(c.fim) : `<label class="mini">Ata assinada em<input type="date" data-assin="${c.id}" style="padding:4px"></label>`}</td>
             <td><span class="tag ${k}">${t}</span></td>
             <td class="num"><button class="leve sm" data-of="${c.id}">+ OF / Faturar</button> <button class="x" data-delc="${c.id}">✕</button></td>
           </tr>`;
@@ -886,12 +830,20 @@ window.__IMP_PR_071 = {"id": "pr_remanso_l2", "editalId": "ed_remanso_071", "tit
     $$('[data-cemp]', root).forEach(b => b.onclick = () => { UI.contEmp = b.dataset.cemp; renderContratos(); });
     $('#f-ncont', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.contratos.unshift({id:uid('c'),emp:UI.contEmp,numero:d.numero,tipo:d.tipo,orgao:d.orgao,objeto:d.objeto,valorTotal:+d.valorTotal,valorConsumido:0,inicio:d.inicio,fim:d.fim,reajuste:'IPCA'}); saveState(); toast('Contrato adicionado.'); renderContratos(); };
     $$('[data-delc]', root).forEach(b => b.onclick = () => { if(!confirm('Excluir?'))return; STATE.contratos=STATE.contratos.filter(x=>x.id!==b.dataset.delc); saveState(); renderContratos(); });
+    $$('[data-assin]', root).forEach(inp => inp.onchange = () => {   // vigência da ata: 1 ano a partir da assinatura (Edital 17.6)
+      const c = STATE.contratos.find(x=>x.id===inp.dataset.assin); if (!c || !inp.value) return;
+      const num = c.numero || (prompt('Número da ata / contrato:', '') || '').trim();
+      const f = new Date(inp.value + 'T12:00:00'); f.setFullYear(f.getFullYear() + 1); f.setDate(f.getDate() - 1);
+      Object.assign(c, { numero: num, inicio: inp.value, fim: f.toISOString().slice(0, 10) }); saveState(); toast('Ata assinada: vigência contada.'); renderContratos();
+    });
     $$('[data-of]', root).forEach(b => b.onclick = () => {
       const c = STATE.contratos.find(x=>x.id===b.dataset.of); if (!c) return;
-      const val = parseFloat(prompt(`Valor da Ordem de Fornecimento / Fatura para ${c.numero} (R$):`, '25000'));
+      const val = parseFloat(String(prompt(`Valor da Ordem de Fornecimento / Fatura para ${c.numero || c.objeto} (R$):`, '') || '').replace(',', '.'));
       if (isNaN(val) || val <= 0) return;
+      const nf = (prompt('Número da nota fiscal:', '') || '').trim(); if (!nf) return;
+      const custoReal = c.custoPct ? Math.round(val * c.custoPct) / 100 : parseFloat(String(prompt('Custo real desta entrega (R$):', '') || '0').replace(',', '.')) || 0;
       c.valorConsumido = Math.min(c.valorTotal, (c.valorConsumido||0) + val);
-      STATE.faturas.unshift({ id:uid('fat'), emp:c.emp, nf:'NF '+Math.floor(1000+Math.random()*9000), cliente:c.orgao, contrato:c.numero, valor:val, custoReal:Math.round(val*0.8), emissao:hojeISO(), vencimento:addDias(30), dataPag:'', pago:false });
+      STATE.faturas.unshift({ id:uid('fat'), emp:c.emp, nf:'NF '+nf, cliente:c.orgao, contrato:c.numero, valor:val, custoReal, emissao:hojeISO(), vencimento:addDias(30), dataPag:'', pago:false });
       saveState(); toast(`OF registrada e fatura de ${brl(val)} lançada no Financeiro!`); renderContratos();
     });
   }

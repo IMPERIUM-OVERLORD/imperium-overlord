@@ -23,7 +23,9 @@ def estado(pg): return pg.evaluate("JSON.parse(localStorage.getItem('imperium.v2
 with sync_playwright() as p:
     nav = p.chromium.launch(executable_path=CH, args=['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])
     ctx = nav.new_context(viewport={'width': 1440, 'height': 900}, accept_downloads=True)
-    ctx.add_init_script("if(!localStorage.getItem('_t')){localStorage.clear();localStorage.setItem('_t','1');localStorage.setItem('imperiumTema','escuro');}")
+    # 20/12: o sistema nasce com os dados reais; os fluxos rodam sobre a fixture de exemplos (testes/fixture-exemplos.js)
+    ctx.add_init_script(path=str(Path(__file__).parent / 'fixture-exemplos.js'))
+    ctx.add_init_script("if(!localStorage.getItem('_t')){localStorage.clear();localStorage.setItem('_t','1');localStorage.setItem('imperiumTema','escuro');localStorage.setItem('imperium.v2.state',JSON.stringify(window.__fixtureExemplos()));}")
     pg = ctx.new_page(); vigia(pg, 'A')
     pg.on('dialog', lambda d: d.accept('30000') if d.type == 'prompt' else d.accept())
 

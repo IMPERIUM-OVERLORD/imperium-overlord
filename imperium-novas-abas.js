@@ -39,7 +39,7 @@
     if (!s.garimpo) s.garimpo = { loteFiltro:'02', achados:[] };
     const Mo = M();
     // exemplo PE 071 (já ganho): migra o formato antigo e completa os campos do documento
-    if (!s.readequada) s.readequada = { loteFiltro:'02', empresaId:'1', pregao:PE071.edital.numero, processo:PE071.edital.processo, validadeDias:60, prazoEntregaDias:25, valorArrematadoLote:132999.88, itens:JSON.parse(JSON.stringify(PE071.itens)) };
+    if (!s.readequada) s.readequada = { loteFiltro:'02', empresaId:'1', pregao:PE071.edital.numero, processo:PE071.edital.processo, validadeDias:60, prazoEntregaDias:25, valorArrematadoLote:132999.88, itens:JSON.parse(JSON.stringify(PE071.itens.filter(x => x.lote === '02'))) };   // só o Lote 02 foi disputado e vencido
     const r = s.readequada;
     if (!r.editalId) {
       const E = Mo ? Mo.EDITAL_071 : {};
