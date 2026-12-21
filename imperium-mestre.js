@@ -54,11 +54,11 @@
   let S = null, voltar = null;
   const carregar = () => new Promise((ok, falha) => {
     if (window.IMP_SABER) return ok(window.IMP_SABER);
-    const s = document.createElement('script'); s.src = 'imperium-saber.js?v=1';
+    const s = document.createElement('script'); s.src = 'imperium-saber.js?v=2';
     s.onload = () => ok(window.IMP_SABER); s.onerror = () => falha(new Error('imperium-saber.js não carregou')); document.head.appendChild(s);
   });
-  // página do PDF: TCU impresso + 11, TRT2 impresso + 1; SEGES e ENAP já citam a página do PDF (conferido com pdftotext 20/12)
-  const link = (f, p) => { const F = S.fontes[f]; if (!F || !F.url || F.pendente) return ''; return ` · <a href="${esc(F.url)}#page=${p + ({ tcu: 11, trt2: 1 }[f] || 0)}" target="_blank" rel="noopener">abrir p. ${p}</a>`; };
+  // página do PDF: TCU impresso + 11, TRT2 impresso + 1; SENADO impresso + 4; SEGES e ENAP já citam a página do PDF (conferido com pdftotext 20/12)
+  const link = (f, p) => { const F = S.fontes[f]; if (!F || !F.url || F.pendente) return ''; return ` · <a href="${esc(F.url)}#page=${p + ({ tcu: 11, trt2: 1, senado: 4 }[f] || 0)}" target="_blank" rel="noopener">abrir p. ${p}</a>`; };
   const marca = (txt, q) => { const t = esc(txt); if (!q) return t; const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); return t.replace(rx, '<mark>$1</mark>'); };
   const regraHtml = (r, q) => `<div class="r"><b>${marca(r.t, q)}</b>${marca(r.d, q)}<span class="f">${esc(S.fontes[r.f].sigla)}, p. ${r.p}${r.lei ? ' · ' + esc(r.lei) : ''}${link(r.f, r.p)}</span></div>`;
   const jurHtml = (j, q) => `<div class="r j"><b>Acórdão ${esc(j.ac)} · ${esc(j.col)}</b>${marca(j.txt, q)}<span class="f">TCU, p. ${j.p} · ${esc(j.sec)}${link('tcu', j.p)}</span></div>`;
