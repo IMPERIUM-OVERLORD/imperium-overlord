@@ -558,7 +558,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="resumo4">
           <div class="kpi"><small>Estimado órgão</small><b>${brl(sel.estimadoOrgao)}</b></div>
           <div class="kpi"><small>Custo fornecedores</small><b>${brl(calc.custoTotal)}</b></div>
-          <div class="kpi"><small>Total da proposta</small><b style="color:var(--cy)">${brl(calc.precoTotal)}</b></div>
+          ${sel.valorArrematado ? `<div class="kpi"><small>Valor arrematado</small><b style="color:var(--cy)">${brl(sel.valorArrematado)}</b><span class="mini">pelo BDI: ${brl(calc.precoTotal)}</span></div>` : `<div class="kpi"><small>Total da proposta</small><b style="color:var(--cy)">${brl(calc.precoTotal)}</b></div>`}
           <div class="lance"><small>Piso travado (mín. ${STATE.config.margemMinima}%)</small><b>${brl(calc.pisoMinimo)}</b></div>
         </div>
         <div class="caixa" style="margin-top:14px;background:rgba(2,10,18,.65)">

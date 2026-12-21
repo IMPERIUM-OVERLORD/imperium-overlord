@@ -30,7 +30,8 @@ def js_seguro(s):  # </script> dentro do código fecharia o bloco
 
 # ajustes de endereço: em blob: o pathname não termina em pg-x.html e a página não acha os arquivos pelo nome
 AJUSTES = {
-    'demo.js': [("mf.src = 'mapa.html?v=16'", "mf.src = __impURL('mapa.html')"),
+    # versão do mapa lida do próprio demo.js (sobe a cada mudança do mapa; não fixar o número aqui)
+    'demo.js': [(re.search(r"mf\.src = 'mapa\.html\?v=\d+'", (AQUI / 'demo.js').read_text(encoding='utf-8')).group(0), "mf.src = __impURL('mapa.html')"),
                 ('src="${REAL[k]}"', 'src="${__impURL(REAL[k])}"')],
     'imperium-refino.js': [('/\\/pg-[a-z]+\\.html/.test(location.pathname)', '(window.__IMP_PG === 1 || /\\/pg-[a-z]+\\.html/.test(location.pathname))'),
                            ('src="${PAGINAS[k]}"', 'src="${__impURL(PAGINAS[k])}"')],
