@@ -11,7 +11,7 @@
 
   /* ════════════ CASCA ════════════ */
   if (!ehAba) {
-    const PAGINAS = { readequada:'pg-readequada.html', exequibilidade:'pg-exequibilidade.html', documentos:'pg-documentos.html', garimpo:'pg-garimpo.html', autonomia:'pg-empresa.html', search:'pg-search.html', prospeccao:'pg-prospeccao.html', dinheiro:'pg-editais.html', fornecedores:'pg-fornecedores.html', dropshipping:'pg-propostas.html', comercial:'pg-comercial.html', marketing:'pg-contratos.html', financeiro:'pg-financeiro.html' };
+    const PAGINAS = { edital:'pg-edital.html', readequada:'pg-readequada.html', exequibilidade:'pg-exequibilidade.html', documentos:'pg-documentos.html', garimpo:'pg-garimpo.html', autonomia:'pg-empresa.html', search:'pg-search.html', prospeccao:'pg-prospeccao.html', dinheiro:'pg-editais.html', fornecedores:'pg-fornecedores.html', dropshipping:'pg-propostas.html', comercial:'pg-comercial.html', marketing:'pg-contratos.html', financeiro:'pg-financeiro.html' };
     // aba que ficou visível: redesenha o que ficou pendente e toca a entrada
     const avisar = k => { const f = document.querySelector(`#aba-${k} iframe`); try { f && f.contentWindow.__impMostrar && f.contentWindow.__impMostrar(); } catch (e) {} };
     // Arquiteto (mapa.html) fica carregado: pausa o 3D quando sai de vista, retoma ao voltar

@@ -5,6 +5,7 @@
   // a = cor, b = brilho, d = sombra, c = escuro. Grade 8x8.
   const ABAS = {
     mapa:         ['Arquiteto', '#fbbf24', '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><circle cx="19" cy="18.5" r="2.4"/><path d="M12 7.4v4.1m0 0-5.3 5.3m5.3-5.3 5.3 5.3"/>'],
+    edital:       ['Inserir Edital', '#e8c77a', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>'],   // 21/12: aba nova
     dinheiro:     ['Editais', '#38bdf8', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h1.5"/>'],
     dropshipping: ['Propostas', '#2dd4bf', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10"/>'],
     marketing:    ['Contratos', '#fb7185', '<path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M13 3v5h5v2.5M8.5 9h2M8.5 13h4"/><path d="m13.5 21 6.3-6.3a1.6 1.6 0 0 0-2.3-2.3L11.3 18.7V21z"/>'],
@@ -83,7 +84,7 @@
         selo = omni.querySelector('.selo'), oIco = omni.querySelector('.o-ico'), sug = omni.querySelector('.sugest');
   const ativa = () => nav.querySelector('button.on');
   function pintar() {
-    const b = ativa(); if (!b) return; const d = ABAS[b.dataset.k];
+    const b = ativa(); if (!b) return; const d0 = ABAS[b.dataset.k]; if (!d0) return; const d = b.dataset.rotulo ? [b.dataset.rotulo, d0[1], d0[2]] : d0;   // 21/12: aba de edital inserido usa o próprio nome
     document.documentElement.style.setProperty('--c-ativa', d[1]);
     end.innerHTML = `brain://licitacao/<b>${slug(b.dataset.aba)}</b>`;
     selo.textContent = d[0].toUpperCase();

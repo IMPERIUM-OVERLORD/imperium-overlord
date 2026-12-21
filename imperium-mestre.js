@@ -7,7 +7,7 @@
   if (window.__mestre) return;
   window.__mestre = true;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const NOME = { search: 'Search', prospeccao: 'Prospecção', editais: 'Editais', fornecedores: 'Fornecedores', propostas: 'Propostas', readequada: 'Prop. Readequada',
+  const NOME = { edital: 'Edital', search: 'Search', prospeccao: 'Prospecção', editais: 'Editais', fornecedores: 'Fornecedores', propostas: 'Propostas', readequada: 'Prop. Readequada',
     exequibilidade: 'Exequibilidade', documentos: 'Documentos', garimpo: 'Garimpo', comercial: 'Comercial', contratos: 'Contratos', financeiro: 'Financeiro', empresa: 'Empresa' };
 
   const css = document.createElement('style');
@@ -54,7 +54,7 @@
   let S = null, voltar = null;
   const carregar = () => new Promise((ok, falha) => {
     if (window.IMP_SABER) return ok(window.IMP_SABER);
-    const s = document.createElement('script'); s.src = 'imperium-saber.js?v=2';
+    const s = document.createElement('script'); s.src = 'imperium-saber.js?v=3';
     s.onload = () => ok(window.IMP_SABER); s.onerror = () => falha(new Error('imperium-saber.js não carregou')); document.head.appendChild(s);
   });
   // página do PDF: TCU impresso + 11, TRT2 impresso + 1; SENADO impresso + 4; SEGES e ENAP já citam a página do PDF (conferido com pdftotext 20/12)

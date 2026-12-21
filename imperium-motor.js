@@ -61,6 +61,21 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
   try { STATE = Object.assign(defaultState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {}); }
   catch { STATE = defaultState(); }
   if (!STATE.semExemplos && Array.isArray(STATE.editais) && !STATE.editais.some(e => e.id === 'ed_remanso_071')) { STATE.editais.unshift(JSON.parse(JSON.stringify(window.__IMP_ED_071))); }
+  // 21/12: o PE 071 antigo não tinha nº, processo nem itens; a aba do edital (imperium-edital.js) precisa deles.
+  // Só dado real: Lote 02 (o disputado) leva o preço arrematado e o custo da proposta real; os outros lotes ficam sem preço/custo (o AI Studio tinha estimado).
+  (() => {
+    const P = window.__IMP_PE071, e = Array.isArray(STATE.editais) && STATE.editais.find(x => x.id === 'ed_remanso_071');
+    if (!P || !e || Array.isArray(e.itens)) return;
+    const E = P.edital, cust = {}; ((window.__IMP_PR_071 || {}).itens || []).forEach((x, k) => { cust['0' + (k + 1)] = x.custoUnit; });
+    Object.assign(e, { numero: e.numero || E.numero, processo: e.processo || E.processo, cnpjOrgao: e.cnpjOrgao || E.cnpjOrgao, portal: e.portal || E.portal,
+      municipio: e.municipio || 'Remanso', uf: e.uf || 'BA', criterio: e.criterio || 'Menor preço por lote', modoDisputa: e.modoDisputa || 'Aberto e fechado',
+      validadeDias: e.validadeDias || E.validadeDias, validadeContagem: e.validadeContagem || 'da data de sua apresentação',
+      prazoEntregaDias: e.prazoEntregaDias || E.prazoEntregaDias, prazoEntregaTipo: e.prazoEntregaTipo || 'corridos', gatilhoPct: e.gatilhoPct || E.gatilhoInexequibilidadePct,
+      valorEstimado: e.valorEstimado || E.valorTotalGlobal, lotesParticipa: e.lotesParticipa || ['02'], empresaId: e.empresaId || '1' });
+    e.itens = P.itens.map(it => ({ lote: it.lote, item: it.item, nome: it.nome.replace(/\s*\(Cota ME\/?EPP\)/i, ''), unidade: it.unidade, qtd: it.qtd, valorEstimadoUnit: it.valorEstimadoUnit,
+      valorPropUnit: it.lote === '02' ? it.valorPropUnit : 0, custoUnit: it.lote === '02' ? (cust[it.item] || 0) : 0, marca: it.lote === '02' ? it.marca : '', modelo: it.lote === '02' ? it.modelo : '', spec: it.spec || '' }));
+    saveState();
+  })();
   if (!STATE.semExemplos && Array.isArray(STATE.propostas) && !STATE.propostas.some(p => p.id === 'pr_remanso_l2')) { STATE.propostas.unshift(JSON.parse(JSON.stringify(window.__IMP_PR_071))); }
   if (!STATE.semExemplos && Array.isArray(STATE.empresas) && STATE.empresas[0] && STATE.empresas[0].cnpj === '11.222.333/0001-01') { STATE.empresas[0].nome = 'G M ESTUMANO COMERCIO LTDA'; STATE.empresas[0].cnpj = '41.452.284/0001-34'; }
   // grava na 1ª carga: as abas que não usam o motor (Readequada/Exequibilidade) leem a lista de editais do localStorage
@@ -362,7 +377,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px">
           <div><span class="frente">AUDITORIA DO EDITAL</span><h2 style="font-size:15px;margin:2px 0">${esc(sel.objeto)}</h2>
           <div class="mini">${esc(sel.orgao)} · ${esc(sel.modalidade)} · Abertura: <b>${dtBR(sel.abertura)}</b> · Impugnação até (3d úteis): <b style="color:var(--am)">${prazoImpugnacao(sel.abertura)}</b></div></div>
-          <div style="display:flex;gap:8px;align-items:center"><span class="tag ${sc>=corte?'t-ok':'t-rs'}" style="font-size:13px;padding:4px 10px">Aderência ${sc}/100</span><button class="leve sm" data-del-ed="${sel.id}">✕</button></div>
+          <div style="display:flex;gap:8px;align-items:center"><button type="button" class="leve sm" id="btnFormEd" title="Abre uma aba só deste edital, com o formulário e o Concluir que gera os documentos">📑 Formulário do edital</button><span class="tag ${sc>=corte?'t-ok':'t-rs'}" style="font-size:13px;padding:4px 10px">Aderência ${sc}/100</span><button class="leve sm" data-del-ed="${sel.id}">✕</button></div>
         </div>
         <div class="g21">
           <div>
@@ -439,6 +454,10 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       const m = $('#ed-motivo', root).value.trim(); if (!m) { toast('Registre o motivo obrigatório.'); return; }
       sel.decisao = b.dataset.dec; sel.motivo = m; sel.fase = sel.decisao==='NÃO VAI'?'descartados':'vai'; saveState(); toast('Decisão salva: '+sel.decisao); renderEditais();
     });
+    $('#btnFormEd', root).onclick = () => {   // 21/12: aba própria do edital (imperium-edital.js)
+      sel.abaPropria = true; saveState();
+      try { parent !== window && parent.postMessage({ tipo: 'imp-edital-aba', id: sel.id }, '*'); } catch (e) {}
+    };
     $('#btnCriarProp', root).onclick = () => {
       let pr = STATE.propostas.find(p => p.editalId === sel.id);
       if (!pr) {

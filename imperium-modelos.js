@@ -185,7 +185,7 @@
       `para os devidos fins legais, sem prejuízo das sanções e multas previstas neste ato convocatório, estarmos enquadrados como ME/EPP conforme a Lei Complementar nº 123/2006.`,
       `que a empresa não emprega menor de 18 (dezoito) anos para a realização de trabalhos noturnos, perigosos ou insalubres, bem como não utiliza, para qualquer trabalho, mão-de-obra de menores de 16 (dezesseis) anos, exceto na condição de aprendiz, a partir de 14 (quatorze) anos.`,
       `que garantimos o fornecimento dos bens dentro do prazo e condições estabelecidas neste Edital e seus Anexos, e que temos ciência de que o não cumprimento da manutenção de nossa proposta será punido na forma da lei.`,
-      `que cumpriremos todos os prazos estabelecidos no Edital e seus Anexos. Validade da Proposta Comercial: o prazo de validade de nossa proposta de preços é de ${validade} (${extenso(validade).replace(/ reais?$/, '')}) dias, contados da data do julgamento das propostas.`,
+      `que cumpriremos todos os prazos estabelecidos no Edital e seus Anexos. Validade da Proposta Comercial: o prazo de validade de nossa proposta de preços é de ${validade} (${extenso(validade).replace(/ reais?$/, '')}) dias, contados ${esc(E.validadeContagem || 'da data do julgamento das propostas')}.`,
     ];
     return `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>PROPOSTA COMERCIAL · ${esc(P.razao)} · PE ${esc(ctx.numero)}${ctx.loteSel && ctx.loteSel !== 'TODOS' ? ' · Lote ' + esc(ctx.loteSel) : ''}</title>
 <style>${CSS_BARRA}
@@ -224,7 +224,7 @@ tr.tot td{border:0;background:none}tr.tot td.vm{border:1px solid #000;background
 <div class="faixa">PROPOSTA COMERCIAL</div>
 <p class="dest"><b>À</b> ${esc(E.destinatario)}</p>
 <p class="cabb">${esc(E.comissao)}</p>
-<p class="cabb">PREGÃO ELETRÔNICO Nº ${esc(ctx.numero)}</p>
+<p class="cabb">${esc(String(E.modalidade || 'PREGÃO ELETRÔNICO').toUpperCase())} Nº ${esc(ctx.numero)}</p>
 <p class="cabb">(Processo Administrativo nº ${esc(ctx.processo)})</p>
 <p class="pre">A <b>${esc(P.razao)}</b>, CNPJ: ${esc(P.cnpj)}, INSCRIÇÃO ESTADUAL Nº ${esc(P.ie)}, situada na ${esc(P.rua)}, Bairro: ${esc(P.bairro)}, ${esc(P.cidadeUf)}, CEP: ${esc(P.cep)}, neste ato representada pela Sra. ${esc(P.rep)}, ${esc(P.repNac)}, ${esc(P.repProf)}, RG: ${esc(P.repRg)}, CPF: ${esc(P.repCpf)}, encaminha a essa comissão de licitação nossa proposta referente à licitação em epígrafe, objetivando o fornecimento dos bens objeto do edital. Desta forma, apresentamos a presente proposta para o objeto licitado, em conformidade com o Edital mencionado, cujo objeto é <span class="obj">${esc(E.objeto)}</span></p>
 <table class="itens"><thead><tr><th style="width:4%">LOTE</th><th style="width:4%">ITEM</th><th>ESPECIFICAÇÃO</th><th style="width:9%">MODELO</th><th style="width:9%">MARCA</th><th style="width:6%">QUANT</th><th style="width:5%">UNID</th><th style="width:8%">V. UNIT.</th><th style="width:11%">V. TOTAL</th></tr></thead>
@@ -322,7 +322,7 @@ ${CSS_GM}</style></head><body>${BARRA}<div class="folha"><table class="pag">
 ${negativo.length ? `<div class="alerta">ATENÇÃO (não enviar assim): ${negativo.map(({ it }) => 'Item ' + (+it.item)).join(', ')} com lucro NEGATIVO. Revise a composição de custos na aba Exequibilidade.</div>` : ''}
 <h2>1. Preliminar e Fundamentação Jurídica</h2>
 <p>A empresa <b>${esc(P.razao)}</b>, enquadrada como Microempresa/Empresa de Pequeno Porte (ME/EPP) nos termos da Lei Complementar nº 123/2006, vem, respeitosamente, por meio de sua representante legal, ${esc(P.assinNome.startsWith('Dra.') ? 'Dra. ' + P.rep : P.rep)}, apresentar a presente <b>Comprovação de Exequibilidade da Proposta Comercial</b> referente ao ${esc(rotLote)} do Pregão Eletrônico nº ${esc(ctx.numero)}.</p>
-<p>Nos termos do art. 59, inciso III e § 2º, da Lei nº 14.133/2021, a Administração Pública deve assegurar à licitante a oportunidade de demonstrar a viabilidade econômica dos preços ofertados. A presente peça evidencia, por meio de planilhas analíticas de composição de custos unitários e globais, que os valores propostos cobrem integralmente todos os insumos, mão de obra, encargos sociais, tributos, frete, seguro, personalização e despesas indiretas, assegurando ainda margem de lucro líquida sustentável.</p>
+<p>Nos termos do art. 59, inciso III e § 2º, da Lei nº 14.133/2021, a Administração Pública deve assegurar à licitante a oportunidade de demonstrar a viabilidade econômica dos preços ofertados (presunção relativa de inexequibilidade: TCU, Acórdão 465/2024-Plenário). A presente peça evidencia, por meio de planilhas analíticas de composição de custos unitários e globais, que os valores propostos cobrem integralmente todos os insumos, mão de obra, encargos sociais, tributos, frete, seguro, personalização e despesas indiretas, assegurando ainda margem de lucro líquida sustentável.</p>
 <h2>2. Fatores Competitivos que Garantem a Exequibilidade</h2>
 <p>A capacidade de ofertar preços altamente competitivos sem comprometer a qualidade técnica exigida pelo Termo de Referência decorre dos seguintes diferenciais operacionais:</p>
 <ul>
@@ -429,6 +429,50 @@ ${assinGM(P, C.nome ? `<div class="assin"><div class="l"></div><b>${esc(C.nome)}
     return folhaGM(G, `Declaração de Índices Financeiros ${ctx.exercicio}`, `Declaração de índices financeiros – exercício ${ctx.exercicio}`, corpo);
   }
 
+  // ═════════════ DECLARAÇÕES DO EDITAL (21/12/2026): layout GM; texto = modelo do próprio edital (Anexo) ou o padrão da Lei 14.133 ═════════════
+  // padrão quando o edital não traz modelo: cada item com a base legal (conferida no texto da Lei 14.133/2021)
+  const DECL_PADRAO = [
+    ['menor', 'para fins do disposto no inciso VI do art. 68 da Lei nº 14.133/2021, que não emprega menor de 18 (dezoito) anos em trabalho noturno, perigoso ou insalubre e não emprega menor de 16 (dezesseis) anos, salvo a partir de 14 (quatorze) anos, na condição de aprendiz, nos termos do inciso XXXIII do art. 7º da Constituição Federal;'],
+    ['habilitacao', 'que cumpre plenamente os requisitos de habilitação definidos no edital, respondendo pela veracidade das informações prestadas, na forma do art. 63, inciso I, da Lei nº 14.133/2021;'],
+    ['pcd', 'que cumpre as exigências de reserva de cargos para pessoa com deficiência e para reabilitado da Previdência Social, previstas em lei e em outras normas específicas (art. 63, inciso IV, da Lei nº 14.133/2021 e art. 93 da Lei nº 8.213/1991);'],
+    ['custos', 'que sua proposta econômica compreende a integralidade dos custos para atendimento dos direitos trabalhistas assegurados na Constituição Federal, nas leis trabalhistas, nas normas infralegais, nas convenções coletivas de trabalho e nos termos de ajustamento de conduta vigentes na data de entrega das propostas (art. 63, § 1º, da Lei nº 14.133/2021);'],
+    ['impeditivo', 'que inexistem fatos impeditivos para a sua habilitação e que não se encontra declarada inidônea, nem suspensa ou impedida de licitar e contratar com a Administração Pública (arts. 14 e 156 da Lei nº 14.133/2021), ciente da obrigatoriedade de declarar ocorrências posteriores;'],
+    ['degradante', 'que não possui, em sua cadeia produtiva, empregados executando trabalho degradante ou forçado, observando o disposto nos incisos III e IV do art. 1º e no inciso III do art. 5º da Constituição Federal;'],
+    ['vinculo', 'que não mantém vínculo de natureza técnica, comercial, econômica, financeira, trabalhista ou civil com dirigente do órgão ou entidade contratante ou com agente público que desempenhe função na licitação ou atue na fiscalização ou na gestão do contrato, nem é cônjuge, companheiro ou parente em linha reta, colateral ou por afinidade, até o terceiro grau, de qualquer deles (art. 14, inciso IV, da Lei nº 14.133/2021);'],
+    ['independente', 'que a proposta apresentada foi elaborada de maneira independente, sem consulta, troca de informações ou acordo com qualquer outro participante do certame;'],
+    ['ciencia', 'que está ciente e concorda com as condições contidas no edital e em seus anexos.'],
+  ];
+  function declaracoesEdital(ctx) {
+    const G = perfilGM(ctx), P = G.P, its = (ctx.itens || []).filter(t => String(t || '').trim());
+    const ref = `${ctx.modalidade || 'Pregão Eletrônico'} nº ${ctx.numero || '____'}${ctx.processo ? ` (Processo nº ${ctx.processo})` : ''}`;
+    const corpo = `<h1>DECLARAÇÕES</h1>
+<p class="sub1">${esc(ctx.anexo ? `${ctx.anexo} do edital – modelo do próprio edital` : 'Declarações exigidas – Lei nº 14.133/2021')} · ${esc(ref)}</p>
+<div class="info"><b>AO:</b> ${esc(ctx.orgao || '')}<br>
+<b>LICITANTE:</b> ${esc(P.razao)} (${esc(P.regime)})<br>
+<b>CNPJ:</b> ${esc(P.cnpj)} &nbsp;|&nbsp; <b>INSC. ESTADUAL:</b> ${esc(P.ie)}<br>
+<b>OBJETO:</b> ${esc(ctx.objeto || '')}</div>
+<p>A empresa <b>${esc(P.razao)}</b>, inscrita no CNPJ sob o nº ${esc(P.cnpj)}, com sede na ${esc(P.rua)}, ${esc(P.bairro)}, ${esc(P.cidadeUf)}, CEP ${esc(P.cep)}, por intermédio de sua representante legal, ${esc(P.rep)}, portadora da Carteira de Identidade nº ${esc(P.repRg)} e do CPF nº ${esc(P.repCpf)}, <b>DECLARA</b>, sob as penas da lei, para fins de participação no ${esc(ref)}:</p>
+<ol style="margin:0 0 2mm;padding-left:6mm">${its.map(t => `<li>${esc(t)}</li>`).join('')}</ol>
+${assinGM(P)}`;
+    return folhaGM(G, 'Declarações', `Declarações · ${ref}`, corpo);
+  }
+  // enquadramento ME/EPP: LC 123/2006 (art. 3º e § 4º, arts. 42 a 49) + Lei 14.133/2021 (art. 4º, §§ 1º a 3º)
+  function declaracaoMeEpp(ctx) {
+    const G = perfilGM(ctx), P = G.P, porte = ctx.porte === 'ME' ? 'MICROEMPRESA' : 'EMPRESA DE PEQUENO PORTE';
+    const ref = `${ctx.modalidade || 'Pregão Eletrônico'} nº ${ctx.numero || '____'}`;
+    const extras = (ctx.extras || []).filter(t => String(t || '').trim());
+    const corpo = `<h1>DECLARAÇÃO DE ENQUADRAMENTO COMO ${porte}</h1>
+<p class="sub1">${esc(ctx.anexo ? `${ctx.anexo} do edital · ` : '')}${esc(ref)} – Lei Complementar nº 123/2006</p>
+<div class="info"><b>AO:</b> ${esc(ctx.orgao || '')}<br>
+<b>LICITANTE:</b> ${esc(P.razao)} &nbsp;|&nbsp; <b>CNPJ:</b> ${esc(P.cnpj)}<br>
+<b>ENDEREÇO:</b> ${esc(P.rua)}, ${esc(P.bairro)}, ${esc(P.cidadeUf)}, CEP ${esc(P.cep)}</div>
+<p>A empresa <b>${esc(P.razao)}</b>, inscrita no CNPJ sob o nº ${esc(P.cnpj)}, por intermédio de sua representante legal, ${esc(P.rep)}, CPF nº ${esc(P.repCpf)}, <b>DECLARA</b>, sob as penas da lei, que está enquadrada como <b>${porte.toLowerCase()}</b>, nos termos do art. 3º da Lei Complementar nº 123/2006, não havendo nenhum dos impedimentos previstos no § 4º do mesmo artigo, e que está apta a usufruir do tratamento favorecido estabelecido nos arts. 42 a 49 daquela Lei, ciente da obrigatoriedade de declarar ocorrências posteriores.</p>
+<p>Declara ainda que observa os limites do art. 4º, §§ 1º a 3º, da Lei nº 14.133/2021: no ano-calendário de realização da licitação, não celebrou contratos com a Administração Pública cujos valores somados extrapolem a receita bruta máxima admitida para fins de enquadramento como empresa de pequeno porte.</p>
+${extras.length ? `<ol style="margin:0 0 2mm;padding-left:6mm">${extras.map(t => `<li>${esc(t)}</li>`).join('')}</ol>` : ''}
+${assinGM(P)}`;
+    return folhaGM(G, 'Declaração ME/EPP', `Declaração de enquadramento ME/EPP · ${ref}`, corpo);
+  }
+
   function abrir(html, nome) {
     const w = window.open('', '_blank');
     if (!w) { alert('O navegador bloqueou a janela nova. Libere pop-ups para o IMPERIUM.'); return; }
@@ -436,5 +480,5 @@ ${assinGM(P, C.nome ? `<div class="assin"><div class="l"></div><b>${esc(C.nome)}
     if (nome) try { w.document.title = nome; } catch (e) {}
   }
 
-  window.IMP_MODELOS = { proposta, exequibilidade, relacaoDocumentos, declaracaoIndices, abrir, contas, composicaoPadrao, extenso, semearPE071, PERFIL_GM, PERFIL_VAZIO, CAMPOS_PERFIL, EDITAL_071, PRODUTO };
+  window.IMP_MODELOS = { proposta, exequibilidade, relacaoDocumentos, declaracaoIndices, declaracoesEdital, declaracaoMeEpp, DECL_PADRAO, abrir, contas, composicaoPadrao, extenso, semearPE071, PERFIL_GM, PERFIL_VAZIO, CAMPOS_PERFIL, EDITAL_071, PRODUTO };
 })();

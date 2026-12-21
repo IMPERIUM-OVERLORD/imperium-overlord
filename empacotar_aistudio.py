@@ -12,7 +12,7 @@ SAIDA = AQUI / '_aistudio' / 'imperium-overlord.html'   # para abrir no navegado
 ENVIAR = pathlib.Path.home() / 'Área de trabalho' / 'IMPERIUM-AISTUDIO' / 'IMPERIUM-ENVIAR-AISTUDIO.txt'  # o ÚNICO arquivo que vai
 PDFS = [pathlib.Path(a) for a in sys.argv[1:]]  # PDFs opcionais: o texto deles vai no fim do mesmo arquivo
 PAGINAS = ['mapa.html'] + [f'pg-{x}.html' for x in
-           'empresa search prospeccao editais fornecedores propostas documentos comercial contratos financeiro garimpo readequada exequibilidade'.split()]
+           'edital empresa search prospeccao editais fornecedores propostas documentos comercial contratos financeiro garimpo readequada exequibilidade'.split()]
 
 
 def ler(nome):
@@ -97,7 +97,9 @@ ponte = ('<script>/* páginas das abas embutidas: cada uma vira blob: na 1ª vez
          "  return __IMP_BLOB[n] || (__IMP_BLOB[n] = URL.createObjectURL(new Blob([__IMP_PAGINAS[n].replace(/\\/\\*@IMP:([^*]+)\\*\\//g, (m, a) => '/* ' + a + ' */\\n' + __IMP_ARQ[a])], { type: 'text/html' }))); }\n"
          '</script>\n')
 # 20/12: a ponte (1 MB+) vai DEPOIS do <meta charset>: antes dele o navegador não acha a codificação e mostra 'Ã©'
-casca = trocar(casca, '<meta charset="utf-8">', '<meta charset="utf-8">\n' + ponte, 'index.html')
+_mc = casca.index('<meta charset="utf-8">')   # a do <head>: scripts embutidos podem ter a mesma string (ex.: a janela do kit em imperium-edital.js)
+assert _mc < casca.index('<script'), 'index.html: a meta charset do <head> tem de vir antes de qualquer script'
+casca = casca[:_mc] + '<meta charset="utf-8">\n' + ponte + casca[_mc + len('<meta charset="utf-8">'):]
 
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(casca, encoding='utf-8')

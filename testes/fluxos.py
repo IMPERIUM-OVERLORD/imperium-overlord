@@ -228,6 +228,47 @@ with sync_playwright() as p:
     pm.screenshot(path=str(OUT / 'reduced-motion-empresa.png'))
     cr.close()
 
+    # ── 21/12 Inserir Edital: PDF → aba própria → formulário → Concluir → kit ──
+    ce = nav.new_context(viewport={'width': 1440, 'height': 900})
+    ce.add_init_script("if(!localStorage.getItem('_t')){localStorage.clear();localStorage.setItem('_t','1');localStorage.setItem('imperiumTema','escuro');}")
+    gp = ce.new_page()
+    gp.set_content("""<html><body style="font:12px Arial;margin:40px">
+<p>UNIVERSIDADE FEDERAL DO EXEMPLO</p><p>PREGÃO ELETRÔNICO Nº 90012/2026</p><p>(Processo Administrativo nº 23000.012345/2026-11)</p>
+<p>Torna-se público que a Universidade, inscrita no CNPJ sob o nº 12.345.678/0001-90, sediada em Belém/PA, realizará licitação com critério de julgamento menor preço por item.</p>
+<p>Data da sessão pública: 15/01/2099 às 10h00</p><p>Local: www.gov.br/compras</p><p>1. DO OBJETO</p>
+<p>1.1. O objeto da presente licitação é a aquisição de uniformes (camisetas em malha PV e bonés), conforme condições deste Edital.</p>
+<p>5.6. O prazo de validade da proposta não será inferior a 90 (noventa) dias, a contar da data de sua apresentação.</p>
+<p>8. DA HABILITAÇÃO</p><p>8.2. Prova de inscrição no Cadastro Nacional de Pessoas Jurídicas (CNPJ);</p>
+<p>8.7. Atestado(s) de capacidade técnica que comprove(m) o fornecimento de uniformes.</p>
+<table style="width:100%;border-collapse:separate;border-spacing:30px 4px"><tr><td>ITEM</td><td>DESCRIÇÃO</td><td>UNIDADE</td><td>QTD</td><td>VALOR UNIT.</td><td>VALOR TOTAL</td></tr>
+<tr><td>1</td><td>Camiseta em malha PV manga curta</td><td>Unidade</td><td>500</td><td>R$ 35,90</td><td>R$ 17.950,00</td></tr>
+<tr><td>2</td><td>Boné em brim com regulagem</td><td>Unidade</td><td>300</td><td>R$ 22,50</td><td>R$ 6.750,00</td></tr></table>
+<p>PRAZO DE ENTREGA: o prazo de entrega é de 30 (trinta) dias corridos.</p></body></html>""")
+    pdf_teste = gp.pdf(format='A4'); gp.close()
+    pe = ce.new_page(); vigia(pe, 'E')
+    pe.goto(B + 'index.html#edital'); pe.wait_for_timeout(2500)
+    fi = next(x for x in pe.frames if x.url.endswith('pg-edital.html'))
+    fi.set_input_files('#arq', files=[{'name': 'edital-teste.pdf', 'mimeType': 'application/pdf', 'buffer': pdf_teste}])
+    try: pe.wait_for_selector('nav.abas button[data-ed]', timeout=60000)
+    except Exception: pass
+    pe.wait_for_timeout(1500)
+    edt = lambda: next((x for x in (estado(pe) or {}).get('editais', []) if x.get('importado')), {})   # o importado (o PE 071 real convive na lista)
+    ed = edt()
+    ok('Edital: PDF inserido abre aba própria', pe.locator('nav.abas button[data-ed]').count() == 1, pe.locator('nav.abas button[data-ed]').all_inner_texts())
+    ok('Edital: leu nº, processo, órgão e sessão do PDF', ed.get('numero') == '90012/2026' and ed.get('processo') == '23000.012345/2026-11' and 'UNIVERSIDADE' in (ed.get('orgao') or '') and ed.get('abertura') == '2099-01-15', [ed.get(k) for k in ('numero', 'processo', 'orgao', 'abertura')])
+    ok('Edital: itens com qtd × unitário conferidos', [(i['qtd'], i['valorEstimadoUnit'], i.get('confere')) for i in ed.get('itens', [])] == [(500, 35.9, True), (300, 22.5, True)], [(i['nome'], i['qtd']) for i in ed.get('itens', [])])
+    ok('Edital: exigências de habilitação lidas (CNPJ e atestado)', {'cnpj', 'atestado'} <= {x['id'] for x in ed.get('exigencias', [])})
+    fe = next(x for x in pe.frames if x.name.startswith('ed:'))
+    fe.fill('#desc', '10'); fe.click('#aplDesc'); fe.wait_for_timeout(500)
+    ok('Edital: "preço = estimado −10%" preenche os itens', [i['valorPropUnit'] for i in edt().get('itens', [])] == [32.31, 20.25])
+    with ce.expect_page(timeout=20000) as kv:
+        fe.click('#concluir'); fe.wait_for_timeout(800)
+        if fe.locator('#dlgGera').count(): fe.click('#dlgGera')
+    kit = kv.value; kit.wait_for_load_state(); kit.wait_for_timeout(1200)
+    tit = kit.evaluate("[...document.querySelectorAll('.doc')].map(d=>d.shadowRoot.querySelector('h1,.faixa')?.textContent||'')")
+    ok('Edital: Concluir gera o kit (proposta + declarações)', any('PROPOSTA COMERCIAL' in t for t in tit) and any('DECLARAÇÕES' in t for t in tit) and edt().get('kit'), tit)
+    kit.close(); ce.close()
+
     ctx.close(); nav.close()
 
 # PNCP: só www.pncp.gov.br

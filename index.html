@@ -49,6 +49,7 @@
   <div class="marca"><span class="pulso"></span><b>IMPERIUM OVERLORD</b></div>
 <nav class="abas">
   <button data-aba="mapa" class="on">Arquiteto</button>
+  <button data-aba="edital">Inserir Edital</button><!-- 21/12: PDF do edital → aba própria com formulário → Concluir gera os documentos -->
   <button data-aba="readequada">Prop. Readequada</button>
   <button data-aba="exequibilidade">Exequibilidade</button>
   <button data-aba="documentos">Documentos</button>
@@ -95,6 +96,7 @@
 
 <main>
   <section id="aba-mapa" class="aba on"><iframe id="mapaFrame" title="Cérebro"></iframe></section>
+  <section id="aba-edital" class="aba"></section>
   <section id="aba-dinheiro" class="aba"></section>
   <section id="aba-dropshipping" class="aba"></section>
   <section id="aba-marketing" class="aba"></section>
@@ -122,10 +124,11 @@
   <section id="aba-paperclip" class="aba"></section>
   <section id="aba-n8n" class="aba"></section>
 </main>
-<script src="demo.js?v=45"></script>
-<script src="abas-chrome.js?v=5"></script>
+<script src="demo.js?v=46"></script>
+<script src="abas-chrome.js?v=6"></script>
 <script src="tema.js?v=1"></script>
 <script src="app_celular.js?v=1"></script>
-<script src="imperium-refino.js?v=9"></script><!-- 20/12: pré-carga das abas + entrada ao trocar (arquivo próprio) -->
+<script src="imperium-refino.js?v=10"></script><!-- 20/12: pré-carga das abas + entrada ao trocar (arquivo próprio) -->
+<script src="imperium-edital.js?v=10"></script><!-- 21/12: uma aba no topo para cada edital inserido -->
 </body>
 </html>

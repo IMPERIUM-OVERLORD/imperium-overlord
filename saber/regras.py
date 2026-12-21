@@ -21,12 +21,12 @@ FONTES = {
 
 # tema: (título, região do cérebro, abas onde a regra ajuda)
 TEMAS = {
-    'edital':     ('Edital, impugnação e exigências', 'linguagem', ['editais', 'search']),
-    'proposta':   ('Proposta, prazos e lances', 'premotor', ['propostas', 'readequada', 'editais']),
+    'edital':     ('Edital, impugnação e exigências', 'linguagem', ['edital', 'editais', 'search']),
+    'proposta':   ('Proposta, prazos e lances', 'premotor', ['edital', 'propostas', 'readequada', 'editais']),
     'exequib':    ('Aceitabilidade e exequibilidade', 'orbitofrontal', ['exequibilidade', 'readequada', 'propostas']),
     'preco':      ('Como o órgão estima o preço', 'hipocampo', ['search', 'propostas', 'garimpo', 'fornecedores']),
-    'desempate':  ('Desempate, ME/EPP e negociação', 'prefrontal', ['propostas', 'empresa', 'readequada']),
-    'habilit':    ('Habilitação e saneamento', 'tronco', ['documentos', 'empresa']),
+    'desempate':  ('Desempate, ME/EPP e negociação', 'prefrontal', ['edital', 'propostas', 'empresa', 'readequada']),
+    'habilit':    ('Habilitação e saneamento', 'tronco', ['edital', 'documentos', 'empresa']),
     'recurso':    ('Recursos e intenção de recorrer', 'social', ['editais', 'comercial', 'readequada']),
     'sancao':     ('Infrações e sanções', 'hipotalamo', ['contratos', 'empresa', 'documentos']),
     'srp':        ('Registro de preços e ata', 'recompensa', ['contratos', 'comercial']),
