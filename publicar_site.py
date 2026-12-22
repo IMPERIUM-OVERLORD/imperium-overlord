@@ -15,7 +15,8 @@ PUB = Path.home() / '.cache' / 'imperium-publicacao'
 REPO = 'IMPERIUM-OVERLORD/imperium-overlord'
 SITE = 'https://imperium-overlord.github.io/imperium-overlord/'
 EXCLUIR = ['.git', 'README.md', '.nojekyll', '*.bak*', '__pycache__', '_fonte-aistudio/imperium-v2-PARCIAL.html',
-           '_aistudio/', 'testes/prints/', 'testes/ruim-*.json', 'testes/leads.csv',
+           '_aistudio/', 'testes/prints/', 'testes/.venv-pw/',   # 22/12: ambiente do auditor (184 MB) só local
+           'testes/ruim-*.json', 'testes/leads.csv',
            # 20/12: dossiê de habilitação da GM (certidões, CNH, balanços) = só local; o site recebe imperium-docs.js vazio
            'documentos-gm/', 'documentos_gm.py', 'imperium-docs.js']
 TEXTO = {'.js', '.html', '.json', '.css', '.py', '.md', '.txt', '.csv', '.yaml', '.yml'}

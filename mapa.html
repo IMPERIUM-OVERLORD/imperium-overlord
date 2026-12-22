@@ -723,7 +723,22 @@ body.hud-min #stats,body.hud-min .eeg-wrap{display:none}
 #hud .menu-lista button{width:100%}
 </style><style id="temaInverte">/* 19/12/2026: tema claro no Cérebro (chave sol/lua do IMPERIUM): inverte as cores, o 3D clareia junto */
 html.tema-inverte{background:#f4f7fb!important}html.tema-inverte body{filter:invert(1) hue-rotate(180deg)}
-html.tema-inverte body :is(img,video,picture){filter:invert(1) hue-rotate(180deg)}</style>
+html.tema-inverte body :is(img,video,picture){filter:invert(1) hue-rotate(180deg)}
+/* 22/12/2026: card NÚMEROS mais sóbrio (pedido: "muito estridente, sobreposto e feio"): sem cantos neon nem brilho, legenda em linha própria */
+#hud #stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 6px}
+#hud #stats .kpi{grid-column:span 2}#hud #stats .kpi:nth-child(4),#hud #stats .kpi:nth-child(5){grid-column:span 3}
+#hud #stats .kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;border:1px solid rgba(148,163,184,.16)!important;border-radius:8px!important;background:rgba(15,23,42,.45)!important;box-shadow:none!important;min-width:0}
+#hud #stats .kpi::before,#hud #stats .kpi::after{display:none!important}
+#hud #stats .kpi:hover{transform:none;border-color:rgba(148,163,184,.32)!important}
+#hud #stats .kpi b{font:600 17px/1 Montserrat,system-ui,sans-serif!important;color:#e2e8f0!important;text-shadow:none!important;letter-spacing:0!important}
+#hud #stats .kpi small{font:500 10.5px/1.2 Montserrat,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#8fa3b8!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#hud #stats .kpi.vivo b{color:#5eead4!important}
+#hud #stats .kpi.data{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;padding:7px 10px;background:none!important;border-style:dashed!important}
+#hud #stats .kpi.data b{font:500 11.5px var(--mono,monospace)!important;color:#94a3b8!important}
+html.tema-claro #hud #stats .kpi{background:rgba(255,255,255,.7)!important;border-color:rgba(15,23,42,.12)!important}
+html.tema-claro #hud #stats .kpi b{color:#0f172a!important}html.tema-claro #hud #stats .kpi small{color:#475569!important}
+html.tema-claro #hud #stats .kpi.vivo b{color:#0f766e!important}
+</style>
 <script>(function(){const t=()=>document.documentElement.classList.toggle('tema-inverte',localStorage.getItem('imperiumTema')==='claro');t();addEventListener('storage',e=>{if(e.key==='imperiumTema')t();});})();</script>
 </head>
 <body>
@@ -966,12 +981,12 @@ function montar(novo) {
   document.body.classList.toggle('demo', MODO_DEMO);
   const SN = window.SUBN || {}; for (const [k, a] of Object.entries(APELIDO)) if (SN[k] && !nodes.has(k) && nodes.has(a) && !SN[a]) SN[a] = SN[k];
   $('#stats').innerHTML = `
-    <span class="kpi"><b>${DB.resumo.neuronios}</b> neurônios</span>
-    <span class="kpi"><b>${DB.resumo.sinapses}</b> sinapses</span>
-    <span class="kpi"><b>${DB.resumo.sugestoes}</b> sug.</span>
-    <span class="kpi"><b>${DB.resumo.fluxos_n8n}</b> n8n</span>
-    <span class="kpi" id="kpiAtivos" title="Neurônios usados nos últimos 5 minutos"><b>0</b> ativos 5 min</span>
-    <span class="kpi" title="Última consolidação">${dt}</span>`;
+    <span class="kpi"><b>${DB.resumo.neuronios}</b><small>neurônios</small></span>
+    <span class="kpi"><b>${DB.resumo.sinapses}</b><small>sinapses</small></span>
+    <span class="kpi"><b>${DB.resumo.sugestoes}</b><small>sugestões</small></span>
+    <span class="kpi"><b>${DB.resumo.fluxos_n8n}</b><small>fluxos n8n</small></span>
+    <span class="kpi vivo" id="kpiAtivos" title="Neurônios usados nos últimos 5 minutos"><b>0</b><small>ativos · 5 min</small></span>
+    <span class="kpi data" title="Última consolidação"><small>Consolidado em</small><b>${dt}</b></span>`;
 }
 
 // ── filtros ──
@@ -1562,7 +1577,7 @@ function aquecer() {
     n5++; n.__quente = true;
     if (performance.now() % 1 >= 0 && !caminho && !ativ) { const k = 1 - idade / QUENTE_MS; n.__halo.material.opacity = Math.max(n.__halo.material.opacity, .2 + .45 * k * (.75 + .25 * Math.sin(agora / 400))); n.__lab.visible = !PREF.semNomes; }
   }
-  const el = $('#kpiAtivos'); if (el) el.innerHTML = `<b>${n5}</b> ativos 5 min`;
+  const el = $('#kpiAtivos'); if (el) el.innerHTML = `<b>${n5}</b><small>ativos · 5 min</small>`;
 }
 setInterval(aquecer, 200);
 

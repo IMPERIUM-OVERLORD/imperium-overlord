@@ -76,7 +76,14 @@
   async function lerPDF(bytes, progresso) {
     const pdfjs = await import(PDFJS + 'pdf.min.mjs');
     pdfjs.GlobalWorkerOptions.workerSrc = PDFJS + 'pdf.worker.min.mjs';
-    const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes) }).promise;
+    // 22/12: se o worker do CDN cair, o pdf.js fica esperando para sempre; 20 s por tentativa, 2 tentativas, depois aviso claro
+    let doc = null;
+    for (let t = 1; t <= 2 && !doc; t++) {
+      const tarefa = pdfjs.getDocument({ data: new Uint8Array(bytes) });
+      doc = await Promise.race([tarefa.promise, new Promise(r => setTimeout(() => r(null), 20000))]).catch(() => null);
+      if (!doc) { try { tarefa.destroy(); } catch (e) {} }
+    }
+    if (!doc) throw new Error('Não consegui carregar o leitor de PDF (a internet oscilou). Solte o arquivo de novo.');
     const paginas = [];
     for (let n = 1; n <= doc.numPages; n++) {
       const pg = await doc.getPage(n), tc = await pg.getTextContent();
@@ -538,7 +545,9 @@
       if (parent === window) { window.name = 'ed:' + id; render(); }
     } catch (e) {
       console.error(e); pr.hidden = true;
-      st.innerHTML = `<span style="color:var(--rose)">Não consegui ler esse PDF (${esc(e.message || e)}).</span> Se ele for imagem escaneada ou protegido, cadastre o edital na aba Editais.`;
+      const rede = /leitor de PDF/.test(String(e.message || ''));   // 22/12: falha de internet ≠ PDF ruim
+      st.innerHTML = rede ? `<span style="color:var(--am)">${esc(e.message)}</span>`
+        : `<span style="color:var(--rose)">Não consegui ler esse PDF (${esc(e.message || e)}).</span> Se ele for imagem escaneada ou protegido, cadastre o edital na aba Editais.`;
     }
   }
 

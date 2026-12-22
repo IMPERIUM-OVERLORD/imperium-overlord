@@ -239,7 +239,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div>
           <div class="caixa" style="text-align:center"><h2>DEPENDÊNCIA HUMANA</h2><div class="big">${soc+arq}</div><p class="mini">de ${tot} etapas dependem de vocês · Meta: 10</p></div>
           <div class="caixa"><h2>REGRAS DO ARQUITETO <button class="leve sm" id="empEditRegras">Editar</button></h2>
-            <div class="mini" style="line-height:1.9">• Margem mínima travada: <b style="color:var(--teal)">${STATE.config.margemMinima}%</b><br>• Corte aderência: <b style="color:var(--cy)">&ge; ${STATE.config.corteAderencia}</b><br>• Adm: <b>${STATE.config.despesasAdm}%</b> · Capital: <b>${STATE.config.custoCapitalMes}%/mês</b><br>• Meta mensal: <b class="num">${brl(STATE.config.metaMensal)}</b></div>
+            <div class="mini" style="line-height:1.9">• Margem mínima travada: <b style="color:var(--teal)">${String(STATE.config.margemMinima).replace('.', ',')}%</b><br>• Corte aderência: <b style="color:var(--cy)">&ge; ${STATE.config.corteAderencia}</b><br>• Adm: <b>${STATE.config.despesasAdm}%</b> · Capital: <b>${String(STATE.config.custoCapitalMes).replace('.', ',')}%/mês</b><br>• Meta mensal: <b class="num">${brl(STATE.config.metaMensal)}</b></div>
           </div>
         </div>
       </div>
@@ -257,7 +257,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
             : selo('ok', `✓ ${fa > 360000 ? 'EPP' : 'ME'} confere: receita ${brl(fa)}`, 'LC nº 123/2006, art. 3º', 'ME até R$ 360 mil; EPP até R$ 4,8 mi de receita bruta anual.');
           return `<div class="caixa" style="margin-bottom:0">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:var(--cy)">${esc(emp.nome)}</b><span class="tag ${emp.enq==='Normal'?'t-dim':'t-ok'}">${esc(emp.enq)} · ${esc(emp.regime)}</span></div>
-            <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${getAliquota(emp.id)}%</b></div>${seloEnq}
+            <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${String(getAliquota(emp.id)).replace('.', ',')}%</b></div>${seloEnq}
             <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span>Contratos ativos (${vcs.length})</span><b class="num">${brl(valC)}</b></div>
             ${emp.teto ? `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--dim)"><span>Teto R$ 4,8 mi</span><b class="num" style="color:${pct>=80?'var(--am)':'var(--teal)'}">${emp.fatAnual==null?'faturamento a informar':pct+'% ('+brl(emp.fatAnual)+')'}</b></div><div class="auto" style="margin-top:4px"><i style="width:${pct}%;background:${pct>=80?'var(--am)':'var(--teal)'}"></i></div>` : `<div class="mini" style="margin-top:8px">Faturamento anual: <b class="num">${brl(emp.fatAnual)}</b></div>`}
           </div>`;
@@ -314,7 +314,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       </form>
       <div class="caixa">
         <div class="mini" id="sr-status" style="margin-bottom:10px">Clique em <b>Buscar no PNCP</b> para consultar editais reais ao vivo ou envie os exemplos abaixo para testar o fluxo.</div>
-        <table><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Estimado</th><th>Proposta até</th><th>Aderência</th><th>Ações</th></tr></thead>
+        <table class="srch-tab"><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Estimado</th><th>Proposta até</th><th>Aderência</th><th>Ações</th></tr></thead>
         <tbody>${itens.map((c,i) => `<tr>
           <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.municipio)} / ${esc(c.uf)}</span></td>
           <td>${esc(c.objeto)} ${c.srp?'<span class="tag t-cy">SRP</span>':''} ${c.meEpp?'<span class="tag t-ok">ME/EPP</span>':''}</td>
@@ -558,7 +558,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           simAlert = `<div class="alerta al-r"><b>✕ LANCE BLOQUEADO!</b> ${brl(simVal)} está ${brl(calc.pisoMinimo - simVal)} abaixo do piso travado pelo Arquiteto (${brl(calc.pisoMinimo)}). Alterar o piso exige decisão do Arquiteto.</div>`;
         } else {
           const mReal = ((1 - (calc.custoTotal / simVal) - (calc.aliq + calc.custoFin + calc.adm)/100) * 100).toFixed(1);
-          simAlert = `<div class="alerta al-v"><b>✓ LANCE AUTORIZADO</b> · Acima do piso (${brl(calc.pisoMinimo)}). Margem líquida estimada: <b>${mReal}%</b>.</div>`;
+          simAlert = `<div class="alerta al-v"><b>✓ LANCE AUTORIZADO</b> · Acima do piso (${brl(calc.pisoMinimo)}). Margem líquida estimada: <b>${String(mReal).replace('.', ',')}%</b>.</div>`;
         }
       }
       return `<div class="caixa">
@@ -568,15 +568,15 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         </div>
         <div class="etapas">${ETAPAS_PROP.map((et,i)=>`<div class="etapa ${i<etIdx?'feita':i===etIdx?'agora':''}" data-et="${et}"><i></i>${et}</div>`).join('')}</div>
         <div class="filtros" style="margin-bottom:14px">
-          <label>Empresa (CNPJ)<select id="prEmp">${STATE.empresas.map(e=>`<option value="${e.id}" ${e.id===sel.empresaId?'selected':''}>${esc(e.nome)} (${getAliquota(e.id)}%)</option>`).join('')}</select></label>
+          <label>Empresa (CNPJ)<select id="prEmp">${STATE.empresas.map(e=>`<option value="${e.id}" ${e.id===sel.empresaId?'selected':''}>${esc(e.nome)} (${String(getAliquota(e.id)).replace('.', ',')}%)</option>`).join('')}</select></label>
           <label>Prazo Pag. Órgão (dias)<input id="prPrazo" type="number" min="0" value="${sel.prazoPagDias||30}"></label>
           <label>Margem Planejada (%)<input id="prMargem" type="number" step="0.5" min="${STATE.config.margemMinima}" value="${sel.margemPlanejada}"></label>
           <label>Estimado Órgão (R$)<input id="prEst" type="number" value="${sel.estimadoOrgao||0}"></label>
         </div>
-        <table><thead><tr><th>Item</th><th>Qtd</th><th>Custo Un.</th><th>BDI (${calc.bdiPct.toFixed(1)}%)</th><th>Preço Un.</th><th>Total</th><th></th></tr></thead>
+        <table><thead><tr><th>Item</th><th>Qtd</th><th>Custo Un.</th><th>BDI (${calc.bdiPct.toFixed(1).replace('.', ',')}%)</th><th>Preço Un.</th><th>Total</th><th></th></tr></thead>
         <tbody>${sel.itens.map((it,idx)=>{
           const pu = (+it.custoUnit||0)*(1+calc.bdiPct/100), tot = pu*(+it.qtd||0);
-          return `<tr><td>${esc(it.nome)}</td><td class="num">${it.qtd}</td><td class="num">${brl(it.custoUnit)}</td><td class="num">${calc.bdiPct.toFixed(1)}%</td><td class="num">${brl(pu)}</td><td class="num">${brl(tot)}</td><td><button class="x" data-del-it="${idx}">✕</button></td></tr>`;
+          return `<tr><td>${esc(it.nome)}</td><td class="num">${it.qtd}</td><td class="num">${brl(it.custoUnit)}</td><td class="num">${calc.bdiPct.toFixed(1).replace('.', ',')}%</td><td class="num">${brl(pu)}</td><td class="num">${brl(tot)}</td><td><button class="x" data-del-it="${idx}">✕</button></td></tr>`;
         }).join('')}</tbody></table>
         <form id="f-add-it" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
           <input name="nome" placeholder="Novo item..." required style="flex:2;min-width:160px">
@@ -588,14 +588,14 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           <div class="kpi"><small>Estimado órgão</small><b>${brl(sel.estimadoOrgao)}</b></div>
           <div class="kpi"><small>Custo fornecedores</small><b>${brl(calc.custoTotal)}</b></div>
           ${sel.valorArrematado ? `<div class="kpi"><small>Valor arrematado</small><b style="color:var(--cy)">${brl(sel.valorArrematado)}</b><span class="mini">pelo BDI: ${brl(calc.precoTotal)}</span></div>` : `<div class="kpi"><small>Total da proposta</small><b style="color:var(--cy)">${brl(calc.precoTotal)}</b></div>`}
-          <div class="lance"><small>Piso travado (mín. ${STATE.config.margemMinima}%)</small><b>${brl(calc.pisoMinimo)}</b></div>
+          <div class="lance"><small>Piso travado (mín. ${String(STATE.config.margemMinima).replace('.', ',')}%)</small><b>${brl(calc.pisoMinimo)}</b></div>
         </div>
         <div class="caixa" style="margin-top:14px;background:rgba(2,10,18,.65)">
           <h2>TRAVA DE LANCE NA SESSÃO (SIMULADOR DO ARQUITETO)</h2>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:8px">
             <input id="inpSimLance" type="number" step="100" placeholder="Digite o lance da disputa (R$)" value="${esc(UI.lanceSimulado)}" style="width:240px">
             <button type="button" id="btnTestarLance">Verificar Piso</button>
-            <span class="mini">Tributos ${calc.aliq}% + Fin. ${calc.custoFin.toFixed(2)}% + Adm ${calc.adm}% + Margem mín. ${STATE.config.margemMinima}%</span>
+            <span class="mini">Tributos ${String(calc.aliq).replace('.', ',')}% + Fin. ${calc.custoFin.toFixed(2).replace('.', ',')}% + Adm ${String(calc.adm).replace('.', ',')}% + Margem mín. ${String(STATE.config.margemMinima).replace('.', ',')}%</span>
           </div>
           ${simAlert}
         </div>
@@ -610,7 +610,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Em montagem</small><b>${props.filter(p=>['Rascunho','Planilha','Revisão'].includes(p.etapa)).length}</b></div>
         <div class="kpi"><small>Enviadas</small><b>${props.filter(p=>p.etapa==='Enviada').length}</b></div>
         <div class="kpi"><small>Em disputa</small><b style="color:var(--am)">${props.filter(p=>p.etapa==='Disputa').length}</b></div>
-        <div class="kpi"><small>Margem planejada média</small><b style="color:var(--teal)">${medM}%</b></div>
+        <div class="kpi"><small>Margem planejada média</small><b style="color:var(--teal)">${String(medM).replace('.', ',')}%</b></div>
       </div>
       <div class="g12">
         <div class="caixa"><h2>PROPOSTAS</h2>${props.map(p=>{const c=calcPrecoProposta(p);return `<div class="prop ${p.id===UI.propSelId?'on':''}" data-sel-pr="${p.id}"><div class="org">${esc(p.orgao)} · Emp.${p.empresaId}</div><div class="obj">${esc(p.titulo)}</div><div class="pe"><span class="tag t-cy">${esc(p.etapa)}</span><span class="num">${brl(+p.valorArrematado||c.precoTotal)}</span></div></div>`;}).join('')}</div>
@@ -727,10 +727,10 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           <button type="button" class="leve" data-peca="indices">📊 Declaração de Índices ${window.__IMP_DOCS.indices.exercicio} (para assinar)</button>
         </div></div>` : ''}
       ${exHtml}
-      <div class="g21">
+      <div class="g21 doc-grade">
         <div class="caixa"><h2>COFRE · ${esc(emp.nome)} (${esc(emp.cnpj)})</h2>
-          <table><thead><tr><th>Documento</th><th>Grupo</th><th>Emissão</th><th>Validade</th><th>Situação</th><th></th></tr></thead>
-          <tbody>${docs.map(d=>{const [t,k]=sitDoc(d);return `<tr><td>${d.arquivo?`<a href="${esc(encodeURI(d.arquivo))}" target="_blank" rel="noopener" title="Abrir o PDF">📄</a> `:''}<b>${esc(d.nome)}</b><br><span class="mini">${esc(d.obs||'')}</span></td><td>${esc(d.grupo)}</td><td class="num">${dtBR(d.emissao)}</td><td class="num">${d.validade?dtBR(d.validade):'—'}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-ren="${d.id}">Renovar +90d</button> <button class="x" data-deld="${d.id}">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="vazio">Nenhum documento nesta empresa.</td></tr>'}</tbody></table>
+          <div class="rq-rolar"><table class="cofre-tab"><thead><tr><th>Documento</th><th>Grupo</th><th>Emissão</th><th>Validade</th><th>Situação</th><th></th></tr></thead>
+          <tbody>${docs.map(d=>{const [t,k]=sitDoc(d);return `<tr><td>${d.arquivo?`<a href="${esc(encodeURI(d.arquivo))}" target="_blank" rel="noopener" title="Abrir o PDF">📄</a> `:''}<b>${esc(d.nome)}</b><br><span class="mini">${esc(d.obs||'')}</span></td><td>${esc(d.grupo)}</td><td class="num">${dtBR(d.emissao)}</td><td class="num">${d.validade?dtBR(d.validade):'—'}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-ren="${d.id}">Renovar +90d</button> <button class="x" data-deld="${d.id}">✕</button></td></tr>`;}).join('')||'<tr><td colspan="6" class="vazio">Nenhum documento nesta empresa.</td></tr>'}</tbody></table></div>
         </div>
         <div>
           <div class="caixa"><h2>ALERTAS AUTOMÁTICOS</h2>
@@ -927,7 +927,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Recebido</small><b style="color:var(--teal)">${brl(soma('paga'))}</b></div>
         <div class="kpi"><small>Vencido (em atraso)</small><b style="color:var(--rose)">${brl(soma('vencida'))}</b></div>
         <div class="kpi"><small>Dias médios p/ receber</small><b>${diasMed} d</b></div>
-        <div class="kpi"><small>Margem Real Média</small><b style="color:${+margemReal>=+margemPlanMed?'var(--teal)':'var(--am)'}">${margemReal}% <span style="font-size:12px;color:var(--dim)">(plan. ${margemPlanMed}%)</span></b></div>
+        <div class="kpi"><small>Margem Real Média</small><b style="color:${+margemReal>=+margemPlanMed?'var(--teal)':'var(--am)'}">${String(margemReal).replace('.', ',')}% <span style="font-size:12px;color:var(--dim)">(plan. ${String(margemPlanMed).replace('.', ',')}%)</span></b></div>
       </div>
       <form id="f-nfat" class="caixa filtros">
         <label>Nº NF<input name="nf" required placeholder="NF 0165"></label>

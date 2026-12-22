@@ -16,7 +16,7 @@ def ok(nome, cond, info=''):
 def vigia(pg, rot):
     pg.on('console', lambda m: m.type == 'error' and erros.append(f'{rot} console: {m.text[:200]}'))
     pg.on('pageerror', lambda x: erros.append(f'{rot} pageerror: {str(x)[:200]}'))
-    pg.on('requestfailed', lambda r: 'wa.me' not in r.url and erros.append(f'{rot} requestfailed: {r.url[:120]}'))
+    pg.on('requestfailed', lambda r: 'wa.me' not in r.url and not (re.search(r'/pg-[a-z-]+\.html', r.url) and 'ERR_ABORTED' in (r.failure or '')) and erros.append(f'{rot} requestfailed: {r.url[:120]} {r.failure}'))   # 22/12: aba recarregando cancelada pelo próprio teste (troca/fecha em 50 ms) não é erro
 
 def estado(pg): return pg.evaluate("JSON.parse(localStorage.getItem('imperium.v2.state')||'null')")
 
@@ -248,6 +248,7 @@ with sync_playwright() as p:
     pe = ce.new_page(); vigia(pe, 'E')
     pe.goto(B + 'index.html#edital'); pe.wait_for_timeout(2500)
     fi = next(x for x in pe.frames if x.url.endswith('pg-edital.html'))
+    fi.wait_for_selector('#drop', state='attached', timeout=15000)   # 22/12: só manda o PDF com a tela de inserir pronta
     fi.set_input_files('#arq', files=[{'name': 'edital-teste.pdf', 'mimeType': 'application/pdf', 'buffer': pdf_teste}])
     try: pe.wait_for_selector('nav.abas button[data-ed]', timeout=60000)
     except Exception: pass
@@ -258,7 +259,14 @@ with sync_playwright() as p:
     ok('Edital: leu nº, processo, órgão e sessão do PDF', ed.get('numero') == '90012/2026' and ed.get('processo') == '23000.012345/2026-11' and 'UNIVERSIDADE' in (ed.get('orgao') or '') and ed.get('abertura') == '2099-01-15', [ed.get(k) for k in ('numero', 'processo', 'orgao', 'abertura')])
     ok('Edital: itens com qtd × unitário conferidos', [(i['qtd'], i['valorEstimadoUnit'], i.get('confere')) for i in ed.get('itens', [])] == [(500, 35.9, True), (300, 22.5, True)], [(i['nome'], i['qtd']) for i in ed.get('itens', [])])
     ok('Edital: exigências de habilitação lidas (CNPJ e atestado)', {'cnpj', 'atestado'} <= {x['id'] for x in ed.get('exigencias', [])})
-    fe = next(x for x in pe.frames if x.name.startswith('ed:'))
+    fe = None
+    for _ in range(40):   # 22/12: a aba nova nasce em about:blank e só depois carrega o pg-edital; espera até 10 s
+        fe = next((x for x in pe.frames if x.name.startswith('ed:') and 'pg-edital' in x.url), None)
+        if fe: fe.wait_for_load_state('load'); break
+        pe.wait_for_timeout(250)
+    if fe is None:   # 22/12: em vez de travar a bateria, mostra o que a página registrou
+        print('DIAGNÓSTICO edital sem aba:', [e for e in erros if e.startswith('E ')][-8:], 'frames:', [x.url[-40:] for x in pe.frames])
+        raise SystemExit(1)
     fe.fill('#desc', '10'); fe.click('#aplDesc'); fe.wait_for_timeout(500)
     ok('Edital: "preço = estimado −10%" preenche os itens', [i['valorPropUnit'] for i in edt().get('itens', [])] == [32.31, 20.25])
     with ce.expect_page(timeout=20000) as kv:

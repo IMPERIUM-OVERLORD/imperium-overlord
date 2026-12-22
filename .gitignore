@@ -3,3 +3,4 @@ testes/ruim-*.json
 testes/leads.csv
 _aistudio/
 documentos-gm/
+testes/.venv-pw/

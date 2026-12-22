@@ -143,3 +143,50 @@ html.tema-claro .imp-selo .ok{color:#047857}html.tema-claro .imp-selo .at{color:
 
 /* 21/12/2026: rótulo "FRENTE N · …" em caixa alta no topo das abas = informação avulsa (mesmo padrão da Inserir Edital e do selo do gatilho): sai da tela, o título fala sozinho */
 .topo .frente{display:none}
+
+/* 22/12/2026: Prop. Readequada · ITENS na largura toda (pedido "ficou muito comprimido, use mais o espaço da tela") */
+.rq-itens{display:grid;grid-template-columns:1fr;gap:14px}
+.rq-rolar{overflow-x:auto}
+.rq-tab{width:100%}
+.rq-tab th,.rq-tab td{vertical-align:middle}
+.rq-tab tr:not(.rq-vals)>td:nth-child(2){min-width:300px}
+.rq-tab td:nth-child(2) b{display:inline-block;margin-bottom:2px}
+.rq-tab td:nth-child(n+4):nth-child(-n+5),.rq-tab td:nth-child(7){white-space:nowrap}
+.rq-mm{display:flex;gap:6px;flex-wrap:nowrap}
+.rq-mm input{width:112px!important}
+@media (max-width:900px){.rq-mm{flex-wrap:wrap}.rq-tab td:nth-child(2){min-width:220px}}
+.rq-itens>*{min-width:0}
+@media (max-width:1100px){.rq-tab td:nth-child(2){min-width:240px;width:auto}.rq-mm input{width:100px!important}}
+#f-add-it{display:grid;grid-template-columns:64px 64px minmax(220px,1fr) 80px 90px 130px 130px auto;gap:10px;align-items:end}
+#f-add-it label{min-width:0;margin:0}#f-add-it input{width:100%!important;box-sizing:border-box}#f-add-it button{height:38px;white-space:nowrap}
+@media (max-width:1100px){#f-add-it{grid-template-columns:repeat(4,minmax(0,1fr))}#f-add-it label[style*="flex:2"]{grid-column:span 2}}
+
+/* 22/12/2026: revisão de layout · colunas de texto que ficavam espremidas */
+.doc-grade{grid-template-columns:minmax(0,3fr) minmax(300px,1fr)}
+.cofre-tab{width:100%}.cofre-tab td:first-child{min-width:280px}.cofre-tab td:nth-child(3),.cofre-tab td:nth-child(4){white-space:nowrap}
+.srch-tab td:nth-child(2){min-width:300px}.srch-tab td:nth-child(3){max-width:200px}
+@media (max-width:1050px){.doc-grade{grid-template-columns:1fr}}
+.alerta .alerta-base{display:block;margin-top:4px;font-size:11.5px;opacity:.7;font-weight:400}
+/* 22/12/2026: barra "Importar dados / Começar do zero / Backup…" (Empresa) deixa de flutuar por cima da tabela: vira rodapé fixo; o conteúdo rola acima dela */
+body:has(> .acoes-sistema){display:flex;flex-direction:column;height:100vh}
+body:has(> .acoes-sistema) > #view-empresa{flex:1 1 auto;min-height:0;height:auto!important}
+.acoes-sistema{position:static!important;flex:none;display:flex!important;justify-content:flex-end;flex-wrap:wrap;gap:6px;margin:0!important;padding:10px 36px 12px 96px!important;border-top:1px solid rgba(148,163,184,.14);background:rgba(2,6,12,.92)!important}
+html.tema-claro .acoes-sistema{background:rgba(248,250,252,.95)!important;border-top-color:rgba(15,23,42,.1)}
+@media(min-width:1300px){html.om:not(.om-sem-zoom) body:has(> .acoes-sistema){height:calc(100vh / 1.3)}}
+@media(min-width:1800px){html.om:not(.om-sem-zoom) body:has(> .acoes-sistema){height:calc(100vh / 1.5)}}
+.acoes-sistema{align-items:center}.acoes-sistema button{height:auto!important;min-height:0!important;padding:6px 12px!important;font-size:12.5px!important;line-height:1.3!important;border-radius:8px!important}
+.acoes-sistema::after{display:none!important}
+.rq-spec-bt{all:unset;cursor:pointer;font-size:12px;font-weight:600;color:var(--dim,#8fa3b8);margin-top:3px;display:inline-block}
+.rq-spec-bt:hover,.rq-spec-bt[aria-expanded="true"]{color:var(--cy,#38bdf8)}
+.rq-spec-bt:focus-visible{outline:2px solid var(--cy,#38bdf8);outline-offset:2px;border-radius:4px}
+.rq-spec>td{padding-top:0!important;border-top:0!important}
+/* 22/12: especificação aberta = folha de caderno na largura toda, valores do item logo abaixo */
+.rq-spec>td{padding:4px 0 6px!important}
+.rq-spec textarea{display:block;width:100%!important;box-sizing:border-box;min-height:220px;resize:vertical;font:400 13.5px/26px Montserrat,system-ui,sans-serif!important;padding:6px 18px 6px 62px!important;border-radius:10px!important;
+  background-color:#0b1424!important;background-image:linear-gradient(90deg,transparent 46px,rgba(244,114,182,.35) 46px,rgba(244,114,182,.35) 47px,transparent 47px),repeating-linear-gradient(180deg,transparent 0,transparent 25px,rgba(56,189,248,.16) 25px,rgba(56,189,248,.16) 26px)!important;
+  background-attachment:local!important;background-position:0 6px!important;color:#dbe7f3!important;border:1px solid rgba(56,189,248,.22)!important}
+html.tema-claro .rq-spec textarea{background-color:#fffdf6!important;background-image:linear-gradient(90deg,transparent 46px,rgba(225,29,72,.35) 46px,rgba(225,29,72,.35) 47px,transparent 47px),repeating-linear-gradient(180deg,transparent 0,transparent 25px,rgba(2,132,199,.18) 25px,rgba(2,132,199,.18) 26px)!important;color:#1e293b!important;border-color:rgba(2,132,199,.25)!important}
+.rq-tab tr.rq-aberto>td{border-bottom:0!important}
+.rq-vals>td{border-top:0!important;padding-top:4px!important;padding-bottom:12px!important}
+.rq-vals>td:first-child{text-align:right;vertical-align:middle;padding-right:12px!important}
+html .pagina .rq-spec-bt,html.tema-claro .pagina .rq-spec-bt{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:12px!important;font-weight:600!important;color:#64748b!important}html .pagina .rq-spec-bt:hover,html .pagina .rq-spec-bt[aria-expanded="true"]{color:var(--cy,#0284c7)!important;text-decoration:underline}
