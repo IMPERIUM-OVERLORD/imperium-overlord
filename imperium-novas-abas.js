@@ -12,7 +12,30 @@
   // ═══ processo por edital (20/12): cada edital tem o seu espaço de trabalho; s.readequada = o processo ATIVO,
   //     s.processos[editalId] guarda os outros. Campos nascem do cadastro do edital (aba Editais/Search) e da empresa.
   const M = () => window.IMP_MODELOS;
+  // 21/12/2026: coisas de validação do Thiago (pós-disputa, auditoria de layout) só aparecem no PC dele (127.0.0.1/localhost),
+  // nunca no site que o sócio usa. Liga em outro lugar com localStorage imperiumArquiteto = '1'.
+  const REFINO = (() => { try { const h = (window.top || window).location.hostname; return /^(127\.0\.0\.1|localhost|\[::1\])$/.test(h) || localStorage.getItem('imperiumArquiteto') === '1'; } catch (e) { return /^(127\.0\.0\.1|localhost)$/.test(location.hostname); } })();
   const up = v => String(v || '').toUpperCase();
+  // 21/12/2026: selo do gatilho de inexequibilidade conferido na hora (antes era a norma crua em CAIXA ALTA no topo da Exequibilidade)
+  function seloGatilho(s, r, gat) {
+    const e = (s.editais || []).find(x => x.id === r.editalId) || {};
+    const E071 = r.editalId === 'ed_remanso_071' && window.IMP_MODELOS && window.IMP_MODELOS.EDITAL_071;   // PE 071: gatilho lido do edital (item 10.3.1)
+    const ed = +e.gatilhoPct || +e.gatilhoInexequibilidadePct || (E071 ? +E071.gatilhoPct : 0), pag = e.fontes && e.fontes.gatilhoPct && e.fontes.gatilhoPct.p;
+    const norma = String(r.normaInexeq || e.decretoInexequibilidade || '').trim();
+    let cls, txt;
+    if (ed && ed === gat) { cls = 'ok'; txt = `✓ Gatilho ${gat}% confere com o edital${pag ? ` (p. ${pag})` : ''}`; }
+    else if (ed) { cls = 'at'; txt = `! Gatilho ${gat}% difere do edital (${ed}%): confira`; }
+    else if (gat === 50) { cls = 'ok'; txt = '✓ Gatilho 50% = padrão federal (IN SEGES/ME nº 73/2022, art. 34)'; }
+    else { cls = 'at'; txt = `◌ Gatilho ${gat}% sem fonte no edital: confira`; }
+    const base = norma || (gat === 50 ? 'IN SEGES/ME nº 73/2022, art. 34 · Lei nº 14.133/2021, art. 59' : 'Lei nº 14.133/2021, art. 59');
+    if (!document.getElementById('exq-selo-css')) { const st = document.createElement('style'); st.id = 'exq-selo-css';
+      st.textContent = '.exq-selo{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font:500 12px Montserrat,system-ui,sans-serif;letter-spacing:0}'
+        + '.exq-selo b{font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid}.exq-selo .ok{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}'
+        + '.exq-selo .at{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}.exq-selo span{opacity:.7}'
+        + 'html.tema-claro .exq-selo .ok{color:#047857}html.tema-claro .exq-selo .at{color:#b45309}';
+      document.head.appendChild(st); }
+    return `<div class="exq-selo" title="Gatilho de inexequibilidade: abaixo dele o órgão presume inexequível e abre diligência (presunção relativa, TCU Acórdão 465/2024-Plenário)."><b class="${cls}">${esc(txt)}</b><span>Base: ${esc(base)}</span></div>`;
+  }
   function numeroDoEdital(ed) {
     if (ed.numero) return ed.numero;
     const m = String(ed.objeto || '').match(/(?:PE|PREG[ÃA]O[^0-9]{0,20}|N[ºo°]\s*)\s*(\d{1,4}\s*\/\s*\d{4})/i) || String(ed.pncpId || '').match(/-(\d{4})-(\d+)$/);
@@ -112,6 +135,45 @@
     </body></html>`;
   }
 
+  // 21/12/2026: o aviso de inexequibilidade virou um cartão (posição do lote × limite, norma do edital e base legal separadas)
+  const pctBR = v => (+v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%';
+  function cartaoExequibilidade(r, razao, gat, prop, est) {
+    const partes = String(r.normaInexeq || '').split(/\s*·\s*/).filter(Boolean);
+    const normaEdital = partes.find(x => !/14\.133/.test(x)) || '';
+    const limite = est * gat / 100, abaixo = razao < gat, larg = Math.max(0, Math.min(100, razao));
+    if (!abaixo) return `<div class="rq-exq ok"><div class="rq-exq-cab"><span class="rq-selo">✓ Dentro do limite de exequibilidade</span><span class="rq-ref">${esc(normaEdital || 'Lei nº 14.133/2021, art. 59')}</span></div>
+      <p>Lote em <b>${pctBR(razao)}</b> do valor estimado, acima do limite de ${gat}% (${brl(limite)}). Não há presunção de inexequibilidade.</p>
+      <div class="rq-barra" role="img" aria-label="${pctBR(razao)} do estimado; limite ${gat}%"><i style="width:${larg}%"></i><em style="left:${gat}%"><span>${gat}%</span></em></div></div>`;
+    return `<div class="rq-exq"><div class="rq-exq-cab"><span class="rq-selo">Presunção de inexequibilidade</span><span class="rq-ref">${esc(normaEdital || 'Lei nº 14.133/2021, art. 59, III')}</span></div>
+      <p>O lote está em <b>${pctBR(razao)}</b> do valor estimado (${brl(prop)} de ${brl(est)}), abaixo do limite de <b>${gat}%</b> (${brl(limite)})${normaEdital ? ` previsto no ${esc(normaEdital)}` : ''}.</p>
+      <div class="rq-barra" role="img" aria-label="${pctBR(razao)} do estimado; limite ${gat}%"><i style="width:${larg}%"></i><em style="left:${gat}%"><span>${gat}%</span></em></div>
+      <div class="rq-exq-pe"><small>A presunção é relativa: a licitante demonstra a viabilidade dos preços com a planilha de composição de custos na diligência (Lei nº 14.133/2021, art. 59, § 2º; TCU, Acórdão 465/2024-Plenário).</small>
+      <button type="button" class="leve" id="btnExqCard">Abrir planilha <span aria-hidden="true">→</span></button></div></div>`;
+  }
+  if (!document.getElementById('rq-estilo')) {
+    const st = document.createElement('style'); st.id = 'rq-estilo';
+    st.textContent = `
+      .rq-acoes{display:flex;flex-direction:column;align-items:stretch;gap:8px;min-width:270px;margin-left:auto;align-self:flex-end}
+      .pagina button.rq-primario{display:flex;align-items:center;gap:12px;padding:10px 16px;text-align:left}
+      .rq-primario .rq-ico{flex:none;opacity:.9}.rq-primario b{display:block;font-size:14px;letter-spacing:.2px}
+      .rq-primario small{display:block;font-size:11.5px;opacity:.78;font-weight:400;margin-top:2px}
+      .rq-sec{display:flex;gap:8px}.rq-sec button{flex:1;font-size:12.5px;white-space:nowrap}
+      .rq-exq{border:1px solid color-mix(in srgb,var(--am) 38%,transparent);background:color-mix(in srgb,var(--am) 6%,transparent);border-left:4px solid var(--am);border-radius:10px;padding:12px 16px;margin:4px 0 12px}
+      .rq-exq.ok{border-color:color-mix(in srgb,var(--teal) 34%,transparent);background:color-mix(in srgb,var(--teal) 5%,transparent);border-left-color:var(--teal)}
+      .rq-exq-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+      .rq-selo{font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--am)}.rq-exq.ok .rq-selo{color:var(--teal)}
+      .rq-ref{font-size:11.5px;color:var(--dim);border:1px solid var(--borda);border-radius:999px;padding:2px 10px}
+      .rq-exq p{margin:0 0 10px;font-size:13.5px;line-height:1.5;color:var(--fg)}
+      .rq-barra{position:relative;height:8px;border-radius:99px;background:color-mix(in srgb,var(--fg) 9%,transparent);margin:6px 0 18px}
+      .rq-barra i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--am)}.rq-exq.ok .rq-barra i{background:var(--teal)}
+      .rq-barra em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--fg);opacity:.7;font-style:normal}
+      .rq-barra em span{position:absolute;top:16px;left:50%;transform:translateX(-50%);font-size:10.5px;color:var(--dim);white-space:nowrap}
+      .rq-exq-pe{display:flex;justify-content:space-between;align-items:center;gap:14px}.rq-exq-pe small{color:var(--dim);font-size:11.5px;line-height:1.45}
+      .rq-exq-pe button{white-space:nowrap}
+      @media (max-width:720px){.rq-acoes{min-width:0;width:100%}.rq-sec{flex-direction:column}.rq-exq-pe{flex-direction:column;align-items:flex-start}}`;
+    document.head.appendChild(st);
+  }
+
   function renderReadequada() {
     const view = $('#view-readequada'); if (!view) return;
     const s = carregarEstado(), r = s.readequada, Mo = M(), loteSel = lotesDe(r).includes(r.loteFiltro) ? r.loteFiltro : 'TODOS';
@@ -125,17 +187,18 @@
 
     view.innerHTML = `
       <div class="topo">
-        <div><span class="frente">PÓS-DISPUTA · PROPOSTA NO LAYOUT APROVADO (MODELO GM)</span><h1>PROPOSTA READEQUADA</h1>
+        <div><h1>PROPOSTA READEQUADA</h1>
         <p class="sub">Escolha o edital: os campos vêm do cadastro do edital e da empresa. Ajuste itens e valores e gere a proposta pronta para assinar.</p></div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="leve" id="btnIrExeq">📊 Ver Exequibilidade</button>
-          ${ehExemplo ? '<button type="button" class="leve" id="btnDocValidacao">📄 Documento de Validação (Empresa)</button>' : ''}
-          <button type="button" class="ok" id="btnPropFinal">🖨 Gerar Proposta Comercial</button>
+        <div class="rq-acoes">
+          <button type="button" class="ok rq-primario" id="btnPropFinal"><svg class="rq-ico" aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg><span><b>Gerar proposta comercial</b><small>PDF no layout GM, pronto para assinar</small></span></button>
+          <div class="rq-sec">
+            <button type="button" class="leve" id="btnIrExeq">Planilha de exequibilidade <span aria-hidden="true">→</span></button>
+          </div>
         </div>
       </div>
       ${falta.length ? `<div class="alerta al-a">! Falta preencher: <b>${esc(falta.join(', '))}</b>. O documento sai com esses campos em branco.</div>` : ''}
       ${acimaEst ? '<div class="alerta al-r">✕ Há item acima do valor estimado do edital (risco de desclassificação).</div>' : ''}
-      ${estVis && razao < gat ? `<div class="alerta al-a">! INEXEQUIBILIDADE PRESUMIDA (${esc(r.normaInexeq || 'Lei 14.133/2021, art. 59')}): lote em <b>${razao.toFixed(2)}%</b> do estimado (abaixo de ${gat}% = ${brl(estVis*gat/100)}). Leve a planilha da aba Exequibilidade na diligência.</div>` : ''}
+      ${estVis ? cartaoExequibilidade(r, razao, gat, propVis, estVis) : ''}
       <div class="kpis">
         <div class="kpi"><small>Estimado do Lote</small><b>${estVis ? brl(estVis) : '—'}</b></div>
         <div class="kpi"><small>Total Readequada</small><b style="color:var(--cy)">${brl(propVis)}</b></div>
@@ -190,9 +253,10 @@
             <button class="leve">+ Item</button>
           </form>
         </div>
-        ${ehExemplo ? `<div class="caixa"><h2>AUDITORIA DE LAYOUT (GM × EDITAL)</h2>
+        ${ehExemplo && REFINO ? `<details class="caixa refino-arq"><summary><b>🔧 REFINO DO ARQUITETO</b> <span class="mini">· pós-disputa: validação do layout GM × edital (só no seu PC, o sócio não vê)</span></summary>
+          <div style="margin-top:10px"><button type="button" class="leve" id="btnDocValidacao">Relatório de validação do layout</button></div>
           <ul class="chk">${PE071.validacaoLayout.map(c => `<li><span class="i ${c.status==='COMPATIVEL'?'ok':c.status==='INCOMPATIVEL'?'no':'at'}">${c.status==='COMPATIVEL'?'✓':c.status==='INCOMPATIVEL'?'✕':'!'}</span><span><b>${esc(c.campo)}</b><br><span class="mini">${esc(c.obs)}</span></span></li>`).join('')}</ul>
-        </div>` : ''}
+        </details>` : ''}
       </div>`;
 
     ligarComuns(view);
@@ -212,6 +276,7 @@
       toast('Item incluído.');
     };
     $('#btnIrExeq').onclick = () => irParaAba('exequibilidade');
+    if ($('#btnExqCard')) $('#btnExqCard').onclick = () => irParaAba('exequibilidade');
     $('#btnRatear').onclick = () => {
       const alvo = +$('#rqAlvo').value; if (!alvo || !estVis) return toast('Informe o valor e os estimados dos itens.');
       const fator = alvo / estVis;
@@ -236,8 +301,26 @@
     view.querySelectorAll('[data-pc]').forEach(el => el.onchange = () => salvarEstado(st => { st.readequada[el.dataset.pc] = el.type === 'number' ? +el.value : el.value.trim(); }));
   }
 
+  // 21/12: topo da Exequibilidade em 3 cartões (edital · parâmetros da conta · justificativa técnica)
+  const EXQ_CSS = `.exq-param{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin:18px 0 16px}
+.exq-param>.exq-card:first-child>label{font-size:0;gap:0}   /* o título do cartão já diz "Edital em trabalho" */
+.exq-card{background:var(--bg2,rgba(6,18,36,.6));border:1px solid var(--borda,rgba(56,189,248,.22));border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.exq-card.exq-larga{grid-column:1/-1}
+.exq-card header{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cy,#38bdf8)}
+.exq-card header b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:10.5px;letter-spacing:0}
+.exq-card header span{margin-left:auto;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.6;font-size:11.5px}
+.exq-card label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.92;min-width:0}
+.exq-card select,.exq-card textarea,.exq-card input{width:100%;box-sizing:border-box;text-transform:none;letter-spacing:0;font-size:13.5px}
+.exq-card textarea{resize:vertical;min-height:64px;line-height:1.45;font-family:inherit}
+.exq-card small{text-transform:none;letter-spacing:0;font-size:11.5px;opacity:.68;line-height:1.35}
+.exq-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.exq-un{position:relative;display:block}.exq-un input{padding-right:30px;text-align:right;font-variant-numeric:tabular-nums}
+.exq-un i{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;opacity:.6;pointer-events:none}
+.exq-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;opacity:.8}.exq-meta b{font-weight:700;opacity:1}
+@media (max-width:980px){.exq-param,.exq-2{grid-template-columns:1fr}}`;
   function renderExequibilidade() {
     const view = $('#view-exequibilidade'); if (!view) return;
+    if (!document.getElementById('exq-css')) { const st = document.createElement('style'); st.id = 'exq-css'; st.textContent = EXQ_CSS; document.head.appendChild(st); }
     const s = carregarEstado(), r = s.readequada, cfg = s.config, Mo = M(), loteSel = lotesDe(r).includes(r.loteFiltro) ? r.loteFiltro : 'TODOS';
     const itensVis = loteSel === 'TODOS' ? r.itens : r.itens.filter(x => x.lote === loteSel);
     // conta do modelo GM (decisão do Thiago 20/12): custo s/ tributos (composição) + Simples sobre o preço; sem despesa adm. em dobro
@@ -255,17 +338,29 @@
       : `✓ EXEQUÍVEL E ACIMA DE ${gat}%: lucro líquido estimado de ${brl(lucro)}.`;
 
     view.innerHTML = `
-      <div class="topo"><div><span class="frente">${esc(up(r.normaInexeq || 'Lei 14.133/2021, art. 59'))} · GATILHO ${gat}%</span><h1>EXEQUIBILIDADE</h1>
+      <div class="topo"><div>${seloGatilho(s, r, gat)}<h1>EXEQUIBILIDADE</h1>
         <p class="sub">Composição de custos por item do edital em trabalho, trava do gatilho de inexequibilidade e a justificativa no layout aprovado.</p></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button type="button" class="leve" id="btnIrGar">⛏ Ir p/ Garimpo</button>
           <button type="button" class="ok" id="btnDiligencia">🖨 Gerar Demonstração de Exequibilidade</button>
         </div></div>
-      <div class="caixa filtros">${seletorEdital(s)}
-        ${campo('aliqTributos', 'Tributos s/ preço (%)', aliq, 'number', 'step="0.01" min="0"')}
-        ${campo('gatilhoPct', 'Gatilho (%)', gat, 'number', 'min="0" max="100"')}
-        ${campo('insumos', 'Insumos comprados em escala (texto)', r.insumos, 'text', 'placeholder="ex.: tecido, zíperes, aviamentos"')}
-        ${campo('conformidade', 'Conformidade técnica / laudos (texto)', r.conformidade, 'text', 'placeholder="normas e laudos exigidos no TR"')}
+      <div class="exq-param">
+        <section class="exq-card"><header><b>1</b>Edital em trabalho</header>
+          ${seletorEdital(s)}
+          <div class="exq-meta"><span>Pregão <b>${esc(r.pregao || '—')}</b></span><span>Processo <b>${esc(r.processo || '—')}</b></span><span>${lotesDe(r).length} lote(s)</span><span>Estimado ${loteSel === 'TODOS' ? 'total' : 'do lote ' + esc(loteSel)} <b>${est ? brl(est) : '—'}</b></span></div>
+        </section>
+        <section class="exq-card"><header><b>2</b>Parâmetros da conta</header>
+          <div class="exq-2">
+            <label>Tributos sobre o preço<span class="exq-un"><input data-pc="aliqTributos" type="number" step="0.01" min="0" value="${aliq}"><i>%</i></span><small>Simples Nacional sobre o preço (conta GM)</small></label>
+            <label>Gatilho de inexequibilidade<span class="exq-un"><input data-pc="gatilhoPct" type="number" min="0" max="100" value="${gat}"><i>%</i></span><small>${est ? '= ' + brl(est * gat / 100) + ' · ' : ''}${esc(r.normaInexeq || 'Lei 14.133/2021, art. 59')}</small></label>
+          </div>
+        </section>
+        <section class="exq-card exq-larga"><header><b>3</b>Justificativa técnica<span>entra no texto da demonstração</span></header>
+          <div class="exq-2">
+            <label>Insumos comprados em escala<textarea data-pc="insumos" rows="3" placeholder="ex.: tecido, zíperes, aviamentos">${esc(r.insumos || '')}</textarea></label>
+            <label>Conformidade técnica e laudos<textarea data-pc="conformidade" rows="3" placeholder="normas e laudos exigidos no TR">${esc(r.conformidade || '')}</textarea></label>
+          </div>
+        </section>
       </div>
       ${subabasLote(r, loteSel, 'lote')}
       <div class="alerta ${cls}">${msg}</div>

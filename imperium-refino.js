@@ -325,3 +325,9 @@
     };
   });
 })();
+
+// 21/12/2026 · selo padrão (estilo em imperium-refino.css › .imp-selo): impSelo('ok'|'at'|'er'|'sd', fato conferido, base legal, dica do tooltip)
+window.impSelo = (cls, txt, base, dica) => {
+  const e = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  return `<div class="imp-selo"${dica ? ` title="${e(dica)}"` : ''}><b class="${e(cls)}">${e(txt)}</b>${base ? `<span>Base: ${e(base)}</span>` : ''}</div>`;
+};

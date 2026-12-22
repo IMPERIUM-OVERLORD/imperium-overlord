@@ -7,7 +7,7 @@ Os valores reais são lidos do PERFIL_GM em imperium-modelos.js: este script nã
 
 Uso: python3 -I publicar_site.py [--novo-historico]   (--novo-historico = 1 commit só, apaga o histórico do repo)
 """
-import re, subprocess, sys, time, urllib.request
+import pathlib, re, subprocess, sys, time, urllib.request
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
@@ -47,7 +47,19 @@ def trocas(r):
     return t
 
 
+def licitacao_em_validacao():
+    """21/12/2026: o Thiago pôs o IMPERIUM no cérebro como o neurônio Licitação, status 'validando', e pediu que nada suba até ele validar."""
+    nota = pathlib.Path.home() / 'basic-memory' / 'thiago' / 'licitacao.md'
+    if not nota.exists(): return False
+    m = re.search(r'^status:\s*(\S+)', nota.read_text(encoding='utf-8', errors='ignore').split('---')[1] if nota.read_text(encoding='utf-8', errors='ignore').startswith('---') else '', re.M)
+    return bool(m and m.group(1).strip('"\'') == 'validando')
+
+
 def main():
+    if licitacao_em_validacao():
+        print('PARADO: o neurônio Licitação está em VALIDAÇÃO (~/basic-memory/thiago/licitacao.md, status: validando).')
+        print('O Thiago pediu que nada do IMPERIUM suba até ele validar. Quando ele validar, troque o status para ativo.')
+        sys.exit(3)
     r = reais()
     if not PUB.exists():
         sh('gh', 'repo', 'clone', REPO, str(PUB), '--', '-q')

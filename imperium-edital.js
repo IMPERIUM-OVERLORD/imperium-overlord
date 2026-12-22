@@ -462,7 +462,7 @@
   #view-edital table.ed input[data-c=nome]{min-width:200px}#view-edital table.ed input[data-c=unidade]{min-width:58px}#view-edital table.ed input[data-c=qtd]{min-width:66px}#view-edital table.ed input[data-c=valorEstimadoUnit],#view-edital table.ed input[data-c=valorPropUnit],#view-edital table.ed input[data-c=custoUnit]{min-width:84px}#view-edital table.ed input[data-c=marca],#view-edital table.ed input[data-c=modelo]{min-width:86px}#view-edital table.ed input[data-c=lote],#view-edital table.ed input[data-c=item]{width:44px}
   #view-edital table.ed tr.fora>td{opacity:.42}   /* na célula: a animação de entrada da linha não apaga o esmaecido */
   #view-edital .rodape-acao{position:sticky;bottom:0;z-index:5;margin-top:18px;background:linear-gradient(180deg,rgba(2,10,18,.86),rgba(2,10,18,.98));border:1px solid var(--bordahi);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
-  @media (min-width:760px){#view-edital .rodape-acao{padding-left:150px}}   /* o botão 📚 Mestre fica fixo no canto esquerdo */
+  @media (min-width:760px){#view-edital .rodape-acao{padding-left:84px}}   /* o ícone do Mestre flutua no canto esquerdo */
   #view-edital .rodape-acao .pend{flex:1;min-width:240px;font-size:12.5px;color:var(--dim)}
   #view-edital button.concluir{font-weight:800;padding:12px 22px;font-size:14.5px}
   #view-edital .pecas label{flex-direction:row;align-items:center;gap:10px;text-transform:none;letter-spacing:0;font-size:13.5px;color:var(--fg);padding:8px 10px;border:1px solid var(--borda);border-radius:10px}
@@ -481,12 +481,12 @@
   function telaInserir() {
     const s = ler(), eds = (s.editais || []).slice().sort((a, b) => String(b.importado || '').localeCompare(String(a.importado || '')));
     view.innerHTML = `
-      <div class="topo"><div><span class="frente">FRENTE 3 · EDITAL → DOCUMENTOS</span><h1>INSERIR EDITAL</h1>
+      <div class="topo"><div><h1>INSERIR EDITAL</h1>
         <p class="sub">Solte o PDF do edital. O cérebro lê, cria uma aba só para ele e já abre o formulário preenchido: você confere, ajusta e clica em <b>Concluir</b> para gerar os documentos.</p></div></div>
       <div class="caixa"><label class="drop" id="drop" tabindex="0"><b>📄 Solte aqui o PDF do edital</b><span class="mini">ou clique para escolher · a leitura acontece no seu navegador, nada é enviado</span>
         <input type="file" id="arq" accept="application/pdf,.pdf" hidden></label>
         <div id="status" class="mini" style="margin-top:10px" role="status"></div><div class="prog" hidden><i></i></div></div>
-      <div class="caixa secao lista-ed"><h2>EDITAIS NO CÉREBRO <span class="mini">abrir = cria/mostra a aba do edital</span></h2>
+      <div class="caixa secao lista-ed"><h2>EDITAIS NO CÉREBRO</h2>
         ${eds.length ? `<table><thead><tr><th>Edital</th><th>Órgão</th><th>Objeto</th><th>Sessão</th><th>Situação</th><th></th></tr></thead><tbody>
         ${eds.map(e => `<tr><td><b>${esc(e.numero || '—')}</b></td><td>${esc(e.orgao)}</td><td class="mini">${esc(String(e.objeto || '').slice(0, 110))}</td><td>${dtBR(e.abertura)}</td>
           <td>${e.kit ? `<span class="tag t-ok">Kit gerado ${dtBR(e.kit.geradoEm)}</span>` : e.importado ? '<span class="tag t-am">Formulário em aberto</span>' : '<span class="tag t-dim">Cadastrado à mão</span>'}</td>

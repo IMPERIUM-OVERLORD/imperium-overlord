@@ -243,15 +243,21 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           </div>
         </div>
       </div>
-      <h2>ESTRUTURA MULTI-CNPJ & TETO ME/EPP (LC 123/2006)</h2>
+      <h2>Estrutura multi-CNPJ e enquadramento</h2>
       <div class="g3">
         ${STATE.empresas.map(emp => {
           const vcs = STATE.contratos.filter(c=>c.emp===emp.id && c.fim>=hojeISO());
           const valC = vcs.reduce((s,c)=>s+c.valorTotal,0);
           const pct = emp.teto ? Math.min(100, Math.round((emp.fatAnual/emp.teto)*100)) : 0;
+          // 21/12: enquadramento conferido na hora (selo padrão): ME até R$ 360 mil, EPP até R$ 4,8 mi de receita bruta anual
+          const selo = window.impSelo || ((c, t) => `<div class="mini">${esc(t)}</div>`), fa = emp.fatAnual, eq = String(emp.enq || '');
+          const seloEnq = emp.enq === 'Normal' ? '' : fa == null ? selo('sd', '◌ Faturamento anual a informar: enquadramento não conferido', 'LC nº 123/2006, art. 3º', 'Sem a receita bruta anual não dá para conferir ME/EPP.')
+            : fa > 4800000 ? selo('er', `✕ Receita ${brl(fa)} acima do teto de EPP (R$ 4,8 mi)`, 'LC nº 123/2006, art. 3º, II', 'Acima do teto perde o tratamento de ME/EPP (cotas, empate ficto, regularidade tardia).')
+            : /\bME\b|MICRO/i.test(eq) && !/EPP|PEQUENO/i.test(eq) && fa > 360000 ? selo('at', `! Receita ${brl(fa)} acima do teto de ME (R$ 360 mil): enquadrar como EPP`, 'LC nº 123/2006, art. 3º, I e II', 'Continua com os benefícios, mas o porte declarado tem de ser EPP.')
+            : selo('ok', `✓ ${fa > 360000 ? 'EPP' : 'ME'} confere: receita ${brl(fa)}`, 'LC nº 123/2006, art. 3º', 'ME até R$ 360 mil; EPP até R$ 4,8 mi de receita bruta anual.');
           return `<div class="caixa" style="margin-bottom:0">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b style="color:var(--cy)">${esc(emp.nome)}</b><span class="tag ${emp.enq==='Normal'?'t-dim':'t-ok'}">${esc(emp.enq)} · ${esc(emp.regime)}</span></div>
-            <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${getAliquota(emp.id)}%</b></div>
+            <div class="mini">CNPJ ${esc(emp.cnpj)} · Alíquota: <b>${getAliquota(emp.id)}%</b></div>${seloEnq}
             <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px"><span>Contratos ativos (${vcs.length})</span><b class="num">${brl(valC)}</b></div>
             ${emp.teto ? `<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:12px;color:var(--dim)"><span>Teto R$ 4,8 mi</span><b class="num" style="color:${pct>=80?'var(--am)':'var(--teal)'}">${emp.fatAnual==null?'faturamento a informar':pct+'% ('+brl(emp.fatAnual)+')'}</b></div><div class="auto" style="margin-top:4px"><i style="width:${pct}%;background:${pct>=80?'var(--am)':'var(--teal)'}"></i></div>` : `<div class="mini" style="margin-top:8px">Faturamento anual: <b class="num">${brl(emp.fatAnual)}</b></div>`}
           </div>`;
@@ -399,16 +405,19 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
             <form id="f-add-risco" style="display:flex;gap:6px"><input name="txt" placeholder="Risco..." required style="flex:1"><select name="nivel"><option value="alto">Alto</option><option value="medio">Médio</option></select><button class="leve sm">+</button></form>
           </div>
         </div>
-        <div class="caixa" style="margin:14px 0 0;background:rgba(2,10,18,.65)">
-          <h2>PROTOCOLO DE DECISÃO DO SÓCIO</h2>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end">
-            <label style="flex:1;min-width:220px">Motivo obrigatório<input id="ed-motivo" value="${esc(sel.motivo||'')}" placeholder="Ex.: Aderência >= 70, atestado validado e margem ok"></label>
-            <button type="button" class="ok" data-dec="VAI">✓ VAI</button>
-            <button type="button" class="alerta" data-dec="VAI COM IMPUGNAÇÃO">! VAI C/ IMPUGNAÇÃO</button>
-            <button type="button" class="perigo" data-dec="NÃO VAI">✕ NÃO VAI</button>
-            <button type="button" id="btnCriarProp" style="margin-left:auto">→ Montar Proposta</button>
+        ${(() => {   // 21/12: protocolo no padrão (motivo inteiro à vista, decisão registrada marcada, botões alinhados)
+          const dec = sel.decisao && sel.decisao !== 'Pendente' ? sel.decisao : '', mot = sel.motivo || '';
+          const tom = dec === 'VAI' ? 'ok' : dec === 'NÃO VAI' ? 'no' : dec ? 'am' : '';
+          const bt = (d, cls, rot) => `<button type="button" class="${cls}" data-dec="${d}" aria-pressed="${dec === d}">${rot}</button>`;
+          return `<div class="caixa protocolo">
+          <div class="proto-topo"><h2>PROTOCOLO DE DECISÃO DO SÓCIO</h2><span class="proto-atual ${tom}">${dec ? `Decisão registrada: <b>${esc(dec)}</b>` : 'Sem decisão registrada'}</span></div>
+          <label class="proto-motivo" for="ed-motivo">Motivo obrigatório <span>· fica no histórico do edital</span></label>
+          <textarea id="ed-motivo" rows="${Math.min(4, Math.max(2, Math.ceil(mot.length / 120)))}" placeholder="Ex.: Aderência ≥ 70, atestado validado e margem ok">${esc(mot)}</textarea>
+          <div class="proto-acoes">
+            <div class="proto-dec" role="group" aria-label="Decisão do sócio">${bt('VAI', 'ok', '✓ VAI')}${bt('VAI COM IMPUGNAÇÃO', 'alerta', '! VAI C/ IMPUGNAÇÃO')}${bt('NÃO VAI', 'perigo', '✕ NÃO VAI')}</div>
+            <button type="button" id="btnCriarProp" class="proto-prox">Montar Proposta →</button>
           </div>
-        </div>
+        </div>`; })()}
       </div>`;
     })() : '';
 
@@ -727,8 +736,17 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           <div class="caixa"><h2>ALERTAS AUTOMÁTICOS</h2>
             ${docs.filter(d=>sitDoc(d)[0]!=='Em dia').sort((a,b)=>['Irregular','Vencida','Vence em 15d','Atenção'].indexOf(sitDoc(a)[0])-['Irregular','Vencida','Vence em 15d','Atenção'].indexOf(sitDoc(b)[0])).map(d=>{const [t]=sitDoc(d), r=t==='Vencida'||t==='Irregular';return `<div class="alerta ${r?'al-r':'al-a'}">${r?'✕':'!'} ${esc(d.nome)}${d.validade?` (${dtBR(d.validade)})`:''}${d.alerta?`<br><span class="mini">${esc(d.alerta)}</span>`:''}</div>`;}).join('')||'<div class="alerta al-v">✓ 100% da documentação em dia!</div>'}
           </div>
-          <div class="caixa"><h2>PRAZOS LEGAIS (LEI 14.133/2021)</h2>
-            <div class="mini" style="line-height:1.8">• <b>Esclarecimento / Impugnação:</b> até 3 dias úteis antes da abertura (Art. 164).<br>• <b>Intenção de recurso:</b> imediata após declaração do vencedor.<br>• <b>Razões do recurso:</b> 3 dias úteis (Art. 165).</div>
+          <div class="caixa"><h2>Prazos legais</h2>${(() => {
+            // 21/12: selo padrão com a data real do próximo edital (antes: texto da lei cru)
+            const selo = window.impSelo || ((c, t) => `<div class="mini">${esc(t)}</div>`), hoje = hojeISO();
+            const prox = (STATE.editais || []).filter(e => e.abertura && e.abertura >= hoje && e.fase !== 'descartados').sort((a, b) => a.abertura.localeCompare(b.abertura))[0];
+            const uteisAntes = (iso, n) => { const d = new Date(iso + 'T12:00:00'); while (n > 0) { d.setDate(d.getDate() - 1); if (d.getDay() % 6) n--; } return d.toISOString().slice(0, 10); };
+            const imp = prox ? uteisAntes(prox.abertura, 3) : '';
+            return (prox ? selo(imp < hoje ? 'er' : 'ok', imp < hoje ? `✕ Prazo de impugnação já passou (${dtBR(imp)})` : `✓ Impugnar / esclarecer até ${dtBR(imp)}`, 'Lei nº 14.133/2021, art. 164', `3 dias úteis antes da sessão de ${dtBR(prox.abertura)} (${String(prox.numero || prox.objeto || '').slice(0, 60)}). Feriado local não entra na conta: confira.`)
+                         : selo('sd', '◌ Nenhuma sessão futura cadastrada', 'Lei nº 14.133/2021, art. 164', 'Impugnação e esclarecimento: até 3 dias úteis antes da abertura.'))
+              + selo('sd', 'Intenção de recurso: imediata, após declarar o vencedor', 'Lei nº 14.133/2021, art. 165, § 1º, I', 'Manifestar na sessão, sob pena de preclusão.')
+              + selo('sd', 'Razões do recurso: 3 dias úteis', 'Lei nº 14.133/2021, art. 165, I', 'Contados da intimação ou da lavratura da ata.');
+          })()}
           </div>
         </div>
       </div>`;
