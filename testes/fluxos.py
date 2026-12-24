@@ -54,6 +54,11 @@ with sync_playwright() as p:
     ok('Propostas: a proposta nova aparece selecionada', 'Limpeza' in fp.locator('.prop.on').inner_text())
 
     # ── Piso de lance travado ──
+    # 23/12: a proposta nasce SEM custo inventado; sem custo o piso não vale e nenhum lance é autorizado
+    fp.locator('#inpSimLance').fill('999999'); fp.locator('#btnTestarLance').click(); pg.wait_for_timeout(250)
+    txt = fp.locator('#view-propostas').inner_text()
+    ok('Piso: sem custo informado nenhum lance é autorizado', 'PISO AINDA NÃO VALE' in txt and 'LANCE AUTORIZADO' not in txt)
+    fp.locator('[data-itc]').first.fill('300000'); fp.locator('[data-itc]').first.press('Enter'); pg.wait_for_timeout(300)
     piso_txt = fp.locator('.lance b').inner_text()
     piso = float(re.sub(r'[^\d,]', '', piso_txt).replace(',', '.'))
     fp.locator('#inpSimLance').fill(str(int(piso * 0.9))); fp.locator('#btnTestarLance').click(); pg.wait_for_timeout(250)
@@ -82,7 +87,11 @@ with sync_playwright() as p:
     did = next(d['id'] for d in estado(pg)['documentos'] if d['nome'] == 'CND Estadual SP')
     fd.locator(f'[data-ren="{did}"]').click(); pg.wait_for_timeout(300)
     d = next(d for d in estado(pg)['documentos'] if d['id'] == did)
-    ok('Documentos: Renovar +90d atualiza validade', d['validade'] > time.strftime('%Y-%m-%d'))
+    ok('Documentos: Renovar não inventa validade (espera a data do documento novo)', d['validade'] < time.strftime('%Y-%m-%d'))
+    nova = time.strftime('%Y-%m-%d', time.localtime(time.time() + 86400 * 45)); nd = len(estado(pg)['documentos'])
+    fd.locator('#f-ndoc [name=validade]').fill(nova); fd.locator('#f-ndoc button').click(); pg.wait_for_timeout(300)
+    d = next(d for d in estado(pg)['documentos'] if d['id'] == did)
+    ok('Documentos: renovação grava a validade informada no mesmo documento', d['validade'] == nova and len(estado(pg)['documentos']) == nd)
 
     # ── Contratos → Faturas → Financeiro ──
     pg.click('nav.abas button[data-aba="marketing"]'); pg.wait_for_timeout(1500)
@@ -281,7 +290,7 @@ with sync_playwright() as p:
 
 # PNCP: só www.pncp.gov.br
 sem_www = []
-for f in ['imperium-motor.js', 'imperium-prospeccao.js', 'imperium-refino.js', 'index.html', 'demo.js', 'mapa.html', 'integrar_v2.py', 'dados-modelo.json'] + [x.name for x in PROJ.glob('pg-*.html')]:
+for f in ['imperium-pncp.js', 'imperium-motor.js', 'imperium-prospeccao.js', 'imperium-refino.js', 'index.html', 'demo.js', 'mapa.html', 'integrar_v2.py', 'dados-modelo.json'] + [x.name for x in PROJ.glob('pg-*.html')]:
     for m in re.finditer(r'(https?://)?(?<!www\.)pncp\.gov\.br', (PROJ / f).read_text(errors='ignore')):
         sem_www.append(f'{f}: {m.group(0)}')
 ok('PNCP: todo link/busca usa https://www.pncp.gov.br', not sem_www, '; '.join(sem_www[:5]))

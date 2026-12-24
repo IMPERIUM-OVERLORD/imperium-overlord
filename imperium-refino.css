@@ -164,7 +164,7 @@ html.tema-claro .imp-selo .ok{color:#047857}html.tema-claro .imp-selo .at{color:
 /* 22/12/2026: revisão de layout · colunas de texto que ficavam espremidas */
 .doc-grade{grid-template-columns:minmax(0,3fr) minmax(300px,1fr)}
 .cofre-tab{width:100%}.cofre-tab td:first-child{min-width:280px}.cofre-tab td:nth-child(3),.cofre-tab td:nth-child(4){white-space:nowrap}
-.srch-tab td:nth-child(2){min-width:300px}.srch-tab td:nth-child(3){max-width:200px}
+.srch-tab td:nth-child(2){min-width:240px}.srch-tab td:nth-child(3){max-width:200px}
 @media (max-width:1050px){.doc-grade{grid-template-columns:1fr}}
 .alerta .alerta-base{display:block;margin-top:4px;font-size:11.5px;opacity:.7;font-weight:400}
 /* 22/12/2026: barra "Importar dados / Começar do zero / Backup…" (Empresa) deixa de flutuar por cima da tabela: vira rodapé fixo; o conteúdo rola acima dela */
@@ -190,3 +190,12 @@ html.tema-claro .rq-spec textarea{background-color:#fffdf6!important;background-
 .rq-vals>td{border-top:0!important;padding-top:4px!important;padding-bottom:12px!important}
 .rq-vals>td:first-child{text-align:right;vertical-align:middle;padding-right:12px!important}
 html .pagina .rq-spec-bt,html.tema-claro .pagina .rq-spec-bt{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;height:auto!important;font-size:12px!important;font-weight:600!important;color:#64748b!important}html .pagina .rq-spec-bt:hover,html .pagina .rq-spec-bt[aria-expanded="true"]{color:var(--cy,#0284c7)!important;text-decoration:underline}
+/* 23/12: Search (lista do PNCP, detalhe com itens e arquivos) */
+.sr-topo{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap}.sr-topo #sr-status{flex:1;min-width:260px;line-height:1.6}
+.pagina .sr-ordem{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}.sr-ordem select{width:auto;padding:5px 8px;font-size:12px}
+#sr-lista{overflow-x:auto}#sr-lista table{font-size:14px}#sr-lista th,#sr-lista td{padding-left:7px;padding-right:7px}#sr-lista th{font-size:11.5px;letter-spacing:.04em}.srch-tab>tbody>tr>td:first-child{max-width:190px}.srch-tab>tbody>tr:not(.sr-det)>td:nth-child(3){max-width:120px}
+.srch-tab td.sr-acoes{white-space:nowrap}.sr-acoes button{display:block;width:100%;margin:0 0 5px}
+.srch-tab .sr-det>td{padding:14px;background:rgba(56,189,248,.04)}.srch-tab .sr-det table td:nth-child(2){min-width:260px}.srch-tab .sr-det table td:nth-child(3){max-width:none}
+.sr-det tr.on td{background:rgba(45,212,191,.08)}.sr-porque{margin-bottom:10px;line-height:1.6}
+.sr-arqs{margin:12px 0}.sr-arqs>div{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--borda)}.sr-arqs>div>span:first-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.pagina a.lnk{color:var(--cy)}

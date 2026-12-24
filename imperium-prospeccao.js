@@ -168,22 +168,12 @@ A {empresa} já atende esse tipo de serviço: quer que a gente monte as proposta
     } else if (f.id === 'f-isca') {
       const palavras = d.palavras.split(',').map(x => norm(x.trim())).filter(Boolean);
       mudar(p => Object.assign(p.config, { segmento: d.segmento.trim(), palavras: d.palavras, uf: d.uf, cidade: d.cidade.trim() }));
-      const st = () => $('#isca-status'), achados = [], API = 'https://www.pncp.gov.br/api/consulta/v1/contratacoes/proposta';
-      let totP = 1;
-      for (let pag = 1; pag <= 8 && pag <= totP; pag++) {
-        UI.busca = `Buscando no PNCP (www.pncp.gov.br)… página ${pag}${totP > 1 ? ' de ' + Math.min(8, totP) : ''} · ${achados.length} achado(s)`; if (st()) st().textContent = UI.busca;
-        try {
-          const r = await fetch(`${API}?${new URLSearchParams({ dataFinal: addDias(60).replaceAll('-', ''), pagina: pag, tamanhoPagina: 50, uf: d.uf })}`);
-          if (r.status === 204) break; if (!r.ok) throw new Error('HTTP ' + r.status);
-          const j = await r.json(); totP = j.totalPaginas || 1;
-          for (const x of (j.data || [])) {
-            const o = x.orgaoEntidade || {}, u = x.unidadeOrgao || {}, txt = norm(x.objetoCompra);
-            if (!palavras.some(w => txt.includes(w))) continue;
-            if (d.cidade && !norm(u.municipioNome).includes(norm(d.cidade))) continue;
-            achados.push({ pncpId: `${o.cnpj}-${x.anoCompra}-${x.sequencialCompra}`, orgao: o.razaoSocial || 'Órgão', municipio: u.municipioNome || '', uf: u.ufSigla || d.uf, objeto: x.objetoCompra || '', valor: +x.valorTotalEstimado || 0, abertura: x.dataEncerramentoProposta || '', link: `https://www.pncp.gov.br/app/editais/${o.cnpj}/${x.anoCompra}/${x.sequencialCompra}` });
-          }
-        } catch (err) { UI.busca = ''; if (st()) st().textContent = /fetch/i.test(err.message) ? 'O PNCP não respondeu agora (fora do ar ou em manutenção). A isca atual foi mantida: tente de novo em alguns minutos.' : `Erro ao consultar o PNCP (${err.message}). A isca atual foi mantida.`; return; }
-      }
+      const st = () => $('#isca-status'), diz = x => { UI.busca = x; if (st()) st().textContent = x; };   // 23/12: antes lia 8 páginas e perdia o resto
+      let r, achados;
+      try { r = await window.IMP_PNCP.buscar({ q: palavras.join(','), uf: d.uf, ate: addDias(60) }, diz); }
+      catch (err) { UI.busca = ''; if (st()) st().textContent = `Não deu para buscar: ${err.message}. A isca atual foi mantida: tente de novo em alguns minutos.`; return; }
+      achados = r.itens.filter(x => x.noObjeto && (!d.cidade || norm(x.municipio).includes(norm(d.cidade)))).map(({ pncpId, orgao, municipio, uf, objeto, valor, abertura, modalidade, srp, link }) => ({ pncpId, orgao, municipio, uf, objeto, valor, abertura, modalidade, srp, link }));
+      if (r.parcial) toast(`Busca parcial (${r.parcial}): o PNCP está lento agora.`);
       UI.busca = '';
       mudar(p => { p.editais = achados.sort((a, b) => b.valor - a.valor).slice(0, 40); });
       toast(achados.length ? `${achados.length} edital(is) de ${d.segmento} em ${d.uf} na isca.` : 'Nenhum edital com essas palavras agora. Tente outras palavras ou outra UF.');
@@ -212,7 +202,7 @@ A {empresa} já atende esse tipo de serviço: quer que a gente monte as proposta
       if (!ed.length) return toast('A isca está vazia: busque os editais primeiro.');
       const s = ler(); if (!Array.isArray(s.editais)) { toast('A aba Editais ainda mostra os exemplos de fábrica: use "Começar do zero" ou importe seus dados antes.'); return; }
       let novos = 0;
-      ed.forEach(e => { if (s.editais.some(x => x.pncpId === e.pncpId && x.cliente === l.razao)) return; novos++; s.editais.unshift({ id: 'ed_' + Math.random().toString(36).slice(2, 8), pncpId: e.pncpId, cliente: l.razao, orgao: `${e.orgao} / ${e.uf}`, objeto: `[${l.razao}] ${e.objeto}`, modalidade: 'Pregão Eletrônico', srp: false, meEpp: false, valor: +e.valor || 0, abertura: String(e.abertura || addDias(10)).slice(0, 10), fase: 'triagem', decisao: 'Pendente', motivo: '', scores: { obj: 24, hab: 18, log: 14, fin: 10, comp: 6 }, checklist: [{ txt: 'Objeto compatível com o cliente', st: 'ok' }, { txt: 'Atestado técnico do cliente', st: 'at' }, { txt: 'Certidões do cliente', st: 'at' }], riscos: [] }); });
+      ed.forEach(e => { if (s.editais.some(x => x.pncpId === e.pncpId && x.cliente === l.razao)) return; novos++; s.editais.unshift({ id: 'ed_' + Math.random().toString(36).slice(2, 8), pncpId: e.pncpId, cliente: l.razao, orgao: `${e.orgao} / ${e.uf}`, objeto: `[${l.razao}] ${e.objeto}`, modalidade: e.modalidade || 'Pregão Eletrônico', srp: !!e.srp, meEpp: false, valor: +e.valor || 0, abertura: String(e.abertura || addDias(10)).slice(0, 10), fase: 'triagem', decisao: 'Pendente', motivo: '', scores: { obj: 24, hab: 18, log: 14, fin: 10, comp: 6 }, checklist: [{ txt: 'Objeto compatível com o cliente', st: 'ok' }, { txt: 'Atestado técnico do cliente', st: 'at' }, { txt: 'Certidões do cliente', st: 'at' }], riscos: [] }); });
       localStorage.setItem(KEY, JSON.stringify(s)); P = base(s); render();
       toast(novos ? `${novos} edital(is) de ${l.razao} na Triagem da aba Editais.` : 'Esses editais já estão na aba Editais.');
     }

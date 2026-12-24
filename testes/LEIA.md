@@ -6,3 +6,4 @@ O navegador usado é o Chromium já baixado em ~/.cache/ms-playwright/chromium-1
 - `fluxos.py` → 47 fluxos (VAI/NÃO VAI, proposta, piso, cotação, documentos, contratos→faturas, Regras no teclado, backup,
   importar válido/inválido, começar do zero, tema, mapa sem recarga, sync entre 2 janelas com foco preservado,
   Prospecção, prefers-reduced-motion, links PNCP só com www). Esperado: RESULTADO 47/47 OK.
+- `search.py` → aba Search com PNCP simulado (18 checagens); `search.py vivo` → PNCP de verdade (8), inclusive baixar e ler o PDF. Esperado do fluxos.py desde 23/12: 55/55.

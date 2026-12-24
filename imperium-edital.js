@@ -509,7 +509,19 @@
     $$('[data-abrir]').forEach(b => b.onclick = () => { const s = ler(), ed = s.editais.find(x => x.id === b.dataset.abrir); if (ed) { ed.abaPropria = true; gravar(s); } avisarCasca(b.dataset.abrir); });
   }
 
-  async function importar(file) {
+  // 23/12: edital escolhido na aba Search → baixa do PNCP e lê aqui
+  async function receberDoPNCP() {
+    if (idEd() || !window.IMP_PNCP) return;
+    let p; try { p = JSON.parse(localStorage.getItem('imperium.pncp.ler') || 'null'); } catch (e) {}
+    if (!p || Date.now() - p.t > 120000) return;
+    localStorage.removeItem('imperium.pncp.ler');
+    if (!$('#status')) render();
+    const st = $('#status'); st.textContent = `Baixando "${p.nome}" do PNCP…`;
+    try { await importar(await window.IMP_PNCP.baixar(p.url, p.nome), { pncpId: p.pncpId, link: p.link }, p.pncp); }
+    catch (e) { $('#status').innerHTML = `<span style="color:var(--am)">Não consegui trazer esse arquivo (${esc(e.message)}).</span> <a href="${esc(p.link)}" target="_blank" rel="noopener">Abrir no PNCP ↗</a>, baixar e soltar o PDF aqui.`; }
+  }
+
+  async function importar(file, origem = {}, pncp = null) {
     const st = $('#status'), pr = $('.prog'), barra = $('.prog i');
     if (!/\.pdf$/i.test(file.name) && file.type !== 'application/pdf') { st.textContent = 'Esse arquivo não é PDF.'; return; }
     st.textContent = `Lendo "${file.name}"…`; pr.hidden = false;
@@ -521,8 +533,17 @@
       const A = analisar(linhas, cab);
       if (chars < paginas.length * 60) A.avisos.unshift('O PDF parece escaneado (imagem): quase não tem texto. Preencha os campos à mão.');
       const s = ler(); s.editais = s.editais || [];
+      if (pncp) {   // 23/12: completa o que o PDF não deu com o cadastro oficial e acusa divergência entre os dois
+        const mil = x => (+x || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }), soma = A.itens.reduce((a, it) => a + it.qtd * it.valorEstimadoUnit, 0), lido = (A.campos.valorEstimado || {}).v || soma;
+        ['orgao', 'cnpjOrgao', 'municipio', 'uf', 'objeto', 'abertura', 'horaAbertura'].forEach(k => { if (!(A.campos[k] && A.campos[k].v) && pncp[k]) A.campos[k] = { v: pncp[k], p: 0, trecho: 'cadastro do edital no PNCP' }; });
+        if (soma > 0) A.avisos = A.avisos.filter(x => !/^Orçamento sigiloso/.test(x));
+        if (pncp.valor && lido && Math.abs(lido - pncp.valor) > pncp.valor * .005) A.avisos.unshift(`Estimado não bate: ${mil(lido)} lido no PDF × ${mil(pncp.valor)} no PNCP. Confira os itens antes de dar preço.`);
+        if (pncp.itens && pncp.itens < 100 && A.itens.length !== pncp.itens) A.avisos.unshift(`Itens não batem: ${A.itens.length} lidos no PDF × ${pncp.itens} no PNCP.`);
+        if (A.campos.abertura && pncp.abertura && A.campos.abertura.v !== pncp.abertura) A.avisos.unshift(`Data não bate: ${dtBR(A.campos.abertura.v)} no PDF × ${dtBR(pncp.abertura)} no PNCP (pode ter sido remarcada).`);
+      }
       const v = k => A.campos[k] ? A.campos[k].v : '';
-      const id = 'edp_' + Date.now().toString(36);
+      const antes = origem.pncpId && s.editais.find(e => e.pncpId === origem.pncpId && !e.importado);   // já estava na Triagem: completa o mesmo edital
+      const id = antes ? antes.id : 'edp_' + Date.now().toString(36);
       const ed = {
         id, orgao: v('orgao') || 'Órgão (preencher)', objeto: v('objeto') || '', modalidade: v('modalidade') || 'Pregão Eletrônico', srp: v('srp') === 'Sim',
         meEpp: /COTA|EXCLUSIV/.test(semAc(v('meEppTxt'))), valor: v('valorEstimado') || A.itens.reduce((a, it) => a + it.qtd * it.valorEstimadoUnit, 0),
@@ -538,6 +559,8 @@
         lotesParticipa: [...new Set(A.itens.map(x => x.lote))], empresaId: '1', abaPropria: true,
         importado: new Date().toISOString(), arquivo: { nome: file.name, paginas: paginas.length, bytes: file.size },
       };
+      Object.assign(ed, origem);
+      if (antes) { ['decisao', 'motivo', 'riscos'].forEach(k => { ed[k] = antes[k]; }); if (antes.fase !== 'triagem') ed.fase = antes.fase; s.editais = s.editais.filter(e => e !== antes); }
       s.editais.unshift(ed); gravar(s);
       await guardarPDF(id, new Blob([buf], { type: 'application/pdf' })).catch(() => toast('Não consegui guardar o PDF neste navegador; os links de página não vão abrir.'));
       st.textContent = `Pronto: ${Object.keys(A.campos).length} campos, ${A.itens.length} itens e ${A.exigencias.length} exigências achados. Abrindo a aba do edital…`;
@@ -631,7 +654,7 @@
 
   function campoHTML(ed, [k, rot, tipo = 'text', cls = '']) {
     const f = (ed.fontes || {})[k], v = ed[k], vazio = v === '' || v == null;
-    const fonte = f ? `<span class="fonte">✓ achado na <a data-pag="${f.p}" title="${esc(f.trecho)}">p. ${f.p}</a></span>` : ed.importado ? `<span class="fonte falta">◌ não achei no edital: preencher</span>` : '';
+    const fonte = f && !f.p ? '<span class="fonte">✓ do cadastro no PNCP</span>' : f ? `<span class="fonte">✓ achado na <a data-pag="${f.p}" title="${esc(f.trecho)}">p. ${f.p}</a></span>` : ed.importado ? `<span class="fonte falta">◌ não achei no edital: preencher</span>` : '';
     const ctl = tipo === 'area' ? `<textarea data-f="${k}" rows="3">${esc(v)}</textarea>`
       : tipo === 'sn' ? `<select data-f="${k}"><option value="true" ${v === true || v === 'Sim' ? 'selected' : ''}>Sim</option><option value="false" ${v === true || v === 'Sim' ? '' : 'selected'}>Não</option></select>`
       : `<input data-f="${k}" type="${tipo}" value="${esc(v)}" ${tipo === 'number' ? 'step="any" min="0"' : ''}>`;
@@ -881,4 +904,6 @@ document.getElementById('tudo').onclick=function(){window.print()};
   window.IMP_EDITAL.kitHTML = (id, ks) => { const s = ler(), e = s.editais.find(x => x.id === id); return kitHTML(e, ks.map(k => gerarPeca(k, e, s)).filter(Boolean)); };
   addEventListener('storage', ev => { if (ev.key === KEY && !view.contains(document.activeElement)) render(); });
   render();
+  receberDoPNCP();
+  addEventListener('storage', ev => { if (ev.key === 'imperium.pncp.ler' && ev.newValue) receberDoPNCP(); });
 })();

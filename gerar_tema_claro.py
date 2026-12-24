@@ -31,7 +31,8 @@ def gera(fontes, prefixo, saida, extra, so_html=False):
     for f in fontes:
         partes.append(f'/* ── {f} ── */\n' + tc.converte(re.sub(r'/\*.*?\*/', '', (AQUI / f).read_text(), flags=re.S)))
     partes.append(extra)
-    (AQUI / saida).write_text('\n'.join(partes))
+    # 23/12: a chave sol/lua já tem cor própria para o claro; a inversão automática estragava
+    (AQUI / saida).write_text(re.sub(r'(?m)^body\.din-claro #temaBtn[^\n]*\n', '', '\n'.join(partes)))
     print(saida, sum(len(p) for p in partes))
 
 

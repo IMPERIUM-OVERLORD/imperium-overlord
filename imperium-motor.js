@@ -13,6 +13,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
   const diaLocal = ms => new Date(ms - new Date(ms).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   const hojeISO = () => diaLocal(Date.now());
   const addDias = n => diaLocal(Date.now() + n * 864e5);
+  const numBR = s => { const x = String(s ?? '').replace(/[^\d.,-]/g, ''); return parseFloat(x.includes(',') ? x.replace(/\./g, '').replace(',', '.') : /^-?\d{1,3}(\.\d{3})+$/.test(x) ? x.replace(/\./g, '') : x); };   // 23/12: 132.999,88 | 1.000 | 1000.50
   const uid = (p = 'id') => p + '_' + Math.random().toString(36).slice(2, 8);
   const norm = s => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
@@ -85,7 +86,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     syncArquiteto();
   }
 
-  const UI = { editalSelId:STATE.editais[0]?.id||null, cotSelId:STATE.cotacoes[0]?.id||null, propSelId:STATE.propostas[0]?.id||null, docEmp:'1', contEmp:'1', finEmp:'', searchCache:[], searchSent:new Set(), lanceSimulado:'' };
+  const UI = { editalSelId:STATE.editais[0]?.id||null, cotSelId:STATE.cotacoes[0]?.id||null, propSelId:STATE.propostas[0]?.id||null, docEmp:'1', contEmp:'1', finEmp:'', searchCache:[], lanceSimulado:'' };
   const getAliquota = empId => empId === '1' ? (+STATE.config.aliq1||6) : empId === '2' ? (+STATE.config.aliq2||11.33) : (+STATE.config.aliq3||14.5);
 
   function calcPrecoProposta(prop) {
@@ -274,89 +275,160 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     { pncpId:'ex-3', orgao:'SAAE DE BELA VISTA', municipio:'Bela Vista', uf:'MS', objeto:'Registro de preços para produtos químicos de tratamento de água', modalidade:'Pregão - Eletrônico', srp:true, meEpp:true, valor:540000, abertura:addDias(8)+'T08:30:00', link:'#', aderencia:79 }
   ];
   if (!UI.searchCache.length && !STATE.semExemplos) UI.searchCache = [...SEARCH_EXEMPLOS];
-  function calcAdPNCP(it, q) {
-    let sc = 52;
-    if (q && norm(it.objeto).includes(norm(q))) sc += 18;
-    if (it.srp) sc += 8; if (it.meEpp) sc += 10;
-    if ((it.valor||0) >= 80000 && (it.valor||0) <= 2500000) sc += 7;
-    if (['SC','PR','RS','SP','MG','MS'].includes(it.uf)) sc += 5;
-    return Math.min(98, sc);
+  // 23/12/2026: aderência com motivo à vista (só o que dá para saber antes de abrir o edital)
+  function calcAdPNCP(it) {
+    const N = window.IMP_PNCP, dias = Math.ceil((new Date(it.abertura) - Date.now()) / 864e5), v = +it.valor || 0, ramo = N.RAMO_GM.find(r => N.casa(r, it.objeto));
+    const p = [
+      it.termos?.length ? (it.noObjeto ? [40, 'palavra no objeto'] : [25, 'palavra só nos itens']) : [ramo ? 40 : 10, ramo ? 'objeto do ramo' : 'sem palavra buscada'],
+      ramo ? [20, `ramo da GM (${ramo})`] : [0, 'fora do ramo do CNPJ'],
+      dias >= 8 ? [15, `${dias} dias para preparar`] : dias >= 4 ? [10, `${dias} dias para preparar`] : dias >= 2 ? [5, `só ${dias} dias`] : [0, 'fecha em até 1 dia'],
+      !v ? [5, 'valor não informado'] : v >= 20000 && v <= 2500000 ? [15, 'valor na faixa'] : [5, 'valor fora da faixa'],
+      it.srp ? [5, 'registro de preços'] : [0, 'sem SRP'], it.meEpp ? [5, 'cita ME/EPP'] : [0, 'ME/EPP: ver itens'] ];
+    it.motivos = p.map(([n, t]) => `+${n} ${t}`).join('\n');
+    return p.reduce((s, [n]) => s + n, 0);
   }
+  const BUSCA_KEY = 'imperium.pncp.ultima';
+  function lerBusca() { try { const b = JSON.parse(localStorage.getItem(BUSCA_KEY) || 'null'); if (!b || !Array.isArray(b.itens)) return null; const h = Date.now(); b.itens = b.itens.filter(x => new Date(x.abertura) > h); return b; } catch { return null; } }
+  UI.busca = STATE.semExemplos ? lerBusca() : null;
+  if (UI.busca) UI.searchCache = UI.busca.itens;
+  UI.srVer = 40; UI.srOrdem = 'ad'; UI.srAberto = ''; UI.srDet = {};
+  const SEGS_GM = ['uniforme', 'camiseta', 'mochila', 'kit escolar', 'material escolar', 'papelaria', 'material esportivo', 'brinde', 'banner', 'comunicação visual', 'informática', 'limpeza predial'];
+  const REGIOES = { 'Norte':'AC|AM|AP|PA|RO|RR|TO', 'Nordeste':'AL|BA|CE|MA|PB|PE|PI|RN|SE', 'Centro-Oeste':'DF|GO|MS|MT', 'Sudeste':'ES|MG|RJ|SP', 'Sul':'PR|RS|SC' };
+  const quando = d => d ? new Date(d).toLocaleString('pt-BR', { dateStyle:'short', timeStyle:'short' }) : '—';
+
   function renderSearch() {
-    const root = $('#view-search');
+    const root = $('#view-search'), f = UI.busca?.f || {};
     const UFS = 'AC AL AM AP BA CE DF ES GO MA MG MS MT PA PB PE PI PR RJ RN RO RR RS SC SE SP TO'.split(' ');
-    const corte = +STATE.config.corteAderencia || 70, itens = UI.searchCache;
-    const ja = id => UI.searchSent.has(id) || STATE.editais.some(e => e.pncpId === id);
+    const op = (v, t, a) => `<option value="${v}" ${v === (a || '') ? 'selected' : ''}>${t}</option>`;
+    const ate = f.ate && f.ate >= hojeISO() ? f.ate : addDias(30);
     root.innerHTML = `
       <div class="topo">
         <div><span class="frente">FRENTE 1 · OPORTUNIDADES</span><h1>SEARCH · EDITAIS (PNCP)</h1>
-        <p class="sub">Editais com proposta aberta na API oficial do PNCP (www.pncp.gov.br), pontuados por aderência.</p></div>
-        <span class="badge-modo">API PNCP OFICIAL</span>
+        <p class="sub">Procura a palavra em todos os editais abertos do PNCP, inclusive dentro dos itens. Daqui o edital vai para a Triagem ou direto para a leitura.</p></div>
+        <span class="badge-modo">PNCP AO VIVO</span>
       </div>
-      <div class="kpis">
-        <div class="kpi"><small>Listados</small><b>${itens.length}</b></div>
-        <div class="kpi"><small>Aderência &ge; ${corte}</small><b style="color:var(--teal)">${itens.filter(x=>x.aderencia>=corte).length}</b></div>
-        <div class="kpi"><small>ME/EPP ou SRP</small><b style="color:var(--cy)">${itens.filter(x=>x.meEpp||x.srp).length}</b></div>
-        <div class="kpi"><small>No funil Editais</small><b style="color:var(--am)">${STATE.editais.length}</b></div>
-      </div>
+      <div id="sr-kpis"></div>
       <form class="caixa filtros" id="f-search">
-        <label>Palavra-chave<input name="q" placeholder="limpeza, TI, alimentos"></label>
-        <label>UF<select name="uf"><option value="">Todos</option>${UFS.map(u=>`<option>${u}</option>`).join('')}</select></label>
-        <label>Modalidade<select name="mod"><option value="">Todas</option><option value="6">Pregão eletrônico</option><option value="4">Concorrência eletrônica</option><option value="8">Dispensa</option><option value="12">Credenciamento</option></select></label>
-        <label>Esfera<select name="esfera"><option value="">Todas</option><option value="M">Municipal</option><option value="E">Estadual</option><option value="F">Federal</option></select></label>
-        <label>SRP<select name="srp"><option value="">Tanto faz</option><option value="1">Só SRP</option><option value="0">Sem SRP</option></select></label>
-        <label>Propostas até<input name="ate" type="date" value="${addDias(30)}" required></label>
-        <label>Valor mín. (R$)<input name="vmin" type="number" min="0" step="5000"></label>
-        <label>Valor máx. (R$)<input name="vmax" type="number" min="0" step="5000"></label>
-        <label class="inline" style="padding-bottom:6px"><input type="checkbox" name="me">Só ME/EPP/SRP</label>
-        <button type="submit">Buscar no PNCP</button>
-        <div class="segs" style="grid-column:1/-1">Segmentos: ${['limpeza','TI','obras','saúde','alimentação','veículos','combustível','material de escritório','uniformes','segurança'].map(s=>`<span data-s="${s}">${s}</span>`).join('')}</div>
+        <label style="grid-column:span 2">O que procurar (vírgula = ou)<input name="q" value="${esc(f.q || '')}" placeholder="mochila, uniforme, kit escolar"></label>
+        <label>Onde<select name="uf">${op('', 'Brasil todo', f.uf)}<optgroup label="Regiões">${Object.entries(REGIOES).map(([n, v]) => op(v, n, f.uf)).join('')}</optgroup><optgroup label="Estados">${UFS.map(u => op(u, u, f.uf)).join('')}</optgroup></select></label>
+        <label>Modalidade<select name="mod">${[['', 'Todas'], ['6', 'Pregão eletrônico'], ['4', 'Concorrência eletrônica'], ['8', 'Dispensa'], ['12', 'Credenciamento']].map(([v, t]) => op(v, t, f.mod)).join('')}</select></label>
+        <label>Esfera<select name="esfera">${[['', 'Todas'], ['M', 'Municipal'], ['E', 'Estadual'], ['F', 'Federal']].map(([v, t]) => op(v, t, f.esfera)).join('')}</select></label>
+        <label>Registro de preços<select name="srp">${[['', 'Tanto faz'], ['1', 'Só SRP'], ['0', 'Sem SRP']].map(([v, t]) => op(v, t, f.srp)).join('')}</select></label>
+        <label>Propostas até<input name="ate" type="date" value="${ate}" min="${hojeISO()}" required></label>
+        <label>Valor mín. (R$)<input name="vmin" type="number" min="0" step="any" value="${esc(f.vmin || '')}"></label>
+        <label>Valor máx. (R$)<input name="vmax" type="number" min="0" step="any" value="${esc(f.vmax || '')}"></label>
+        <button type="submit" id="sr-ir">Buscar no PNCP</button>
+        <div class="segs" style="grid-column:1/-1">Ramos da GM: ${SEGS_GM.map(s => `<span role="button" tabindex="0" data-s="${s}">${s}</span>`).join('')}</div>
       </form>
       <div class="caixa">
-        <div class="mini" id="sr-status" style="margin-bottom:10px">Clique em <b>Buscar no PNCP</b> para consultar editais reais ao vivo ou envie os exemplos abaixo para testar o fluxo.</div>
-        <table class="srch-tab"><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Estimado</th><th>Proposta até</th><th>Aderência</th><th>Ações</th></tr></thead>
-        <tbody>${itens.map((c,i) => `<tr>
-          <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.municipio)} / ${esc(c.uf)}</span></td>
-          <td>${esc(c.objeto)} ${c.srp?'<span class="tag t-cy">SRP</span>':''} ${c.meEpp?'<span class="tag t-ok">ME/EPP</span>':''}</td>
-          <td>${esc(c.modalidade)}</td><td class="num">${brl(c.valor)}</td>
-          <td class="num">${c.abertura ? new Date(c.abertura).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}) : '—'}</td>
-          <td><span class="tag ${c.aderencia>=corte?'t-ok':c.aderencia>=55?'t-am':'t-rs'}">${c.aderencia}/100</span></td>
-          <td class="num" style="display:flex;gap:5px">${c.link&&c.link!=='#'?`<a href="${esc(c.link)}" target="_blank"><button type="button" class="leve sm">PNCP ↗</button></a>`:''}<button type="button" class="${ja(c.pncpId)?'leve':'ok'} sm" data-enviar="${i}" ${ja(c.pncpId)?'disabled':''}>${ja(c.pncpId)?'Enviado ✓':'+ Editais'}</button></td>
-        </tr>`).join('')}</tbody></table>
+        <div class="sr-topo"><div class="mini" id="sr-status" role="status"></div>
+          <label class="mini sr-ordem">Ordem <select id="sr-ordem">${[['ad', 'Aderência'], ['prazo', 'Fecha primeiro'], ['valor', 'Maior valor']].map(([v, t]) => op(v, t, UI.srOrdem)).join('')}</select></label></div>
+        <div id="sr-lista"></div>
       </div>`;
-    $$('.segs span', root).forEach(sp => sp.onclick = () => { $('[name=q]', root).value = sp.dataset.s; $$('.segs span', root).forEach(x=>x.classList.toggle('on',x===sp)); });
-    root.onclick = e => {
-      const b = e.target.closest('[data-enviar]'); if (!b) return;
-      const c = UI.searchCache[+b.dataset.enviar]; if (!c) return;
-      const novo = { id:uid('ed'), pncpId:c.pncpId, orgao:`${c.orgao} / ${c.uf}`, objeto:c.objeto, modalidade:c.modalidade, srp:!!c.srp, meEpp:!!c.meEpp, valor:+c.valor||0, abertura:(c.abertura||addDias(10)).slice(0,10), fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:Math.round(c.aderencia*.3),hab:Math.round(c.aderencia*.25),log:Math.round(c.aderencia*.2),fin:Math.round(c.aderencia*.15),comp:Math.round(c.aderencia*.1)}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico',st:'at'},{txt:'Balanço e índices',st:'ok'}], riscos:[] };
-      STATE.editais.unshift(novo); UI.searchSent.add(c.pncpId); UI.editalSelId = novo.id; saveState();
-      toast('Edital enviado para Triagem na aba Editais!'); renderSearch();
-    };
-    $('#f-search', root).onsubmit = async e => {
-      e.preventDefault();
-      const fd = Object.fromEntries(new FormData(e.target)), onlyMe = !!$('[name=me]', root).checked, st = $('#sr-status', root);
-      const ate = fd.ate.replaceAll('-', ''), API = 'https://www.pncp.gov.br/api/consulta/v1/contratacoes/proposta', achados = [];
-      let totP = 1;
-      for (let pag = 1; pag <= 4 && pag <= totP; pag++) {
-        st.textContent = `Buscando no PNCP… página ${pag}…`;
-        const p = new URLSearchParams({ dataFinal:ate, pagina:pag, tamanhoPagina:50 });
-        if (fd.uf) p.set('uf', fd.uf); if (fd.mod) p.set('codigoModalidadeContratacao', fd.mod);
-        try {
-          const r = await fetch(`${API}?${p}`); if (r.status === 204) break; if (!r.ok) throw new Error('HTTP '+r.status);
-          const d = await r.json(); totP = d.totalPaginas || 1;
-          for (const c of (d.data||[])) {
-            const v = c.valorTotalEstimado ?? 0, o = c.orgaoEntidade||{}, u = c.unidadeOrgao||{};
-            const meF = !!c.srp || /me\/epp|exclusiv/i.test(c.objetoCompra||'');
-            if ((!fd.q || norm(c.objetoCompra+' '+o.razaoSocial).includes(norm(fd.q))) && (!fd.srp || String(+!!c.srp)===fd.srp) && (!fd.esfera || o.esferaId===fd.esfera) && (!fd.vmin || v>=+fd.vmin) && (!fd.vmax || v<=+fd.vmax) && (!onlyMe || meF)) {
-              const obj = { pncpId:`${o.cnpj}-${c.anoCompra}-${c.sequencialCompra}`, orgao:o.razaoSocial||'Órgão', municipio:u.municipioNome||'', uf:u.ufSigla||'', objeto:c.objetoCompra||'', modalidade:c.modalidadeNome||'Pregão', srp:!!c.srp, meEpp:meF, valor:v, abertura:c.dataEncerramentoProposta||'', link:`https://www.pncp.gov.br/app/editais/${o.cnpj}/${c.anoCompra}/${c.sequencialCompra}` };
-              obj.aderencia = calcAdPNCP(obj, fd.q); achados.push(obj);
-            }
-          }
-        } catch (err) { st.textContent = `Erro ao consultar PNCP (${err.message}).`; return; }
+    const form = $('#f-search', root);
+    const marcar = () => { const t = window.IMP_PNCP.termos(form.q.value).map(norm); $$('.segs span', root).forEach(x => x.classList.toggle('on', t.includes(norm(x.dataset.s)))); };
+    $$('.segs span', root).forEach(sp => {   // liga e desliga: dá para juntar ramos
+      const alterna = () => { const t = window.IMP_PNCP.termos(form.q.value), i = t.findIndex(x => norm(x) === norm(sp.dataset.s)); if (i < 0) t.push(sp.dataset.s); else t.splice(i, 1); form.q.value = t.join(', '); marcar(); };
+      sp.onclick = alterna; sp.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } };
+    });
+    form.q.oninput = marcar; marcar();
+    $('#sr-ordem', root).onchange = e => { UI.srOrdem = e.target.value; UI.srVer = 40; listaSearch(); };
+    form.onsubmit = e => { e.preventDefault(); buscarPNCP(Object.fromEntries(new FormData(form))); };
+    root.onclick = cliqueSearch;
+    statusSearch(); listaSearch();
+    if (UI.buscando) travaBusca(true);
+  }
+  function travaBusca(on) { const b = $('#sr-ir'); if (b) { b.disabled = on; b.textContent = on ? 'Procurando…' : 'Buscar no PNCP'; } }
+  function statusSearch(txt) {
+    const el = $('#sr-status'); if (!el) return;
+    if (txt) { el.innerHTML = txt; return; }
+    const b = UI.busca, n = UI.searchCache.length;
+    if (!b) { el.innerHTML = STATE.semExemplos ? 'Escolha um ramo ou digite a palavra e clique em <b>Buscar no PNCP</b>.' : 'Exemplos de fábrica. Clique em <b>Buscar no PNCP</b> para ver editais reais.'; return; }
+    el.innerHTML = `<b>${n}</b> edital(is) aberto(s) · busca de ${quando(b.quando)}`
+      + (b.cortado ? ` · <span style="color:var(--am)">o PNCP tem ${(+b.total).toLocaleString('pt-BR')} para essas palavras: li os 300 mais relevantes de cada uma. Escolha o estado para ver todos.</span>` : '')
+      + (b.parcial ? ` · <span style="color:var(--am)">busca parcial (${esc(b.parcial)}): a busca rápida do PNCP está fora do ar. Escolha o estado ou tente mais tarde.</span>` : '')
+      + (b.parados ? ` · ${b.parados} fora: suspensos, revogados ou encerrados` : '') + (b.depois ? ` · ${b.depois} com prazo depois da data escolhida` : '');
+  }
+  let vezBusca = 0;
+  async function buscarPNCP(f) {
+    const vez = ++vezBusca; UI.buscando = true; travaBusca(true); statusSearch('Procurando no PNCP…');
+    try {
+      const r = await window.IMP_PNCP.buscar(f, t => vez === vezBusca && statusSearch(esc(t)));
+      if (vez !== vezBusca) return;
+      const itens = r.itens.filter(x => (!f.srp || String(+x.srp) === f.srp) && (!+f.vmin || x.valor >= +f.vmin) && (!+f.vmax || (x.valor > 0 && x.valor <= +f.vmax)));
+      itens.forEach(x => { x.aderencia = calcAdPNCP(x); });
+      UI.busca = { f, itens, total:r.total, cortado:r.cortado, parcial:r.parcial, parados:r.parados, depois:r.depois, fonte:r.fonte, quando:new Date().toISOString() };
+      UI.searchCache = itens; UI.srVer = 40; UI.srAberto = ''; UI.srDet = {};
+      try { localStorage.setItem(BUSCA_KEY, JSON.stringify(UI.busca)); } catch {}
+      statusSearch(); listaSearch(); syncArquiteto();
+    } catch (err) {
+      if (vez === vezBusca) statusSearch(`<span style="color:var(--am)">Não deu para buscar: ${esc(err.message)}. ${UI.searchCache.length ? 'A lista abaixo é da busca anterior.' : 'Tente de novo em alguns minutos.'}</span>`);
+    } finally { if (vez === vezBusca) { UI.buscando = false; travaBusca(false); } }
+  }
+  const jaNoFunil = id => STATE.editais.find(e => e.pncpId === id);
+  function listaSearch() {
+    const box = $('#sr-lista'); if (!box) return;
+    const corte = +STATE.config.corteAderencia || 70, itens = UI.searchCache;
+    $('#sr-kpis').innerHTML = `<div class="kpis">
+        <div class="kpi"><small>Editais achados</small><b>${itens.length}</b></div>
+        <div class="kpi"><small>Aderência &ge; ${corte}</small><b style="color:var(--teal)">${itens.filter(x => x.aderencia >= corte).length}</b></div>
+        <div class="kpi"><small>Fecham em 7 dias</small><b style="color:var(--am)">${itens.filter(x => x.abertura.slice(0, 10) <= addDias(7)).length}</b></div>
+        <div class="kpi"><small>No funil Editais</small><b style="color:var(--cy)">${STATE.editais.length}</b></div></div>`;
+    const ord = { ad:(a, b) => b.aderencia - a.aderencia || a.abertura.localeCompare(b.abertura), prazo:(a, b) => a.abertura.localeCompare(b.abertura), valor:(a, b) => (b.valor || 0) - (a.valor || 0) }[UI.srOrdem];
+    const vis = [...itens].sort(ord), real = c => !!c.cnpj;
+    if (!vis.length) { box.innerHTML = `<div class="vazio">${UI.busca ? 'Nenhum edital aberto com esses filtros. Tente outra palavra, outro estado ou uma data maior.' : 'Nada buscado ainda.'}</div>`; return; }
+    box.innerHTML = `<table class="srch-tab"><thead><tr><th>Órgão</th><th>Objeto</th><th>Modalidade</th><th>Estimado</th><th>Proposta até</th><th>Aderência</th><th>Ações</th></tr></thead>
+      <tbody>${vis.slice(0, UI.srVer).map(c => { const ed = jaNoFunil(c.pncpId), ab = UI.srAberto === c.pncpId; return `<tr>
+        <td><b>${esc(c.orgao)}</b><br><span class="mini">${esc(c.municipio)} / ${esc(c.uf)}</span></td>
+        <td>${esc(c.objeto.length > 260 ? c.objeto.slice(0, 260) + '…' : c.objeto)} ${(c.termos || []).map(t => `<span class="tag t-dim">${esc(t)}${c.noObjeto ? '' : ' · nos itens'}</span>`).join(' ')} ${c.srp ? '<span class="tag t-cy">SRP</span>' : ''} ${c.meEpp ? '<span class="tag t-ok">ME/EPP</span>' : ''}</td>
+        <td>${esc(c.modalidade)}</td><td class="num">${c.valor ? brl(c.valor) : `<span class="mini">${c.sigiloso ? 'sigiloso' : 'não informado'}</span>`}</td>
+        <td class="num">${quando(c.abertura)}</td>
+        <td><span class="tag ${c.aderencia >= corte ? 't-ok' : c.aderencia >= 55 ? 't-am' : 't-rs'}" title="${esc(c.motivos || '')}">${c.aderencia}/100</span></td>
+        <td class="sr-acoes">${real(c) ? `<button type="button" class="leve sm" data-ver="${esc(c.pncpId)}" aria-expanded="${ab}">${ab ? 'Fechar' : 'Ver itens'}</button>` : ''}<button type="button" class="${ed ? 'leve' : 'ok'} sm" data-enviar="${esc(c.pncpId)}" ${ed ? 'disabled' : ''}>${ed ? 'Enviado ✓' : '+ Editais'}</button></td>
+      </tr>${ab ? `<tr class="sr-det"><td colspan="7">${detalheSearch(c)}</td></tr>` : ''}`; }).join('')}</tbody></table>
+      ${vis.length > UI.srVer ? `<button type="button" class="leve" id="sr-mais" style="width:100%;margin-top:10px">Mostrar mais (${vis.length - UI.srVer})</button>` : ''}`;
+  }
+  const BENEF = { 1:['Só ME/EPP', 't-ok'], 2:['Subcontratação ME/EPP', 't-cy'], 3:['Cota ME/EPP', 't-ok'] };
+  function detalheSearch(c) {
+    const d = UI.srDet[c.pncpId], pncp = `<a class="lnk" href="${esc(c.link)}" target="_blank" rel="noopener">Abrir no PNCP ↗</a>`;
+    if (!d) return '<span class="mini">Lendo itens e arquivos no PNCP…</span>';
+    if (d.erro) return `<span class="mini" style="color:var(--am)">Não deu para ler agora (${esc(d.erro)}).</span> ${pncp}`;
+    const T = c.termos || [], bate = i => T.some(t => window.IMP_PNCP.casa(t, i.descricao));
+    const its = [...d.itens].sort((a, b) => bate(b) - bate(a) || a.numeroItem - b.numeroItem);
+    return `<div class="sr-porque mini"><b>Por que ${c.aderencia}/100:</b> ${esc((c.motivos || '').replaceAll('\n', ' · '))}</div>
+      <table><thead><tr><th>Item</th><th>Descrição</th><th>Qtd</th><th>Estimado un.</th><th>Total</th><th>Benefício</th></tr></thead><tbody>${its.slice(0, 30).map(i => { const b = BENEF[i.tipoBeneficio]; return `<tr class="${bate(i) ? 'on' : ''}"><td class="num">${i.numeroItem}</td><td>${esc(String(i.descricao || '').slice(0, 220))}</td><td class="num">${(+i.quantidade || 0).toLocaleString('pt-BR')} ${esc(i.unidadeMedida || '')}</td><td class="num">${i.orcamentoSigiloso || !+i.valorUnitarioEstimado ? '—' : brl(i.valorUnitarioEstimado)}</td><td class="num">${i.orcamentoSigiloso || !+i.valorTotal ? '—' : brl(i.valorTotal)}</td><td>${b ? `<span class="tag ${b[1]}">${b[0]}</span>` : '—'}</td></tr>`; }).join('') || '<tr><td colspan="6" class="vazio">O órgão não cadastrou itens.</td></tr>'}</tbody></table>
+      ${its.length > 30 ? `<p class="mini">Mostrando 30 de ${its.length}${its.length === 100 ? ' ou mais' : ''} itens (os que casam com a busca vêm primeiro).</p>` : ''}
+      <div class="sr-arqs">${d.arquivos.map((a, k) => `<div><span>📄 ${esc(a.titulo || a.tipoDocumentoNome)} <span class="mini">${esc(a.tipoDocumentoNome || '')}</span></span><a class="lnk" href="${esc(a.url)}" target="_blank" rel="noopener">Baixar</a><button type="button" class="${a.tipoDocumentoId === 2 ? 'ok' : 'leve'} sm" data-ler="${k}" data-id="${esc(c.pncpId)}">Ler no Inserir Edital</button></div>`).join('') || '<span class="mini">O órgão não anexou arquivos.</span>'}</div>${pncp}`;
+  }
+  async function cliqueSearch(e) {
+    const b = e.target.closest('button'); if (!b) return;
+    const achar = id => UI.searchCache.find(x => x.pncpId === id);
+    if (b.id === 'sr-mais') { UI.srVer += 40; return listaSearch(); }
+    if (b.dataset.ver) {
+      const id = b.dataset.ver, c = achar(id); if (!c) return;
+      UI.srAberto = UI.srAberto === id ? '' : id; if (UI.srDet[id]?.erro) delete UI.srDet[id]; listaSearch();
+      if (UI.srAberto && !UI.srDet[id]) {
+        try { const [itens, arquivos] = await Promise.all([window.IMP_PNCP.itens(c), window.IMP_PNCP.arquivos(c)]); UI.srDet[id] = { itens, arquivos }; }
+        catch (err) { UI.srDet[id] = { erro:err.message }; }
+        if (UI.srAberto === id) listaSearch();
       }
-      UI.searchCache = achados.sort((a,b)=>b.aderencia-a.aderencia); renderSearch();
-      $('#sr-status', $('#view-search')).textContent = `${achados.length} edital(is) encontrado(s) no PNCP.`; syncArquiteto();
-    };
+      return;
+    }
+    if (b.dataset.ler) {   // manda o PDF para a aba Inserir Edital, que baixa e lê (imperium-edital.js)
+      const c = achar(b.dataset.id), a = UI.srDet[b.dataset.id]?.arquivos[+b.dataset.ler]; if (!c || !a) return;
+      localStorage.setItem('imperium.pncp.ler', JSON.stringify({ url:a.url, nome:a.titulo || 'edital', t:Date.now(), pncpId:c.pncpId, link:c.link,
+        pncp:{ orgao:c.orgao, cnpjOrgao:c.cnpj.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, '$1.$2.$3/$4-$5'), municipio:c.municipio, uf:c.uf, objeto:c.objeto, abertura:c.abertura.slice(0, 10), horaAbertura:c.abertura.slice(11, 16), valor:c.valor, itens:UI.srDet[c.pncpId].itens.length } }));
+      return abrirAba('edital');
+    }
+    if (!b.dataset.enviar) return;
+    const c = achar(b.dataset.enviar); if (!c || jaNoFunil(c.pncpId)) return;
+    const s = c.aderencia;
+    const novo = { id:uid('ed'), pncpId:c.pncpId, link:c.link, orgao:`${c.orgao} / ${c.uf}`, municipio:c.municipio, uf:c.uf, objeto:c.objeto, modalidade:c.modalidade, srp:!!c.srp, meEpp:!!c.meEpp, valor:+c.valor || 0, abertura:(c.abertura || addDias(10)).slice(0, 10), fase:'triagem', decisao:'Pendente', motivo:'',
+      scores:{ obj:Math.round(s * .3), hab:Math.round(s * .25), log:Math.round(s * .2), fin:Math.round(s * .15), comp:Math.round(s * .1) },
+      // nada foi conferido ainda: entra tudo como "Atenção" (antes nascia "OK" sem ninguém ter lido o edital)
+      checklist:['Objeto e lotes', 'Fiscal e trabalhista', 'Atestado técnico', 'Balanço e índices'].map(txt => ({ txt, st:'at' })), riscos:[] };
+    STATE.editais.unshift(novo); UI.editalSelId = novo.id; salvarSel(); saveState();
+    toast('Edital enviado para a Triagem, na aba Editais.'); listaSearch();
   }
 
   // ── ABA 4 · EDITAIS (KANBAN + AUDITORIA + VAI/NÃO VAI) ──
@@ -448,8 +520,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     $('#btnNovoEd', root).onclick = () => { const f=$('#f-novo-ed',root); f.style.display = f.style.display==='none'?'grid':'none'; };
     $('#f-novo-ed', root).onsubmit = e => {
       e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
-      const n = { id:uid('ed'), orgao:d.orgao, objeto:d.objeto, modalidade:d.modalidade, valor:+d.valor, abertura:d.abertura, fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:22,hab:18,log:15,fin:10,comp:6}, checklist:[{txt:'Objeto e lotes',st:'ok'},{txt:'Fiscal e trabalhista',st:'ok'},{txt:'Atestado técnico',st:'at'}], riscos:[] };
-      STATE.editais.unshift(n); UI.editalSelId = n.id; saveState(); toast('Edital adicionado.'); renderEditais();
+      const n = { id:uid('ed'), orgao:d.orgao, objeto:d.objeto, modalidade:d.modalidade, valor:+d.valor, abertura:d.abertura, fase:'triagem', decisao:'Pendente', motivo:'', scores:{obj:0,hab:0,log:0,fin:0,comp:0}, checklist:[{txt:'Objeto e lotes',st:'at'},{txt:'Fiscal e trabalhista',st:'at'},{txt:'Atestado técnico',st:'at'}], riscos:[] };
+      STATE.editais.unshift(n); UI.editalSelId = n.id; saveState(); toast('Edital adicionado: dê as notas de aderência.'); renderEditais();
     };
     $$('[data-sel-ed]', root).forEach(c => c.onclick = () => { UI.editalSelId = c.dataset.selEd; renderEditais(); });
     if (!sel) return;
@@ -470,8 +542,9 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     $('#btnCriarProp', root).onclick = () => {
       let pr = STATE.propostas.find(p => p.editalId === sel.id);
       if (!pr) {
-        pr = { id:uid('pr'), editalId:sel.id, titulo:sel.objeto.slice(0,46), orgao:sel.orgao, empresaId:'1', etapa:'Rascunho', estimadoOrgao:sel.valor, prazoPagDias:30, margemPlanejada:16, itens:[{nome:'Item principal',qtd:1,custoUnit:Math.round((sel.valor||100000)*0.65)}], docs:[{nome:'Proposta assinada',ok:false},{nome:'Planilha BDI',ok:false},{nome:'Declaração ME/EPP',ok:true},{nome:'Certidões em dia',ok:true}] };
-        STATE.propostas.unshift(pr); saveState(); toast('Proposta criada!');
+        const itensEd = (sel.itens || []).filter(i => !sel.lotesParticipa?.length || sel.lotesParticipa.includes(i.lote));
+        pr = { id:uid('pr'), editalId:sel.id, titulo:sel.objeto.slice(0,46), orgao:sel.orgao, empresaId:'1', etapa:'Rascunho', estimadoOrgao:sel.valor, prazoPagDias:30, margemPlanejada:16, itens:itensEd.length ? itensEd.map(i => ({ nome:i.nome, qtd:+i.qtd||0, custoUnit:+i.custoUnit||0 })) : [{nome:'Item principal',qtd:1,custoUnit:0}], docs:['Proposta assinada','Planilha BDI','Declaração ME/EPP','Certidões em dia'].map(nome => ({ nome, ok:false })) };
+        STATE.propostas.unshift(pr); saveState(); toast('Proposta criada: informe o custo dos itens.');
       }
       UI.propSelId = pr.id; abrirAba('propostas');
     };
@@ -553,7 +626,9 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       const etIdx = ETAPAS_PROP.indexOf(sel.etapa);
       const simVal = parseFloat(UI.lanceSimulado);
       let simAlert = '';
-      if (!isNaN(simVal) && simVal > 0) {
+      const semCusto = sel.itens.length ? sel.itens.filter(i => !(+i.custoUnit > 0)).length : 1;   // 23/12: sem custo o piso seria falso
+      if (semCusto) simAlert = `<div class="alerta al-r"><b>✕ PISO AINDA NÃO VALE.</b> ${sel.itens.length ? `Falta o custo de ${semCusto} item(ns).` : 'Cadastre os itens com o custo.'} Não dê lance antes.</div>`;
+      else if (!isNaN(simVal) && simVal > 0) {
         if (simVal < calc.pisoMinimo) {
           simAlert = `<div class="alerta al-r"><b>✕ LANCE BLOQUEADO!</b> ${brl(simVal)} está ${brl(calc.pisoMinimo - simVal)} abaixo do piso travado pelo Arquiteto (${brl(calc.pisoMinimo)}). Alterar o piso exige decisão do Arquiteto.</div>`;
         } else {
@@ -576,7 +651,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <table><thead><tr><th>Item</th><th>Qtd</th><th>Custo Un.</th><th>BDI (${calc.bdiPct.toFixed(1).replace('.', ',')}%)</th><th>Preço Un.</th><th>Total</th><th></th></tr></thead>
         <tbody>${sel.itens.map((it,idx)=>{
           const pu = (+it.custoUnit||0)*(1+calc.bdiPct/100), tot = pu*(+it.qtd||0);
-          return `<tr><td>${esc(it.nome)}</td><td class="num">${it.qtd}</td><td class="num">${brl(it.custoUnit)}</td><td class="num">${calc.bdiPct.toFixed(1).replace('.', ',')}%</td><td class="num">${brl(pu)}</td><td class="num">${brl(tot)}</td><td><button class="x" data-del-it="${idx}">✕</button></td></tr>`;
+          return `<tr><td>${esc(it.nome)}</td><td class="num"><input type="number" min="0" step="any" data-itq="${idx}" value="${+it.qtd||0}" aria-label="Quantidade" style="width:90px"></td><td class="num"><input type="number" min="0" step="0.01" data-itc="${idx}" value="${+it.custoUnit||''}" placeholder="informar" aria-label="Custo unitário" style="width:110px"></td><td class="num">${calc.bdiPct.toFixed(1).replace('.', ',')}%</td><td class="num">${brl(pu)}</td><td class="num">${brl(tot)}</td><td><button class="x" data-del-it="${idx}">✕</button></td></tr>`;
         }).join('')}</tbody></table>
         <form id="f-add-it" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
           <input name="nome" placeholder="Novo item..." required style="flex:2;min-width:160px">
@@ -588,7 +663,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
           <div class="kpi"><small>Estimado órgão</small><b>${brl(sel.estimadoOrgao)}</b></div>
           <div class="kpi"><small>Custo fornecedores</small><b>${brl(calc.custoTotal)}</b></div>
           ${sel.valorArrematado ? `<div class="kpi"><small>Valor arrematado</small><b style="color:var(--cy)">${brl(sel.valorArrematado)}</b><span class="mini">pelo BDI: ${brl(calc.precoTotal)}</span></div>` : `<div class="kpi"><small>Total da proposta</small><b style="color:var(--cy)">${brl(calc.precoTotal)}</b></div>`}
-          <div class="lance"><small>Piso travado (mín. ${String(STATE.config.margemMinima).replace('.', ',')}%)</small><b>${brl(calc.pisoMinimo)}</b></div>
+          <div class="lance"><small>Piso travado (mín. ${String(STATE.config.margemMinima).replace('.', ',')}%)</small><b>${semCusto ? '—' : brl(calc.pisoMinimo)}</b></div>
         </div>
         <div class="caixa" style="margin-top:14px;background:rgba(2,10,18,.65)">
           <h2>TRAVA DE LANCE NA SESSÃO (SIMULADOR DO ARQUITETO)</h2>
@@ -620,7 +695,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     $('#btnNovaProp', root).onclick = () => {
       const tit = prompt('Título da proposta (ex.: Pregão 22/2026 - Material):'); if (!tit) return;
       const org = prompt('Órgão comprador:') || 'Órgão Público';
-      const np = { id:uid('pr'), titulo:tit, orgao:org, empresaId:'1', etapa:'Rascunho', estimadoOrgao:200000, prazoPagDias:30, margemPlanejada:16, itens:[{nome:'Item 1',qtd:10,custoUnit:10000}], docs:[{nome:'Proposta assinada',ok:false},{nome:'Planilha BDI',ok:false},{nome:'Declaração ME/EPP',ok:true}] };
+      const np = { id:uid('pr'), titulo:tit, orgao:org, empresaId:'1', etapa:'Rascunho', estimadoOrgao:0, prazoPagDias:30, margemPlanejada:16, itens:[], docs:['Proposta assinada','Planilha BDI','Declaração ME/EPP'].map(nome => ({ nome, ok:false })) };
       STATE.propostas.unshift(np); UI.propSelId=np.id; saveState(); renderPropostas();
     };
     $$('[data-sel-pr]', root).forEach(p => p.onclick = () => { UI.propSelId = p.dataset.selPr; UI.lanceSimulado=''; renderPropostas(); });
@@ -631,6 +706,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     $('#prMargem', root).onchange = e => { sel.margemPlanejada = Math.max(+STATE.config.margemMinima, +e.target.value); saveState(); renderPropostas(); };
     $('#prEst', root).onchange = e => { sel.estimadoOrgao = +e.target.value; saveState(); renderPropostas(); };
     $('#f-add-it', root).onsubmit = e => { e.preventDefault(); sel.itens.push({nome:e.target.nome.value.trim(),qtd:+e.target.qtd.value,custoUnit:+e.target.custo.value}); saveState(); renderPropostas(); };
+    $$('[data-itq]', root).forEach(i => i.onchange = () => { sel.itens[+i.dataset.itq].qtd = Math.max(0, +i.value || 0); saveState(); renderPropostas(); });
+    $$('[data-itc]', root).forEach(i => i.onchange = () => { sel.itens[+i.dataset.itc].custoUnit = Math.max(0, +i.value || 0); saveState(); renderPropostas(); });
     $$('[data-del-it]', root).forEach(b => b.onclick = () => { sel.itens.splice(+b.dataset.delIt,1); saveState(); renderPropostas(); });
     $$('[data-prdoc]', root).forEach(d => d.onclick = () => { sel.docs[+d.dataset.prdoc].ok = !sel.docs[+d.dataset.prdoc].ok; saveState(); renderPropostas(); });
     $('[data-del-pr]', root).onclick = () => { if(!confirm('Excluir proposta?'))return; STATE.propostas=props.filter(x=>x.id!==sel.id); UI.propSelId=STATE.propostas[0]?.id||null; saveState(); renderPropostas(); };
@@ -643,8 +720,10 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       toast('Contrato gerado na aba Contratos!'); abrirAba('contratos');
     };
     $('#btnRegCom', root).onclick = () => {
-      const calc = calcPrecoProposta(sel);
-      STATE.historicoComercial.unshift({ id:uid('h'), orgao:sel.orgao, objeto:sel.titulo, nossoPreco:Math.round(calc.precoTotal), precoVencedor:Math.round(calc.precoTotal), vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Proposta registrada', licao:'Registrado via Propostas.', desconto: sel.estimadoOrgao ? Math.round((calc.precoTotal/sel.estimadoOrgao-1)*100) : null });
+      const arr = +sel.valorArrematado || 0;
+      if (!arr) return toast('Sem valor arrematado nesta proposta: registre o resultado na aba Comercial, com o preço vencedor.');
+      if (STATE.historicoComercial.some(h => h.propostaId === sel.id || (h.orgao === sel.orgao && Math.round(h.nossoPreco) === Math.round(arr)))) return toast('Esse resultado já está no Comercial.');
+      STATE.historicoComercial.unshift({ id:uid('h'), propostaId:sel.id, orgao:sel.orgao, objeto:sel.titulo, nossoPreco:arr, precoVencedor:arr, vencedor:'Nossa Empresa', resultado:'Ganha', motivo:'Proposta registrada', licao:'Registrado via Propostas.', desconto: sel.estimadoOrgao ? Math.round((arr/sel.estimadoOrgao-1)*100) : null });
       saveState(); toast('Registrado no Comercial!'); abrirAba('comercial');
     };
   }
@@ -758,8 +837,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         : Mo.relacaoDocumentos({ ...base, docs: dd, interna: b.dataset.peca === 'revisao', pastasIncluir: ['01', '02', '03', '04'], excluir: ['03.03', '03.04', '03.05', '03.06'] });   // históricos e declaração superada
       Mo.abrir(html);
     });
-    $('#f-ndoc', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)); STATE.documentos.unshift({id:uid('d'),emp:UI.docEmp,...d}); saveState(); toast('Documento adicionado.'); renderDocumentos(); };
-    $$('[data-ren]', root).forEach(b => b.onclick = () => { const d=STATE.documentos.find(x=>x.id===b.dataset.ren); if(d){d.emissao=hojeISO();d.validade=addDias(90);saveState();toast('Renovado por +90 dias!');renderDocumentos();} });
+    $('#f-ndoc', root).onsubmit = e => { e.preventDefault(); const d=Object.fromEntries(new FormData(e.target)), velho=UI.docRen&&STATE.documentos.find(x=>x.id===UI.docRen); UI.docRen=''; if(velho){ Object.assign(velho,d); delete velho.classe; delete velho.alerta; delete velho.arquivo; saveState(); toast('Documento renovado.'); return renderDocumentos(); } STATE.documentos.unshift({id:uid('d'),emp:UI.docEmp,...d}); saveState(); toast('Documento adicionado.'); renderDocumentos(); };
+    $$('[data-ren]', root).forEach(b => b.onclick = () => { const d=STATE.documentos.find(x=>x.id===b.dataset.ren); if(!d)return; const f=$('#f-ndoc',root); UI.docRen=d.id; f.nome.value=d.nome; f.grupo.value=d.grupo; f.emissao.value=hojeISO(); f.validade.value=''; f.validade.required=true; f.obs.value=d.obs||''; $('button.ok',f).textContent='Salvar renovação'; f.scrollIntoView({block:'center'}); f.validade.focus(); toast('Informe a validade que está no documento novo.'); });
     $$('[data-deld]', root).forEach(b => b.onclick = () => { STATE.documentos=STATE.documentos.filter(x=>x.id!==b.dataset.deld); saveState(); renderDocumentos(); });
     if ($('#selEdDoc', root)) $('#selEdDoc', root).onchange = e => { UI.docEdId = e.target.value; renderDocumentos(); };
     $$('[data-exchk]', root).forEach(c => c.onchange = () => { const ex = exigs[+c.dataset.exchk]; if (ex) { ex.assinalado = c.checked; if (!edDoc.docExigencias) edDoc.docExigencias = exigs; saveState(); renderDocumentos(); } });
@@ -783,7 +862,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     });
     const fStages = [
       ['Prospecção', UI.searchCache.length+(STATE.semExemplos?0:12), STATE.semExemplos?UI.searchCache.reduce((s,c)=>s+(+c.valor||0),0):18000000, 100],
-      ['Análise', STATE.editais.filter(e=>e.fase==='analise'||e.fase==='triagem').length, STATE.editais.reduce((s,e)=>s+e.valor,0), 65],
+      ['Análise', STATE.editais.filter(e=>e.fase==='analise'||e.fase==='triagem').length, STATE.editais.filter(e=>e.fase==='analise'||e.fase==='triagem').reduce((s,e)=>s+(+e.valor||0),0), 65],
       ['Proposta', STATE.propostas.length, STATE.propostas.reduce((s,p)=>s+(p.estimadoOrgao||0),0), 45],
       ['Disputa', STATE.propostas.filter(p=>p.etapa==='Disputa').length+(STATE.semExemplos?0:2), valJogo, 35],
       ['Habilitação', ganhas.length+(STATE.semExemplos?0:1), valGanho, 25],
@@ -840,7 +919,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     const h = hojeISO(), em60 = addDias(60);
     if (!c.fim) return ['Aguardando assinatura','t-am'];
     if (c.fim < h) return ['Encerrado','t-rs'];
-    if (c.fim <= em60) return ['Vence em <=60d','t-am'];
+    if (c.fim <= em60) return ['Vence em até 60 dias','t-am'];
     return ['Vigente','t-ok'];
   }
   function renderContratos() {
@@ -855,7 +934,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Contratos / Atas</small><b>${lista.length}</b></div>
         <div class="kpi"><small>Valor contratado</small><b>${brl(valTot)}</b></div>
         <div class="kpi"><small>Saldo disponível</small><b style="color:var(--teal)">${brl(saldoTot)}</b></div>
-        <div class="kpi"><small>Vencem &le; 60 dias</small><b style="color:var(--am)">${lista.filter(c=>sitContrato(c)[0]==='Vence em <=60d').length}</b></div>
+        <div class="kpi"><small>Vencem &le; 60 dias</small><b style="color:var(--am)">${lista.filter(c=>sitContrato(c)[0]==='Vence em até 60 dias').length}</b></div>
         <div class="kpi"><small>Saldo crítico (&lt;20%)</small><b style="color:var(--rose)">${critSaldo}</b></div>
       </div>
       <form id="f-ncont" class="caixa filtros">
@@ -893,10 +972,10 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     });
     $$('[data-of]', root).forEach(b => b.onclick = () => {
       const c = STATE.contratos.find(x=>x.id===b.dataset.of); if (!c) return;
-      const val = parseFloat(String(prompt(`Valor da Ordem de Fornecimento / Fatura para ${c.numero || c.objeto} (R$):`, '') || '').replace(',', '.'));
+      const val = numBR(prompt(`Valor da Ordem de Fornecimento / Fatura para ${c.numero || c.objeto} (R$):`, ''));
       if (isNaN(val) || val <= 0) return;
       const nf = (prompt('Número da nota fiscal:', '') || '').trim(); if (!nf) return;
-      const custoReal = c.custoPct ? Math.round(val * c.custoPct) / 100 : parseFloat(String(prompt('Custo real desta entrega (R$):', '') || '0').replace(',', '.')) || 0;
+      const custoReal = c.custoPct ? Math.round(val * c.custoPct) / 100 : numBR(prompt('Custo real desta entrega (R$):', '')) || 0;
       c.valorConsumido = Math.min(c.valorTotal, (c.valorConsumido||0) + val);
       STATE.faturas.unshift({ id:uid('fat'), emp:c.emp, nf:'NF '+nf, cliente:c.orgao, contrato:c.numero, valor:val, custoReal, emissao:hojeISO(), vencimento:addDias(30), dataPag:'', pago:false });
       saveState(); toast(`OF registrada e fatura de ${brl(val)} lançada no Financeiro!`); renderContratos();
@@ -911,8 +990,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
     const soma = st => filtradas.filter(f=>sit(f)===st).reduce((s,f)=>s+f.valor,0);
     const pagas = filtradas.filter(f=>f.pago && f.dataPag && f.emissao);
     const diasMed = pagas.length ? Math.round(pagas.reduce((s,f)=>s+Math.max(1,(new Date(f.dataPag)-new Date(f.emissao))/864e5),0)/pagas.length) : 0;
-    const totVal = filtradas.reduce((s,f)=>s+f.valor,0), totCusto = filtradas.reduce((s,f)=>s+(+f.custoReal||f.valor*.82),0);
-    const margemReal = totVal ? (((totVal - totCusto) / totVal) * 100).toFixed(1) : '0.0';
+    const comCusto = filtradas.filter(f=>+f.custoReal>0), totVal = comCusto.reduce((s,f)=>s+f.valor,0), totCusto = comCusto.reduce((s,f)=>s+(+f.custoReal),0);
+    const margemReal = totVal ? (((totVal - totCusto) / totVal) * 100).toFixed(1) : null;
     const margemPlanMed = STATE.propostas.length ? (STATE.propostas.reduce((s,p)=>s+(+p.margemPlanejada||0),0)/STATE.propostas.length).toFixed(1) : '0.0';
     const TAG = { paga:['Recebida','t-ok'], vencida:['Vencida','t-rs'], aberta:['A receber','t-am'] };
 
@@ -927,7 +1006,7 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
         <div class="kpi"><small>Recebido</small><b style="color:var(--teal)">${brl(soma('paga'))}</b></div>
         <div class="kpi"><small>Vencido (em atraso)</small><b style="color:var(--rose)">${brl(soma('vencida'))}</b></div>
         <div class="kpi"><small>Dias médios p/ receber</small><b>${diasMed} d</b></div>
-        <div class="kpi"><small>Margem Real Média</small><b style="color:${+margemReal>=+margemPlanMed?'var(--teal)':'var(--am)'}">${String(margemReal).replace('.', ',')}% <span style="font-size:12px;color:var(--dim)">(plan. ${String(margemPlanMed).replace('.', ',')}%)</span></b></div>
+        <div class="kpi"><small>Margem Real Média</small><b style="color:${+margemReal>=+margemPlanMed?'var(--teal)':'var(--am)'}">${margemReal == null ? '—' : String(margemReal).replace('.', ',')+'%'} <span style="font-size:12px;color:var(--dim)">(plan. ${String(margemPlanMed).replace('.', ',')}%)</span></b></div>
       </div>
       <form id="f-nfat" class="caixa filtros">
         <label>Nº NF<input name="nf" required placeholder="NF 0165"></label>
@@ -942,8 +1021,8 @@ window.__IMP_PE071 = {"edital": {"id": "ed_remanso_071", "numero": "071/2026", "
       <div class="caixa">
         <table><thead><tr><th>NF · Emp.</th><th>Órgão & Contrato</th><th>Emissão → Venc.</th><th>Valor</th><th>Custo Real</th><th>Margem Real</th><th>Situação</th><th></th></tr></thead>
         <tbody>${filtradas.map(f=>{
-          const [t,k]=TAG[sit(f)], mr = f.valor ? (((f.valor-(+f.custoReal||0))/f.valor)*100).toFixed(1) : '0';
-          return `<tr><td class="num"><b>${esc(f.nf)}</b><br><span class="mini">Emp. ${f.emp}</span></td><td>${esc(f.cliente)}<br><span class="mini">CT ${esc(f.contrato||'—')}</span></td><td class="num">${dtBR(f.emissao)} → ${dtBR(f.vencimento)}</td><td class="num">${brl(f.valor)}</td><td class="num">${brl(f.custoReal)}</td><td class="num" style="color:var(--teal)">${mr}%</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-pg="${f.id}">${f.pago?'Desfazer':'Recebida'}</button> <button class="x" data-delfat="${f.id}">✕</button></td></tr>`;
+          const [t,k]=TAG[sit(f)], mr = f.valor && +f.custoReal ? (((f.valor-f.custoReal)/f.valor)*100).toFixed(1).replace('.', ',')+'%' : 'custo a informar';
+          return `<tr><td class="num"><b>${esc(f.nf)}</b><br><span class="mini">Emp. ${f.emp}</span></td><td>${esc(f.cliente)}<br><span class="mini">CT ${esc(f.contrato||'—')}</span></td><td class="num">${dtBR(f.emissao)} → ${dtBR(f.vencimento)}</td><td class="num">${brl(f.valor)}</td><td class="num">${brl(f.custoReal)}</td><td class="num" style="color:var(--teal)">${mr}</td><td><span class="tag ${k}">${t}</span></td><td class="num"><button class="leve sm" data-pg="${f.id}">${f.pago?'Desfazer':'Recebida'}</button> <button class="x" data-delfat="${f.id}">✕</button></td></tr>`;
         }).join('')||'<tr><td colspan="8" class="vazio">Sem faturas.</td></tr>'}</tbody></table>
       </div>`;
     $$('[data-femp]', root).forEach(b => b.onclick = () => { UI.finEmp = b.dataset.femp; renderFinanceiro(); });
