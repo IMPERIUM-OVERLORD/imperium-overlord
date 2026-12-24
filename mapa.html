@@ -9,22 +9,22 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#02060d;
-  --fg:#dcf2fc;
-  --dim:#769bb0;
-  --muted:#47687c;
-  --cy:#38bdf8;
-  --cy-hi:#7dd3fc;
-  --teal:#2dd4bf;
-  --am:#fbbf24;
-  --rose:#fb7185;
-  --borda:rgba(56,189,248,.16);
-  --borda-hi:rgba(56,189,248,.46);
-  --vidro:rgba(5,13,24,.74);
-  --vidro-forte:rgba(5,13,24,.90);
-  --orb:'Orbitron',sans-serif;
+  --bg:#030303;
+  --fg:#f7f7f7;
+  --dim:#a5a5a5;
+  --muted:#6d6d6d;
+  --cy:#c9c9c9;
+  --cy-hi:#dddddd;
+  --teal:#8fd19e;
+  --am:#e8b15c;
+  --rose:#ff4444;
+  --borda:rgba(201,201,201,.16);
+  --borda-hi:rgba(201,201,201,.46);
+  --vidro:rgba(6,6,6,.74);
+  --vidro-forte:rgba(6,6,6,.90);
+  --orb:'Imp Grotesk',sans-serif;
   --sans:'Inter',system-ui,-apple-system,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --mono:'Imp Mono',ui-monospace,monospace;
   --col:268px;
   --gap:14px;
   --rad:14px;
@@ -34,7 +34,7 @@
 html,body{height:100%}
 body{
   margin:0;
-  background:radial-gradient(ellipse at 55% 45%, #061526 0%, #02060d 72%);
+  background:radial-gradient(ellipse at 55% 45%, #090909 0%, #030303 72%);
   color:var(--fg);
   font:400 18.9px/1.5 var(--sans);
   overflow:hidden;
@@ -43,8 +43,8 @@ body{
 
 ::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(56,189,248,.22);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.45)}
+::-webkit-scrollbar-thumb{background:rgba(201,201,201,.22);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:rgba(201,201,201,.45)}
 
 #g{position:fixed;inset:0}
 
@@ -60,8 +60,8 @@ body{
 button{
   font:500 16.8px/1.2 var(--sans);
   color:var(--fg);
-  background:rgba(12,32,52,.65);
-  border:1px solid rgba(56,189,248,.18);
+  background:rgba(13,13,13,.65);
+  border:1px solid rgba(201,201,201,.18);
   border-radius:8px;
   padding:6px 10px;
   cursor:pointer;
@@ -72,16 +72,16 @@ button{
 }
 button:hover,button:focus-visible{
   border-color:var(--borda-hi);
-  background:rgba(20,54,84,.85);
-  color:#fff;
+  background:rgba(22,22,22,.85);
+  color:#ffffff;
   outline:none;
-  box-shadow:0 0 14px rgba(56,189,248,.18);
+  box-shadow:0 0 14px rgba(201,201,201,.18);
 }
 button.on{
-  background:linear-gradient(135deg, rgba(14,116,144,.78), rgba(56,189,248,.32));
-  color:#fff;
+  background:linear-gradient(135deg, rgba(88,88,88,.78), rgba(201,201,201,.32));
+  color:#ffffff;
   border-color:var(--cy);
-  box-shadow:0 0 16px rgba(56,189,248,.25), inset 0 1px 0 rgba(255,255,255,.18);
+  box-shadow:0 0 16px rgba(201,201,201,.25), inset 0 1px 0 rgba(255,255,255,.18);
 }
 input{font:inherit}
 code,pre,#q,.mono{font-family:var(--mono)}
@@ -112,7 +112,7 @@ code,pre,#q,.mono{font-family:var(--mono)}
   margin:0;
   font:700 25.2px/1 var(--orb);
   letter-spacing:.14em;
-  background:linear-gradient(90deg, #fff 0%, #7dd3fc 60%, #2dd4bf 100%);
+  background:linear-gradient(90deg, #ffffff 0%, #dddddd 60%, #8fd19e 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
@@ -122,8 +122,8 @@ code,pre,#q,.mono{font-family:var(--mono)}
   font:700 12.6px/1 var(--orb);
   letter-spacing:.08em;
   color:var(--am);
-  background:rgba(251,191,36,.12);
-  border:1px solid rgba(251,191,36,.35);
+  background:rgba(232,177,92,.12);
+  border:1px solid rgba(232,177,92,.35);
   padding:3px 6px;border-radius:5px;
 }
 body.demo .badge-demo{display:none}
@@ -137,8 +137,8 @@ body.demo .badge-demo{display:none}
   color:var(--dim);
 }
 .kpi{
-  background:rgba(56,189,248,.07);
-  border:1px solid rgba(56,189,248,.13);
+  background:rgba(201,201,201,.07);
+  border:1px solid rgba(201,201,201,.13);
   border-radius:6px;
   padding:3px 6px;
   display:inline-flex;
@@ -148,8 +148,8 @@ body.demo .badge-demo{display:none}
 .kpi b{color:var(--fg);font-weight:600}
 .eeg-wrap{
   position:relative;
-  background:rgba(2,8,16,.65);
-  border:1px solid rgba(56,189,248,.14);
+  background:rgba(4,4,4,.65);
+  border:1px solid rgba(201,201,201,.14);
   border-radius:8px;
   padding:4px 6px 2px;
   overflow:hidden;
@@ -194,8 +194,8 @@ body.demo .badge-demo{display:none}
   right:9px;top:50%;transform:translateY(-50%);
   font:600 14px/1 var(--mono);
   color:var(--dim);
-  background:rgba(56,189,248,.09);
-  border:1px solid rgba(56,189,248,.2);
+  background:rgba(201,201,201,.09);
+  border:1px solid rgba(201,201,201,.2);
   padding:3px 6px;border-radius:5px;
   pointer-events:none;
 }
@@ -212,7 +212,7 @@ body.demo .badge-demo{display:none}
   transition:border-color .16s, box-shadow .16s;
 }
 #q::placeholder{color:var(--muted)}
-#q:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(56,189,248,.14)}
+#q:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px rgba(201,201,201,.14)}
 
 #res{
   position:absolute;
@@ -233,7 +233,7 @@ body.demo .badge-demo{display:none}
   font-size:18.2px;
   transition:background .12s;
 }
-#res .it.sel,#res .it:hover{background:rgba(56,189,248,.14)}
+#res .it.sel,#res .it:hover{background:rgba(201,201,201,.14)}
 #res small{color:var(--dim);font-size:15.4px}
 
 #barra{
@@ -246,7 +246,7 @@ body.demo .badge-demo{display:none}
 .grp{
   display:flex;gap:3px;align-items:center;
   padding-right:8px;
-  border-right:1px solid rgba(56,189,248,.12);
+  border-right:1px solid rgba(201,201,201,.12);
 }
 .grp:last-child{padding-right:0;border-right:0}
 .grp>span{
@@ -291,7 +291,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
 .f-head{
   display:flex;align-items:center;justify-content:space-between;
   padding:11px 14px 9px;
-  border-bottom:1px solid rgba(56,189,248,.1);
+  border-bottom:1px solid rgba(201,201,201,.1);
 }
 .f-head span{font:700 14.7px var(--orb);letter-spacing:.14em;color:var(--cy-hi)}
 .f-scroll{flex:1;overflow:auto;padding:10px 14px 14px}
@@ -306,7 +306,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
 #filtros h3 .todas{display:flex;gap:3px;flex-shrink:0}
 #filtros h3 .todas button{
   padding:2px 6px;font-size:14px;border-radius:5px;
-  background:rgba(56,189,248,.06);color:var(--dim);border-color:transparent;
+  background:rgba(201,201,201,.06);color:var(--dim);border-color:transparent;
 }
 #filtros h3 .todas button:hover{color:var(--fg);border-color:var(--borda)}
 .fl{
@@ -316,24 +316,24 @@ body.topo-min #busca,body.topo-min #barra{display:none}
   cursor:pointer;font-size:17.5px;user-select:none;
   transition:background .12s;
 }
-.fl:hover{background:rgba(56,189,248,.07)}
+.fl:hover{background:rgba(201,201,201,.07)}
 .fl input[type="checkbox"]{
   appearance:none;-webkit-appearance:none;
   width:14px;height:14px;flex:none;
   border-radius:4px;
-  border:1px solid rgba(56,189,248,.35);
-  background:rgba(2,10,18,.8);
+  border:1px solid rgba(201,201,201,.35);
+  background:rgba(4,4,4,.8);
   display:grid;place-items:center;
   cursor:pointer;margin:0;
   transition:all .14s;
 }
 .fl input[type="checkbox"]:checked{
   background:var(--cy);border-color:var(--cy);
-  box-shadow:0 0 8px rgba(56,189,248,.45);
+  box-shadow:0 0 8px rgba(201,201,201,.45);
 }
 .fl input[type="checkbox"]:checked::after{
   content:'';width:6px;height:6px;
-  background:#02101a;border-radius:1.5px;
+  background:#060606;border-radius:1.5px;
 }
 .fl .n{
   margin-left:auto;color:var(--muted);
@@ -345,7 +345,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
   opacity:.55;
 }
 .fl:hover .olho{opacity:1}
-.fl .olho:hover{background:rgba(56,189,248,.14);color:#fff}
+.fl .olho:hover{background:rgba(201,201,201,.14);color:#ffffff}
 .bolinha{
   display:inline-block;width:8px;height:8px;border-radius:50%;
   box-shadow:0 0 8px currentColor;flex:none;
@@ -372,7 +372,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
   font:700 14.7px var(--orb);letter-spacing:.15em;
   display:flex;align-items:center;gap:6px;padding-right:34px;
 }
-#painel h2{margin:6px 0 4px;color:#fff;font:700 25.2px/1.25 var(--orb);letter-spacing:.03em;padding-right:32px}
+#painel h2{margin:6px 0 4px;color:#ffffff;font:700 25.2px/1.25 var(--orb);letter-spacing:.03em;padding-right:32px}
 #painel .info{
   cursor:pointer;font-size:16.8px;opacity:.75;margin-left:4px;
   display:inline-grid;place-items:center;
@@ -382,7 +382,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
 #painel .info:hover{opacity:1;border-color:var(--cy)}
 #painel .ciencia{
   display:none;font-size:16.8px;line-height:1.55;color:var(--fg);
-  background:rgba(56,189,248,.07);border:1px solid var(--borda);
+  background:rgba(201,201,201,.07);border:1px solid var(--borda);
   border-radius:9px;padding:10px 12px;margin:10px 0;
 }
 #painel .ciencia.on{display:block}
@@ -394,7 +394,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
 #painel dl{
   display:grid;grid-template-columns:96px 1fr;gap:6px 12px;
   margin:14px 0;padding:12px;
-  background:rgba(2,10,18,.55);border:1px solid rgba(56,189,248,.1);
+  background:rgba(4,4,4,.55);border:1px solid rgba(201,201,201,.1);
   border-radius:10px;font-size:17.5px;
 }
 #painel dt{color:var(--muted);font-size:16.1px}
@@ -405,7 +405,7 @@ body.topo-min #busca,body.topo-min #barra{display:none}
 }
 #painel pre{
   white-space:pre-wrap;font:400 16.8px/1.5 var(--mono);
-  background:rgba(2,10,18,.78);border:1px solid rgba(56,189,248,.12);
+  background:rgba(4,4,4,.78);border:1px solid rgba(201,201,201,.12);
   padding:12px;border-radius:10px;max-height:320px;overflow:auto;
 }
 .sin{
@@ -413,20 +413,20 @@ body.topo-min #busca,body.topo-min #barra{display:none}
   padding:6px 8px;border-radius:8px;cursor:pointer;font-size:17.5px;
   transition:background .12s;
 }
-.sin:hover{background:rgba(56,189,248,.12)}
+.sin:hover{background:rgba(201,201,201,.12)}
 .sin .tipo{font-size:15.4px;color:var(--dim);min-width:74px;font-family:var(--mono)}
 .sin .peso{margin-left:auto;height:4px;background:linear-gradient(90deg,var(--cy),var(--teal));border-radius:99px;opacity:.85}
-.sug{border:1px dashed rgba(251,191,36,.45);background:rgba(251,191,36,.04);margin:4px 0}
+.sug{border:1px dashed rgba(232,177,92,.45);background:rgba(232,177,92,.04);margin:4px 0}
 .sug .acoes{display:flex;gap:4px}
 .tag{
   display:inline-block;font:500 15.4px var(--mono);
-  padding:2px 8px;border:1px solid rgba(56,189,248,.2);
-  background:rgba(56,189,248,.06);border-radius:99px;
+  padding:2px 8px;border:1px solid rgba(201,201,201,.2);
+  background:rgba(201,201,201,.06);border-radius:99px;
   margin:0 4px 4px 0;color:var(--dim);
 }
-.st{font:600 14.7px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14);color:var(--cy-hi)}
-.st.mal{background:rgba(251,113,133,.18);color:#fda4af;border:1px solid rgba(251,113,133,.3)}
-.st.bem{background:rgba(45,212,191,.16);color:#5eead4;border:1px solid rgba(45,212,191,.3)}
+.st{font:600 14.7px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(201,201,201,.14);color:var(--cy-hi)}
+.st.mal{background:rgba(255,68,68,.18);color:#ffabab;border:1px solid rgba(255,68,68,.3)}
+.st.bem{background:rgba(143,209,158,.16);color:#8fd19e;border:1px solid rgba(143,209,158,.3)}
 
 /* ── Doca / Gaveta inferior ── */
 #gaveta{
@@ -451,77 +451,77 @@ body.sem-filtros #gaveta{left:var(--gap)}
   border-color:transparent;
   color:var(--dim);
 }
-#gaveta .abas button:hover{background:rgba(56,189,248,.1);color:var(--fg);border-color:rgba(56,189,248,.2)}
+#gaveta .abas button:hover{background:rgba(201,201,201,.1);color:var(--fg);border-color:rgba(201,201,201,.2)}
 #gaveta .abas button.on{
-  background:linear-gradient(135deg, rgba(14,116,144,.75), rgba(56,189,248,.25));
-  color:#fff;border-color:var(--cy);
+  background:linear-gradient(135deg, rgba(88,88,88,.75), rgba(201,201,201,.25));
+  color:#ffffff;border-color:var(--cy);
 }
 #gFechar{margin-left:auto;display:none;padding:6px 10px!important}
 #gaveta.aberta #gFechar{display:inline-flex}
 #gcont{
   overflow:auto;padding:4px 16px 16px;
   display:none;font-size:18.2px;
-  border-top:1px solid rgba(56,189,248,.1);
+  border-top:1px solid rgba(201,201,201,.1);
 }
 #gaveta.aberta #gcont{display:block}
 #gcont h4{color:var(--cy-hi);margin:14px 0 8px;font:700 15.4px var(--orb);letter-spacing:.12em}
 #gcont table{border-collapse:collapse;width:100%}
-#gcont td,#gcont th{border-bottom:1px solid rgba(56,189,248,.1);padding:7px 10px;text-align:left;vertical-align:top}
+#gcont td,#gcont th{border-bottom:1px solid rgba(201,201,201,.1);padding:7px 10px;text-align:left;vertical-align:top}
 #gcont th{color:var(--muted);font:600 15.4px var(--orb);letter-spacing:.08em}
-#gcont .lnk{color:var(--cy-hi);cursor:pointer;text-decoration:none;border-bottom:1px dotted rgba(56,189,248,.5)}
-#gcont .lnk:hover{color:#fff;border-bottom-style:solid}
-#gcont code{background:rgba(2,10,18,.75);border:1px solid rgba(56,189,248,.14);padding:2px 6px;border-radius:5px;font-size:16.8px}
-#gcont pre{background:rgba(2,10,18,.82);border:1px solid rgba(56,189,248,.14);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:16.8px}
+#gcont .lnk{color:var(--cy-hi);cursor:pointer;text-decoration:none;border-bottom:1px dotted rgba(201,201,201,.5)}
+#gcont .lnk:hover{color:#ffffff;border-bottom-style:solid}
+#gcont code{background:rgba(4,4,4,.75);border:1px solid rgba(201,201,201,.14);padding:2px 6px;border-radius:5px;font-size:16.8px}
+#gcont pre{background:rgba(4,4,4,.82);border:1px solid rgba(201,201,201,.14);padding:12px;border-radius:10px;white-space:pre-wrap;font-size:16.8px}
 
 .colunas{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:10px}
 .cartao{
-  border:1px solid rgba(56,189,248,.14);
-  background:rgba(4,14,26,.65);
+  border:1px solid rgba(201,201,201,.14);
+  background:rgba(6,6,6,.65);
   border-radius:10px;padding:11px 13px;
   transition:border-color .15s;
 }
-.cartao:hover{border-color:rgba(56,189,248,.34)}
+.cartao:hover{border-color:rgba(201,201,201,.34)}
 .cap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:10px}
 .cap-card{
-  border:1px solid rgba(56,189,248,.16);
-  background:linear-gradient(160deg, rgba(8,22,40,.8), rgba(4,11,22,.85));
+  border:1px solid rgba(201,201,201,.16);
+  background:linear-gradient(160deg, rgba(10,10,10,.8), rgba(5,5,5,.85));
   border-radius:11px;padding:12px 14px;
   display:flex;flex-direction:column;gap:6px;
 }
 .cap-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cap-num{font:700 14px var(--orb);color:var(--cy);background:rgba(56,189,248,.12);padding:3px 7px;border-radius:6px;letter-spacing:.08em}
-.cap-tit{font:600 19.6px var(--sans);color:#fff}
+.cap-num{font:700 14px var(--orb);color:var(--cy);background:rgba(201,201,201,.12);padding:3px 7px;border-radius:6px;letter-spacing:.08em}
+.cap-tit{font:600 19.6px var(--sans);color:#ffffff}
 .cap-desc{font-size:17.5px;color:var(--dim);line-height:1.45}
-.cap-meta{margin-top:auto;padding-top:6px;border-top:1px solid rgba(56,189,248,.1);font:500 15.4px var(--mono);color:var(--teal);display:flex;justify-content:space-between}
+.cap-meta{margin-top:auto;padding-top:6px;border-top:1px solid rgba(201,201,201,.1);font:500 15.4px var(--mono);color:var(--teal);display:flex;justify-content:space-between}
 
 /* ── Poda · integridade ── */
 .poda-topo{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px}
 .poda-topo .saude{font-size:18.2px;font-weight:600;margin-right:6px}
 .chip{font:500 15.4px var(--mono);padding:3px 9px;border-radius:99px;border:1px solid var(--borda);color:var(--dim)}
-.chip.ok{border-color:rgba(45,212,191,.35);background:rgba(45,212,191,.08);color:#5eead4}
-.chip.alerta{border-color:rgba(251,191,36,.4);color:var(--am)}
+.chip.ok{border-color:rgba(143,209,158,.35);background:rgba(143,209,158,.08);color:#8fd19e}
+.chip.alerta{border-color:rgba(232,177,92,.4);color:var(--am)}
 .poda{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;align-items:start}
-.pcard{border:1px solid var(--borda);border-radius:11px;background:rgba(4,14,26,.7);display:flex;flex-direction:column;min-width:0;overflow:hidden}
-.pcard.alerta{border-color:rgba(251,191,36,.35)}
-.pcard header{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(56,189,248,.1)}
+.pcard{border:1px solid var(--borda);border-radius:11px;background:rgba(6,6,6,.7);display:flex;flex-direction:column;min-width:0;overflow:hidden}
+.pcard.alerta{border-color:rgba(232,177,92,.35)}
+.pcard header{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid rgba(201,201,201,.1)}
 .pcard header b{font:600 17.5px var(--sans)}
-.pcard header .cont{margin-left:auto;font:600 15.4px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(56,189,248,.14)}
-.pcard.alerta header .cont{background:rgba(251,191,36,.16);color:var(--am)}
+.pcard header .cont{margin-left:auto;font:600 15.4px var(--mono);padding:2px 8px;border-radius:99px;background:rgba(201,201,201,.14)}
+.pcard.alerta header .cont{background:rgba(232,177,92,.16);color:var(--am)}
 .pcard .expl{margin:0;padding:7px 12px 0;font-size:16.1px;color:var(--dim)}
 .pcard .itens{padding:8px 10px 10px;max-height:30vh;overflow:auto;display:flex;flex-direction:column;gap:5px}
-.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(2,10,18,.75);border:1px solid rgba(56,189,248,.1);min-width:0}
+.pitem{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;background:rgba(4,4,4,.75);border:1px solid rgba(201,201,201,.1);min-width:0}
 .pitem:hover{border-color:var(--borda-hi)}
 .pitem .txt{min-width:0;display:flex;flex-direction:column;gap:1px}
 .pitem .txt>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pitem .rel{font:500 14.7px var(--mono);color:var(--am)}
 .pitem .rel::before{content:'↳ '}
 .pitem .seta{color:var(--dim)}
-.pitem.sug{border-style:dashed;border-color:rgba(251,191,36,.4)}
+.pitem.sug{border-style:dashed;border-color:rgba(232,177,92,.4)}
 .pacoes{display:flex;gap:4px}
 .pacoes button{width:28px;height:26px;padding:0;justify-content:center;border-radius:7px;font-size:18.2px}
-.pacoes .sim{border-color:rgba(45,212,191,.4);color:#5eead4}.pacoes .sim:hover{background:rgba(45,212,191,.2)}
-.pacoes .nao{border-color:rgba(251,113,133,.4);color:#fda4af}.pacoes .nao:hover{background:rgba(251,113,133,.2)}
-.qtd{font:600 14.7px var(--mono);padding:2px 7px;border-radius:99px;background:rgba(56,189,248,.15)}
+.pacoes .sim{border-color:rgba(143,209,158,.4);color:#8fd19e}.pacoes .sim:hover{background:rgba(143,209,158,.2)}
+.pacoes .nao{border-color:rgba(255,68,68,.4);color:#ffabab}.pacoes .nao:hover{background:rgba(255,68,68,.2)}
+.qtd{font:600 14.7px var(--mono);padding:2px 7px;border-radius:99px;background:rgba(201,201,201,.15)}
 
 /* ── Feed ao vivo & Dica ── */
 #ao-vivo{
@@ -534,8 +534,8 @@ body.sem-filtros #gaveta{left:var(--gap)}
 }
 /* 06/12/2026: notificações no lado direito, menores que o resto (12,6px = 9,7 +30%, 06/12 20:06) */
 #ao-vivo div{
-  background:rgba(5,16,30,.78);
-  border:1px solid rgba(56,189,248,.22);
+  background:rgba(7,7,7,.78);
+  border:1px solid rgba(201,201,201,.22);
   border-left:2px solid var(--teal);
   backdrop-filter:blur(10px);
   border-radius:8px;
@@ -555,14 +555,14 @@ body.sem-filtros #gaveta{left:var(--gap)}
   position:fixed;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
   z-index:20;
-  background:radial-gradient(circle at center, #06182c 0%, #02060d 75%);
+  background:radial-gradient(circle at center, #0a0a0a 0%, #030303 75%);
   color:var(--cy-hi);
   font:600 18.2px var(--orb);letter-spacing:.22em;text-align:center;padding:24px;
 }
 #estado.fora{display:none}
 .spinner{
   width:38px;height:38px;border-radius:50%;
-  border:2px solid rgba(56,189,248,.15);
+  border:2px solid rgba(201,201,201,.15);
   border-top-color:var(--cy);
   animation:gira 1s linear infinite;
 }
@@ -572,7 +572,7 @@ body.sem-filtros #gaveta{left:var(--gap)}
   position:fixed;right:var(--gap);bottom:calc(var(--gap) + 52px);
   font:500 14.7px var(--mono);color:var(--muted);
   z-index:4;text-align:right;pointer-events:none;
-  background:rgba(2,8,16,.55);padding:3px 8px;border-radius:6px;
+  background:rgba(4,4,4,.55);padding:3px 8px;border-radius:6px;
 }
 #gaveta.aberta ~ #dica{display:none}
 
@@ -609,8 +609,8 @@ body.sem-filtros #gaveta{left:var(--gap)}
 /* 09/12/2026: painéis recolhidos dentro de FILTROS NEURAIS */
 #gaveta:not(.aberta){display:none!important}
 #gaveta .abas{justify-content:flex-end}
-#fPaineis{margin:2px 0 12px;border:1px solid rgba(56,189,248,.18);border-radius:10px;background:rgba(8,20,40,.45)}
-#fPaineis summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 12.5px var(--orb,Orbitron,sans-serif);letter-spacing:.14em;color:var(--cy-hi,#7dd3fc);display:flex;justify-content:space-between}
+#fPaineis{margin:2px 0 12px;border:1px solid rgba(201,201,201,.18);border-radius:10px;background:rgba(10,10,10,.45)}
+#fPaineis summary{list-style:none;cursor:pointer;padding:9px 12px;font:700 12.5px var(--orb,Imp Grotesk,sans-serif);letter-spacing:.14em;color:var(--cy-hi,#dddddd);display:flex;justify-content:space-between}
 #fPaineis summary::-webkit-details-marker{display:none}
 #fPaineis summary i{font-style:normal;transition:transform .2s}
 #fPaineis[open] summary i{transform:rotate(90deg)}
@@ -620,101 +620,101 @@ body.sem-filtros #gaveta{left:var(--gap)}
 /* ═══ 19/12/2026: card CÉREBRO do BRAINSTORM (cópia das regras de 15/12 da previa-neuro-telemetria.html) ═══ */
 #hud{max-height:calc(100vh - var(--gap)*2 - 70px);overflow:auto;scrollbar-width:thin}
 body.hud-min .hud-sec{display:none}
-.hud-sec{margin-top:10px;border-top:1px solid rgba(56,189,248,.12);padding-top:8px}
+.hud-sec{margin-top:10px;border-top:1px solid rgba(201,201,201,.12);padding-top:8px}
 .hs-cab{width:100%;display:flex!important;align-items:center;gap:9px;padding:7px 6px!important;background:none!important;border:0!important;
   font:700 13.5px var(--orb)!important;letter-spacing:.16em;color:var(--cy-hi)!important;cursor:pointer;text-align:left;transition:color .2s,padding .2s}
 .hs-cab i{font-style:normal;font-size:9px;color:var(--teal);text-shadow:0 0 8px var(--teal)}
 .hs-cab em{margin-left:auto;font-style:normal;color:var(--dim);transition:transform .3s}
-.hs-cab:hover{color:#fff!important;padding-left:10px!important}
+.hs-cab:hover{color:#ffffff!important;padding-left:10px!important}
 .hud-sec.aberta>.hs-cab em{transform:rotate(90deg);color:var(--cy)}
 .hs-corpo{display:none}
 .hud-sec.aberta>.hs-corpo{display:block;animation:hsAbre .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes hsAbre{from{opacity:0;transform:translateY(-6px)}}
 .hs-corpo .f-scroll{padding:4px 2px 8px;overflow:visible}
 #hud #barra{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;padding:4px 2px 8px;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}
-#hud #barra .grp{flex-wrap:wrap;gap:4px;padding:0 0 8px;border-right:0;border-bottom:1px solid rgba(56,189,248,.1)}
+#hud #barra .grp{flex-wrap:wrap;gap:4px;padding:0 0 8px;border-right:0;border-bottom:1px solid rgba(201,201,201,.1)}
 #hud #barra .grp:last-child{border-bottom:0}
 #hud #barra .grp>span{width:100%;margin:0 0 2px}
 #hud #barra button{font-size:14.5px;padding:5px 9px}
 @media(prefers-reduced-motion:reduce){.hud-sec *{animation:none!important;transition:none!important}}
 /* 06/12/2026: setas para recolher o card CÉREBRO e a barra do topo (tela clean) */
 body.hud-min #stats,body.hud-min .eeg-wrap{display:none}
-.hud-sec.menu>.hs-cab{font-size:14.5px!important;letter-spacing:.24em;color:#fff!important}
-.hud-sec.menu>.hs-cab i{color:#f472b6;text-shadow:0 0 8px #f472b6}
-.hud-sec.menu>.hs-corpo{padding-left:6px;border-left:1px solid rgba(56,189,248,.18);margin-left:4px}
-.hud-sec.sub{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(56,189,248,.1)}
+.hud-sec.menu>.hs-cab{font-size:14.5px!important;letter-spacing:.24em;color:#ffffff!important}
+.hud-sec.menu>.hs-cab i{color:#d8d8d8;text-shadow:0 0 8px #d8d8d8}
+.hud-sec.menu>.hs-corpo{padding-left:6px;border-left:1px solid rgba(201,201,201,.18);margin-left:4px}
+.hud-sec.sub{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(201,201,201,.1)}
 .hud-sec.sub>.hs-cab{font-size:12.5px!important}
 .hud-sec.sub>.hs-cab span{display:flex;flex-direction:column;gap:2px}
 .hud-sec.sub>.hs-cab small{font:500 11.5px var(--mono);letter-spacing:0;color:var(--dim);text-transform:none}
 .menu-lista{flex-direction:column;gap:2px;padding:2px 0 6px}
 .hud-sec.aberta>.menu-lista{display:flex!important}
 .menu-lista button{justify-content:flex-start;text-align:left;font:500 15px var(--sans)!important;padding:7px 10px!important;border-radius:8px;background:none!important;border:1px solid transparent!important;color:var(--dim)!important;transition:padding .2s,color .2s,background .2s}
-.menu-lista button:hover{color:#fff!important;padding-left:14px!important;background:rgba(56,189,248,.08)!important}
-.menu-lista button.on{color:#fff!important;background:linear-gradient(90deg,rgba(14,116,144,.7),rgba(56,189,248,.12))!important;border-color:rgba(56,189,248,.35)!important}
+.menu-lista button:hover{color:#ffffff!important;padding-left:14px!important;background:rgba(201,201,201,.08)!important}
+.menu-lista button.on{color:#ffffff!important;background:linear-gradient(90deg,rgba(88,88,88,.7),rgba(201,201,201,.12))!important;border-color:rgba(201,201,201,.35)!important}
 /* ═══ 15/12/2026 (Thiago): card CÉREBRO tecnológico · fonte +25% (zoom) · nada amontoado ═══ */
 #hud{zoom:1.25;width:300px!important;padding:14px 16px 16px!important;border-radius:0!important;border:0!important;
   max-height:calc((100vh - var(--gap)*2 - 24px)/1.25)!important;
-  background:linear-gradient(rgba(56,189,248,.035) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,rgba(56,189,248,.035) 1px,transparent 1px) 0 0/24px 100%,linear-gradient(165deg,rgba(7,22,40,.95),rgba(2,8,18,.96) 70%)!important;
-  box-shadow:inset 0 0 0 1px rgba(56,189,248,.24),inset 0 1px 0 rgba(125,211,252,.35),0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(56,189,248,.08)!important;
+  background:linear-gradient(rgba(201,201,201,.035) 1px,transparent 1px) 0 0/100% 24px,linear-gradient(90deg,rgba(201,201,201,.035) 1px,transparent 1px) 0 0/24px 100%,linear-gradient(165deg,rgba(10,10,10,.95),rgba(4,4,4,.96) 70%)!important;
+  box-shadow:inset 0 0 0 1px rgba(201,201,201,.24),inset 0 1px 0 rgba(221,221,221,.35),0 24px 60px rgba(0,0,0,.55),0 0 50px rgba(201,201,201,.08)!important;
   clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 #hud h1{letter-spacing:.22em}
 /* números */
 #hud #stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px}
-#hud .kpi{--k:#38bdf8;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:9px 10px 8px;border:0;border-radius:0;
+#hud .kpi{--k:#c9c9c9;position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:0;padding:9px 10px 8px;border:0;border-radius:0;
   background:linear-gradient(180deg,color-mix(in srgb,var(--k) 13%,transparent),color-mix(in srgb,var(--k) 3%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 22%,transparent);transition:box-shadow .25s,transform .25s}
 #hud .kpi::before,#hud .kpi::after{content:"";position:absolute;width:7px;height:7px;border:1.5px solid var(--k);filter:drop-shadow(0 0 4px var(--k))}
 #hud .kpi::before{left:0;top:0;border-right:0;border-bottom:0}
 #hud .kpi::after{right:0;bottom:0;border-left:0;border-top:0}
 #hud .kpi:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 55%,transparent),0 0 16px color-mix(in srgb,var(--k) 25%,transparent)}
-#hud .kpi b{font:700 18px/1 var(--orb);color:#fff;letter-spacing:.02em;text-shadow:0 0 12px color-mix(in srgb,var(--k) 70%,transparent)}
-#hud .kpi small{font:600 9.5px/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 55%,#8fb3c8);white-space:nowrap}
+#hud .kpi b{font:700 18px/1 var(--orb);color:#ffffff;letter-spacing:.02em;text-shadow:0 0 12px color-mix(in srgb,var(--k) 70%,transparent)}
+#hud .kpi small{font:600 9.5px/1.1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:color-mix(in srgb,var(--k) 55%,#c0c0c0);white-space:nowrap}
 #hud .kpi.largo{grid-column:span 2;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px}
 #hud .kpi.largo b::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--k);box-shadow:0 0 10px var(--k);vertical-align:middle;animation:batida 2.4s infinite ease-in-out}
-#hud .kpi.data{--k:#64748b;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px}
-#hud .kpi.data b{font:600 12.5px var(--mono);text-shadow:none;color:#cfe6f3}
-#hud .eeg-wrap{border-radius:0;box-shadow:inset 0 0 0 1px rgba(45,212,191,.2);border:0;margin-top:12px}
+#hud .kpi.data{--k:#868686;grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;padding:7px 10px}
+#hud .kpi.data b{font:600 12.5px var(--mono);text-shadow:none;color:#fcfcfc}
+#hud .eeg-wrap{border-radius:0;box-shadow:inset 0 0 0 1px rgba(143,209,158,.2);border:0;margin-top:12px}
 /* seções */
 #hud .hud-sec{border-top:0;margin-top:8px;padding-top:0}
-#hud .hud-sec.menu>.hs-cab{position:relative;padding:10px 10px!important;background:linear-gradient(90deg,rgba(244,114,182,.14),transparent)!important;box-shadow:inset 2px 0 0 #f472b6;font-size:13.5px!important}
-#hud .hud-sec.menu>.hs-corpo{border-left:1px solid rgba(56,189,248,.16);margin:6px 0 0 6px;padding-left:8px}
-#hud .hud-sec.sub{margin-top:6px;border:0;padding:0;background:rgba(56,189,248,.035);box-shadow:inset 0 0 0 1px rgba(56,189,248,.1)}
+#hud .hud-sec.menu>.hs-cab{position:relative;padding:10px 10px!important;background:linear-gradient(90deg,rgba(216,216,216,.14),transparent)!important;box-shadow:inset 2px 0 0 #d8d8d8;font-size:13.5px!important}
+#hud .hud-sec.menu>.hs-corpo{border-left:1px solid rgba(201,201,201,.16);margin:6px 0 0 6px;padding-left:8px}
+#hud .hud-sec.sub{margin-top:6px;border:0;padding:0;background:rgba(201,201,201,.035);box-shadow:inset 0 0 0 1px rgba(201,201,201,.1)}
 #hud .hud-sec.sub>.hs-cab{padding:9px 10px!important;font-size:11.5px!important;letter-spacing:.18em}
 #hud .hud-sec.sub>.hs-cab small{font-size:10.5px;margin-top:2px}
-#hud .hud-sec.sub.aberta{box-shadow:inset 0 0 0 1px rgba(56,189,248,.28),inset 2px 0 0 var(--cy,#38bdf8)}
+#hud .hud-sec.sub.aberta{box-shadow:inset 0 0 0 1px rgba(201,201,201,.28),inset 2px 0 0 var(--cy,#c9c9c9)}
 #hud .hud-sec.sub>.hs-corpo{padding:2px 10px 10px}
 #hud .menu-lista button{font-size:13.5px!important;padding:7px 9px!important}
 /* filtros */
 #hud .f-scroll{padding:0!important}
-#hud .f-scroll h3{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 6px;padding:0 0 6px;border-bottom:1px solid rgba(56,189,248,.14);font:700 9.5px/1 var(--orb);letter-spacing:.12em;color:#9fd8f5;white-space:nowrap}
+#hud .f-scroll h3{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 6px;padding:0 0 6px;border-bottom:1px solid rgba(201,201,201,.14);font:700 9.5px/1 var(--orb);letter-spacing:.12em;color:#e4e4e4;white-space:nowrap}
 #hud .f-scroll h3:first-child{margin-top:6px}
-#hud .f-scroll h3 .todas{display:inline-flex;flex:none;gap:2px;padding:2px;background:rgba(2,8,16,.85);box-shadow:inset 0 0 0 1px rgba(56,189,248,.2)}
-#hud .f-scroll h3 .todas button{padding:4px 8px!important;border:0!important;border-radius:0!important;background:none!important;font:600 9.5px/1 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:#7f9bb0!important;transition:background .2s,color .2s}
-#hud .f-scroll h3 .todas button:hover{background:rgba(56,189,248,.2)!important;color:#fff!important}
+#hud .f-scroll h3 .todas{display:inline-flex;flex:none;gap:2px;padding:2px;background:rgba(4,4,4,.85);box-shadow:inset 0 0 0 1px rgba(201,201,201,.2)}
+#hud .f-scroll h3 .todas button{padding:4px 8px!important;border:0!important;border-radius:0!important;background:none!important;font:600 9.5px/1 var(--mono)!important;letter-spacing:.1em;text-transform:uppercase;color:#aaaaaa!important;transition:background .2s,color .2s}
+#hud .f-scroll h3 .todas button:hover{background:rgba(201,201,201,.2)!important;color:#ffffff!important}
 #hud .fl{font-size:13.5px;line-height:1.25;padding:5px 7px;margin:1px 0;border-radius:0;gap:9px}
-#hud .fl:hover{background:linear-gradient(90deg,rgba(56,189,248,.12),transparent)}
+#hud .fl:hover{background:linear-gradient(90deg,rgba(201,201,201,.12),transparent)}
 #hud .fl input[type="checkbox"]{width:13px;height:13px;border-radius:2px}
-#hud .fl .n{margin-left:auto;flex:none;min-width:26px;text-align:center;padding:2px 6px;font:600 10.5px var(--mono);color:#9fd8f5;background:rgba(56,189,248,.1)}
+#hud .fl .n{margin-left:auto;flex:none;min-width:26px;text-align:center;padding:2px 6px;font:600 10.5px var(--mono);color:#e4e4e4;background:rgba(201,201,201,.1)}
 #hud .fl .olho{flex:none}
-#hud #limpar{border-radius:0!important;font:600 11px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;padding:9px!important;background:rgba(251,113,133,.08)!important;border:1px solid rgba(251,113,133,.3)!important;color:#fda4af!important}
-#hud #limpar:hover{background:rgba(251,113,133,.18)!important;color:#fff!important}
+#hud #limpar{border-radius:0!important;font:600 11px var(--mono)!important;letter-spacing:.14em;text-transform:uppercase;padding:9px!important;background:rgba(255,68,68,.08)!important;border:1px solid rgba(255,68,68,.3)!important;color:#ffabab!important}
+#hud #limpar:hover{background:rgba(255,68,68,.18)!important;color:#ffffff!important}
 /* configurações */
 #hud #barra{gap:12px!important;padding:4px 0 4px!important}
 #hud #barra .grp{display:grid!important;gap:5px;padding:0!important;border:0!important}
-#hud #barra .grp>span{grid-column:1/-1;margin:0 0 1px!important;font:700 9.5px var(--orb);letter-spacing:.2em;color:#7f9bb0}
+#hud #barra .grp>span{grid-column:1/-1;margin:0 0 1px!important;font:700 9.5px var(--orb);letter-spacing:.2em;color:#aaaaaa}
 #hud #barra button{margin:0!important;border-radius:0!important;font:600 12px/1.1 var(--sans)!important;padding:8px 6px!important;justify-content:center;text-align:center;
-  background:rgba(56,189,248,.05)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,.16);color:#a9c7d8!important;transition:background .2s,box-shadow .2s,color .2s,transform .15s}
-#hud #barra button:hover{color:#fff!important;background:rgba(56,189,248,.14)!important;box-shadow:inset 0 0 0 1px rgba(56,189,248,.45),0 0 14px rgba(56,189,248,.18);transform:translateY(-1px)}
-#hud #barra button.on{color:#fff!important;background:linear-gradient(180deg,rgba(14,116,144,.75),rgba(8,60,90,.6))!important;box-shadow:inset 0 0 0 1px rgba(103,232,249,.65),0 0 16px rgba(34,211,238,.25)}
-#hud #barra .seg{grid-template-columns:repeat(var(--n,2),1fr);gap:0;padding:2px!important;background:rgba(2,8,16,.85);box-shadow:inset 0 0 0 1px rgba(56,189,248,.16)}
+  background:rgba(201,201,201,.05)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(201,201,201,.16);color:#d8d8d8!important;transition:background .2s,box-shadow .2s,color .2s,transform .15s}
+#hud #barra button:hover{color:#ffffff!important;background:rgba(201,201,201,.14)!important;box-shadow:inset 0 0 0 1px rgba(201,201,201,.45),0 0 14px rgba(201,201,201,.18);transform:translateY(-1px)}
+#hud #barra button.on{color:#ffffff!important;background:linear-gradient(180deg,rgba(88,88,88,.75),rgba(21,21,21,.6))!important;box-shadow:inset 0 0 0 1px rgba(214,214,214,.65),0 0 16px rgba(192,192,192,.25)}
+#hud #barra .seg{grid-template-columns:repeat(var(--n,2),1fr);gap:0;padding:2px!important;background:rgba(4,4,4,.85);box-shadow:inset 0 0 0 1px rgba(201,201,201,.16)}
 #hud #barra .seg>span{padding:0 0 6px 2px;background:#0000}
 #hud #barra .seg button{box-shadow:none;background:none!important}
 #hud #barra .grp.seg:has([data-prof]){--n:3}
 #hud #barra .exibir{grid-template-columns:1fr 1fr}
 #hud #barra .exibir button{justify-content:flex-start;text-align:left;padding-left:30px!important;position:relative}
-#hud #barra .exibir button::before{content:"";position:absolute;left:9px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:5px;background:rgba(127,155,176,.25);box-shadow:inset 0 0 0 1px rgba(127,155,176,.4);transition:all .25s}
-#hud #barra .exibir button.on::before{background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+#hud #barra .exibir button::before{content:"";position:absolute;left:9px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:5px;background:rgba(170,170,170,.25);box-shadow:inset 0 0 0 1px rgba(170,170,170,.4);transition:all .25s}
+#hud #barra .exibir button.on::before{background:#c0c0c0;box-shadow:0 0 8px #c0c0c0}
 #hud #barra .acoes{grid-template-columns:repeat(3,1fr)}
-#hud #barra .seg button.on{background:linear-gradient(180deg,rgba(14,116,144,.85),rgba(8,60,90,.7))!important;box-shadow:inset 0 0 0 1px rgba(103,232,249,.7),0 0 14px rgba(34,211,238,.3)!important;color:#fff!important}
+#hud #barra .seg button.on{background:linear-gradient(180deg,rgba(88,88,88,.85),rgba(21,21,21,.7))!important;box-shadow:inset 0 0 0 1px rgba(214,214,214,.7),0 0 14px rgba(192,192,192,.3)!important;color:#ffffff!important}
 #hud #barra .acoes button{white-space:nowrap;font-size:11.5px!important;padding:8px 3px!important}
 #hud .f-scroll h3 .todas button{padding:4px 6px!important;font-size:9px!important;letter-spacing:.06em}
 #hud .f-scroll h3{letter-spacing:.08em!important;min-width:0}
@@ -722,25 +722,25 @@ body.hud-min #stats,body.hud-min .eeg-wrap{display:none}
 #filtros,#bFiltrosAbrir{display:none!important}
 #hud .menu-lista button{width:100%}
 </style><style id="temaInverte">/* 19/12/2026: tema claro no Cérebro (chave sol/lua do IMPERIUM): inverte as cores, o 3D clareia junto */
-html.tema-inverte{background:#f4f7fb!important}html.tema-inverte body{filter:invert(1) hue-rotate(180deg)}
+html.tema-inverte{background:#ffffff!important}html.tema-inverte body{filter:invert(1) hue-rotate(180deg)}
 html.tema-inverte body :is(img,video,picture){filter:invert(1) hue-rotate(180deg)}
 /* 22/12/2026: card NÚMEROS mais sóbrio (pedido: "muito estridente, sobreposto e feio"): sem cantos neon nem brilho, legenda em linha própria */
 #hud #stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:10px 0 6px}
 #hud #stats .kpi{grid-column:span 2}#hud #stats .kpi:nth-child(4),#hud #stats .kpi:nth-child(5){grid-column:span 3}
-#hud #stats .kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;border:1px solid rgba(148,163,184,.16)!important;border-radius:8px!important;background:rgba(15,23,42,.45)!important;box-shadow:none!important;min-width:0}
+#hud #stats .kpi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:9px 10px;border:1px solid rgba(186,186,186,.16)!important;border-radius:8px!important;background:rgba(12,12,12,.45)!important;box-shadow:none!important;min-width:0}
 #hud #stats .kpi::before,#hud #stats .kpi::after{display:none!important}
-#hud #stats .kpi:hover{transform:none;border-color:rgba(148,163,184,.32)!important}
-#hud #stats .kpi b{font:600 17px/1 Montserrat,system-ui,sans-serif!important;color:#e2e8f0!important;text-shadow:none!important;letter-spacing:0!important}
-#hud #stats .kpi small{font:500 10.5px/1.2 Montserrat,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#8fa3b8!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#hud #stats .kpi.vivo b{color:#5eead4!important}
+#hud #stats .kpi:hover{transform:none;border-color:rgba(186,186,186,.32)!important}
+#hud #stats .kpi b{font:600 17px/1 Inter,system-ui,sans-serif!important;color:#ffffff!important;text-shadow:none!important;letter-spacing:0!important}
+#hud #stats .kpi small{font:500 10.5px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.01em!important;text-transform:none!important;color:#b7b7b7!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#hud #stats .kpi.vivo b{color:#8fd19e!important}
 #hud #stats .kpi.data{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:space-between;padding:7px 10px;background:none!important;border-style:dashed!important}
-#hud #stats .kpi.data b{font:500 11.5px var(--mono,monospace)!important;color:#94a3b8!important}
-html.tema-claro #hud #stats .kpi{background:rgba(255,255,255,.7)!important;border-color:rgba(15,23,42,.12)!important}
-html.tema-claro #hud #stats .kpi b{color:#0f172a!important}html.tema-claro #hud #stats .kpi small{color:#475569!important}
-html.tema-claro #hud #stats .kpi.vivo b{color:#0f766e!important}
+#hud #stats .kpi.data b{font:500 11.5px var(--mono,monospace)!important;color:#bababa!important}
+html.tema-claro #hud #stats .kpi{background:rgba(255,255,255,.7)!important;border-color:rgba(12,12,12,.12)!important}
+html.tema-claro #hud #stats .kpi b{color:#0c0c0c!important}html.tema-claro #hud #stats .kpi small{color:#636363!important}
+html.tema-claro #hud #stats .kpi.vivo b{color:#3e5b45!important}
 </style>
 <script>(function(){const t=()=>document.documentElement.classList.toggle('tema-inverte',localStorage.getItem('imperiumTema')==='claro');t();addEventListener('storage',e=>{if(e.key==='imperiumTema')t();});})();</script>
-</head>
+<link rel="stylesheet" href="tema-mono-fontes.css?v=1"><link rel="stylesheet" href="tema-mono-mapa.css?v=1"></head>
 <body>
 <div id="estado" role="status"><div class="spinner"></div><div>DESPERTANDO O CÉREBRO…</div></div>
 <div id="g" aria-label="Cérebro 3D: neurônios e sinapses"></div>
@@ -780,11 +780,11 @@ html.tema-claro #hud #stats .kpi.vivo b{color:#0f766e!important}
     <div class="hs-corpo">
   <div class="f-scroll">
     <h3>ÁREAS DA LICITAÇÃO <span class="todas"><button data-todas="regiao:1" title="Marcar todos">todas</button><button data-todas="regiao:0" title="Desmarcar todos">nenhuma</button></span></h3><div id="fReg"></div>
-    <h3>FASE DO PROCESSO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#38bdf8;background:#38bdf8"></span>Prospecção<span class="n">12</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#60a5fa;background:#60a5fa"></span>Análise do edital<span class="n">5</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#2dd4bf;background:#2dd4bf"></span>Proposta<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fbbf24;background:#fbbf24"></span>Disputa e lances<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#a78bfa;background:#a78bfa"></span>Habilitação<span class="n">3</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fb7185;background:#fb7185"></span>Recurso<span class="n">1</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#4ade80;background:#4ade80"></span>Contrato assinado<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#94a3b8;background:#94a3b8"></span>Execução e faturamento<span class="n">6</span></label></div>
+    <h3>FASE DO PROCESSO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#c9c9c9;background:#c9c9c9"></span>Prospecção<span class="n">12</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#d4d4d4;background:#d4d4d4"></span>Análise do edital<span class="n">5</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#8fd19e;background:#8fd19e"></span>Proposta<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#e8b15c;background:#e8b15c"></span>Disputa e lances<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#e0e0e0;background:#e0e0e0"></span>Habilitação<span class="n">3</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#ff4444;background:#ff4444"></span>Recurso<span class="n">1</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#8fd19e;background:#8fd19e"></span>Contrato assinado<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#bababa;background:#bababa"></span>Execução e faturamento<span class="n">6</span></label></div>
     <h3>MODALIDADE <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Pregão eletrônico<span class="n">14</span></label><label class="fl"><input type="checkbox" checked>Concorrência<span class="n">3</span></label><label class="fl"><input type="checkbox" checked>Dispensa<span class="n">5</span></label><label class="fl"><input type="checkbox" checked>Inexigibilidade<span class="n">1</span></label><label class="fl"><input type="checkbox" checked>Credenciamento<span class="n">2</span></label><label class="fl"><input type="checkbox" checked>Leilão<span class="n">0</span></label></div>
     <h3>ESFERA <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Municipal<span class="n">17</span></label><label class="fl"><input type="checkbox" checked>Estadual<span class="n">6</span></label><label class="fl"><input type="checkbox" checked>Federal<span class="n">4</span></label></div>
     <h3>PORTAL <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>PNCP<span class="n">27</span></label><label class="fl"><input type="checkbox" checked>Compras.gov.br<span class="n">9</span></label><label class="fl"><input type="checkbox" checked>BLL Compras<span class="n">4</span></label><label class="fl"><input type="checkbox" checked>Licitanet<span class="n">3</span></label><label class="fl"><input type="checkbox" checked>Portal de Compras Públicas<span class="n">5</span></label></div>
-    <h3>PRAZO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fb7185;background:#fb7185"></span>Vence em até 3 dias<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#fbbf24;background:#fbbf24"></span>Vence em até 7 dias<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#2dd4bf;background:#2dd4bf"></span>Mais de 7 dias<span class="n">21</span></label></div>
+    <h3>PRAZO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#ff4444;background:#ff4444"></span>Vence em até 3 dias<span class="n">2</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#e8b15c;background:#e8b15c"></span>Vence em até 7 dias<span class="n">4</span></label><label class="fl"><input type="checkbox" checked><span class="bolinha" style="color:#8fd19e;background:#8fd19e"></span>Mais de 7 dias<span class="n">21</span></label></div>
     <h3>VALOR ESTIMADO <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Até R$ 100 mil<span class="n">8</span></label><label class="fl"><input type="checkbox" checked>R$ 100 mil a R$ 1 mi<span class="n">13</span></label><label class="fl"><input type="checkbox" checked>Acima de R$ 1 mi<span class="n">6</span></label></div>
     <h3>BENEFÍCIO ME/EPP <span class="todas"><button type="button" class="lic-todas">todas</button><button type="button" class="lic-nenhuma">nenhuma</button></span></h3><div class="lic-f"><label class="fl"><input type="checkbox" checked>Exclusivo ME/EPP<span class="n">9</span></label><label class="fl"><input type="checkbox" checked>Cota reservada<span class="n">4</span></label><label class="fl"><input type="checkbox" checked>Ampla concorrência<span class="n">14</span></label></div>
     <div hidden>
@@ -804,7 +804,7 @@ html.tema-claro #hud #stats .kpi.vivo b{color:#0f766e!important}
   <nav id="barra" class="vidro" aria-label="Controles">
     <div class="grp seg"><span>LAYOUT</span><button data-layout="anatomico" title="Regiões nas posições do cérebro (G)">Anatômico</button><button data-layout="livre" title="Forças livres (G)">Livre</button></div>
     <div class="grp seg"><span>FOCO</span><button data-prof="1" title="1 nível (tecla 1)">1</button><button data-prof="2" title="2 níveis (tecla 2)">2</button><button data-prof="3" title="3 níveis (tecla 3)">3</button></div>
-    <div class="grp exibir"><span>EXIBIR</span><button id="bRot" title="Rótulos das sinapses (L)">Rótulos</button><button id="bNomes" title="Mostrar/ocultar os nomes dos neurônios (N)">Nomes</button><button id="bSug" title="Mostrar sinapses sugeridas">Sugestões</button><button id="bGirar" title="Rotação cinematográfica quando parado (R)">⟳ Girar</button></div>
+    <div class="grp exibir"><span>EXIBIR</span><button id="bRot" title="Rótulos das sinapses (L)">Rótulos</button><button id="bNomes" title="Mostrar/ocultar os nomes dos neurônios (N)">Nomes</button><button id="bSug" title="Mostrar sinapses sugeridas">Sugestões</button><button id="bFocos" title="Acende em vermelho só as áreas que você está usando">Focos</button><button id="bGirar" title="Rotação cinematográfica quando parado (R)">⟳ Girar</button></div>
     <div class="grp acoes"><span>AÇÕES</span><button id="bAjuste" title="Neurônios voltam à posição original (A)">Ajustar</button><button id="bInspirar" title="Sorteia uma ideia, regra ou skill e voa até ela (I)">🎲 Inspirar</button><button id="bExpandir" title="Abrir/recolher todos os subneurônios (E)">⊕ Expandir</button><button id="bVoltar" title="Voltar (Backspace)">← Voltar</button><button id="bGlobal" title="Visão global (Esc)">Global</button></div>
   </nav>
     </div>
@@ -880,7 +880,7 @@ function curto(t) {
 const TIPO_PT = { Domain: 'Região', Project: 'Projeto', Task: 'Tarefa', Tool: 'Ferramenta', Script: 'Script / fluxo', Device: 'Estrutura', Document: 'Documento', Knowledge: 'Conhecimento', Client: 'Cliente', Event: 'Evento', Goal: 'Objetivo', Transaction: 'Transação' };
 const SIMB = { Domain: '⬢', Project: '◆', Task: '■', Tool: '▮', Script: '▲', Device: '▬', Document: '▯', Knowledge: '●', Client: '⬟', Event: '△', Goal: '◎', Transaction: '⬣' };
 const REL_PT = { BELONGS_TO: 'pertence a', DEPENDS_ON: 'depende de', CREATED_BY: 'criado por', USES: 'usa', RELATED_TO: 'relacionado a', GENERATES: 'gera', DOCUMENTED_BY: 'documentado por', BLOCKED_BY: 'bloqueado por', REPLACES: 'substitui', CONTAINS: 'contém', DERIVED_FROM: 'derivado de' };
-const REL_COR = { ESC: '#fbbf24', BELONGS_TO: '#38bdf8', DEPENDS_ON: '#fb923c', CREATED_BY: '#34d399', USES: '#22d3ee', RELATED_TO: '#818cf8', GENERATES: '#facc15', DOCUMENTED_BY: '#cbd5e1', BLOCKED_BY: '#fb7185', REPLACES: '#c084fc', CONTAINS: '#4ade80', DERIVED_FROM: '#7dd3fc' };
+const REL_COR = { ESC: '#e8b15c', BELONGS_TO: '#c9c9c9', DEPENDS_ON: '#e8b15c', CREATED_BY: '#8fd19e', USES: '#c0c0c0', RELATED_TO: '#dddddd', GENERATES: '#e8b15c', DOCUMENTED_BY: '#f0f0f0', BLOCKED_BY: '#ff4444', REPLACES: '#dfdfdf', CONTAINS: '#8fd19e', DERIVED_FROM: '#dddddd' };
 const ORIG_PT = { 'memória': 'Memórias (notas)', sistema: 'Sistema (dados reais)', arquitetura: 'Arquitetura', hebb: 'Hebb (sugestão)', n8n: 'n8n', confirmada: 'Confirmada por você', derivado: 'Derivado', sub: 'Subneurônio' };
 const MAL = /parad|inativ|reprov|fail|erro|blocked|bloq/i, BEM = /ativ|active|running|na_agenda|agendado|publicado|done|conclu/i;
 
@@ -899,7 +899,7 @@ const CAPACIDADES = [
 function dadosDemo() {
   // 09/12/2026: cérebro limpo = só os 13 neurônios originais das regiões + os feixes entre elas.
   const agora = new Date().toISOString();
-  const regioes = [{"id": "prefrontal", "nome": "Córtex pré-frontal", "dominio": "Estratégia", "cor": "#ffffff", "pos": [70, 30, 0], "funcao": "Função executiva: planejar, decidir, priorizar e segurar o foco.", "ciencia": "Fica na parte da frente do lobo frontal, logo atrás da testa. Comanda as funções executivas: memória de trabalho (segurar informação na cabeça), planejamento, controle de impulsos e flexibilidade para mudar de estratégia. É a última área a amadurecer (por volta dos 25 anos). O caso clássico é Phineas Gage (1848): uma barra de ferro atravessou essa região, ele sobreviveu, mas a personalidade e o julgamento mudaram.", "papel": "Decide em quais licitações entrar e até onde ir no lance."}, {"id": "recompensa", "nome": "Sistema de recompensa (dopamina)", "dominio": "Licitações ganhas", "cor": "#ffd700", "pos": [25, -5, 22], "funcao": "Núcleo accumbens + dopamina: motivação e aprender o que dá resultado (erro de predição de recompensa).", "ciencia": "Via mesolímbica: neurônios de dopamina da área tegmental ventral (ATV) projetam para o núcleo accumbens. Wolfram Schultz mostrou nos anos 1990 que a dopamina sinaliza o erro de predição de recompensa: dispara quando o resultado é melhor que o esperado e cai quando é pior. É assim que o cérebro aprende o que vale repetir. Kent Berridge mostrou que ela tem mais a ver com 'querer' (motivação) do que com 'gostar' (prazer).", "papel": "O que venceu, por quanto e por que vale repetir."}, {"id": "orbitofrontal", "nome": "Córtex orbitofrontal", "dominio": "Financeiro", "cor": "#3dffb0", "pos": [72, -28, 0], "funcao": "Calcula valor, custo e risco antes de cada escolha.", "ciencia": "Parte de baixo do córtex pré-frontal, logo acima das órbitas dos olhos (daí o nome). Recebe sinais de todos os sentidos (paladar, olfato, visão) e das áreas emocionais, como a amígdala, e atribui um valor subjetivo a cada opção. Também atualiza esse valor quando as consequências mudam. Pacientes com lesão aqui mantêm a inteligência, mas fazem escolhas arriscadas e impulsivas: é o que mostra a Iowa Gambling Task, de Bechara e Damasio.", "papel": "Custo, BDI, margem e o preço mínimo de cada lance."}, {"id": "premotor", "nome": "Córtex pré-motor", "dominio": "Propostas", "cor": "#00c2ff", "pos": [30, 58, 0], "funcao": "Transforma planos em sequências de ação.", "ciencia": "Faixa do lobo frontal logo à frente do córtex motor primário (área 6 de Brodmann). Prepara e organiza os movimentos antes que eles aconteçam, principalmente os guiados por estímulos externos. Junto com a área motora suplementar, encadeia ações em sequência. Foi numa área equivalente do macaco (F5) que Rizzolatti descobriu os neurônios-espelho, que disparam tanto ao fazer uma ação quanto ao ver alguém fazê-la.", "papel": "Monta proposta, planilha de preços e envio dentro do prazo."}, {"id": "social", "nome": "Cérebro social (junção temporoparietal)", "dominio": "Órgãos e pregoeiros", "cor": "#7cff4f", "pos": [-15, -12, 62], "funcao": "Entende pessoas, intenções e relacionamentos.", "ciencia": "Junção temporoparietal (JTP): o ponto em que o lobo temporal encontra o parietal. É essencial para a teoria da mente, ou seja, atribuir crenças e intenções a outras pessoas (pesquisas de Rebecca Saxe). Também ajuda a separar o 'eu' do 'outro'. Em 2002, Olaf Blanke provocou experiências de 'sair do corpo' ao estimular a JTP direita de uma paciente.", "papel": "Relação com os órgãos: esclarecimentos, impugnações e recursos."}, {"id": "linguagem", "nome": "Áreas de Broca e Wernicke", "dominio": "Editais", "cor": "#ff4f7b", "pos": [18, 8, 64], "funcao": "Produz e compreende linguagem.", "ciencia": "A área de Broca fica no giro frontal inferior, quase sempre no hemisfério esquerdo, e cuida da produção da fala e da gramática; quem tem lesão ali fala pouco, devagar e em estilo telegráfico. A área de Wernicke fica no giro temporal superior, na parte de trás, e cuida da compreensão; quem tem lesão ali fala fluente, mas sem sentido. As duas são ligadas pelo fascículo arqueado. Foram descritas por Paul Broca (1861) e Carl Wernicke (1874). Hoje se sabe que a linguagem usa uma rede bem mais ampla.", "papel": "Lê o edital, separa exigências, riscos e pegadinhas."}, {"id": "hipocampo", "nome": "Hipocampo", "dominio": "Histórico de preços", "cor": "#ff5cf0", "pos": [-12, -22, -30], "funcao": "Forma e consolida memórias; liga contextos e episódios.", "ciencia": "Estrutura curva no lobo temporal medial; o nome vem do grego 'cavalo-marinho', pela forma. Transforma experiências em memórias declarativas de longo prazo (fatos e episódios), e boa parte dessa consolidação acontece durante o sono. Também mapeia o espaço com as 'células de lugar' (John O'Keefe, Nobel de 2014). O paciente H.M. teve os dois hipocampos removidos em 1953: nunca mais formou memórias novas de fatos, mas continuou aprendendo habilidades motoras.", "papel": "Atas, preços praticados e quem são os concorrentes."}, {"id": "talamo", "nome": "Tálamo", "dominio": "Central (Arquiteto)", "cor": "#4fd8ff", "pos": [0, 0, 0], "funcao": "Estação de retransmissão: quase todo sinal passa por ele antes de chegar ao córtex.", "ciencia": "Duas massas ovais no centro do cérebro, no diencéfalo. Funciona como estação de retransmissão e filtro: quase toda informação sensorial (todos os sentidos, menos o olfato) e boa parte da motora passa por ele antes de chegar ao córtex. O circuito tálamo-cortical também regula o nível de alerta, o sono e a consciência.", "papel": "Recebe tudo e distribui para as abas."}, {"id": "modopadrao", "nome": "Rede de modo padrão (cingulado posterior)", "dominio": "Novos mercados", "cor": "#e8d9b0", "pos": [-40, 42, 0], "funcao": "Reflexão sobre si mesmo: quem eu sou, o que vivi, para onde vou, o que os outros pensam.", "ciencia": "Conjunto de áreas que fica MAIS ativo quando a pessoa não está fazendo uma tarefa: córtex pré-frontal medial, córtex cingulado posterior, pré-cúneo e giro angular. Marcus Raichle a descreveu em 2001 ao notar que essas áreas 'desligavam' sempre que o voluntário começava uma tarefa. Ela trabalha no pensamento sobre si, na memória autobiográfica, em imaginar o futuro e em se colocar no lugar do outro, ou seja, é a rede da reflexão e da conversa interna. Conversar com alguém ajuda a organizar o que ela produz solta.", "papel": "Segmentos, regiões e órgãos para mirar em seguida."}, {"id": "hipotalamo", "nome": "Hipotálamo e ínsula", "dominio": "Prazos e certidões", "cor": "#ff8a3d", "pos": [28, -48, 0], "funcao": "Homeostase: sono, energia, fome e equilíbrio interno.", "ciencia": "O hipotálamo tem o tamanho de uma amêndoa e fica abaixo do tálamo. Mantém a homeostase: temperatura, fome, sede e sono (o núcleo supraquiasmático é o relógio circadiano). Também comanda a hipófise, e com ela os hormônios, e o sistema nervoso autônomo. A ínsula é um córtex escondido dentro do sulco lateral e cuida da interocepção, a percepção do estado interno do corpo (batimentos, fome, dor), além do nojo e da consciência das emoções.", "papel": "Vigência de certidões e prazos que não podem vencer."}, {"id": "cerebelo", "nome": "Cerebelo e gânglios da base", "dominio": "Automações", "cor": "#b07cff", "pos": [-82, -52, 0], "funcao": "Memória procedural: o que se repete vira automático, sem gastar atenção.", "ciencia": "O cerebelo fica atrás do tronco encefálico e concentra cerca de 69 dos 86 bilhões de neurônios do encéfalo. Coordena e ajusta os movimentos com precisão, mantém o equilíbrio e aprende corrigindo erros. Os gânglios da base (estriado, globo pálido, substância negra) selecionam qual ação executar e transformam repetição em hábito. No Parkinson, a perda de dopamina na substância negra prejudica justamente esse circuito.", "papel": "Busca diária de editais e alertas, sem ninguém pedir."}, {"id": "tronco", "nome": "Tronco encefálico", "dominio": "Habilitação", "cor": "#8fb3c9", "pos": [-36, -88, 0], "funcao": "Sinais vitais: mantém o corpo vivo sem precisar da consciência.", "ciencia": "Formado por mesencéfalo, ponte e bulbo, liga o cérebro à medula espinhal. Controla automaticamente a respiração, os batimentos cardíacos, a pressão arterial e a deglutição. A formação reticular, dentro dele, mantém a vigília. Dele saem 10 dos 12 pares de nervos cranianos. Uma lesão grave aqui costuma ser fatal, mesmo com o córtex intacto.", "papel": "Documentos da empresa sempre prontos e em dia."}, {"id": "medula", "nome": "Medula e nervos (n8n)", "dominio": "Portais (PNCP e outros)", "cor": "#00ffd5", "pos": [-36, -150, 0], "funcao": "Arcos reflexos + nervos aferentes (entrada) e eferentes (ação) que ligam o cérebro ao mundo.", "ciencia": "A medula espinhal conduz os sinais entre o cérebro e o corpo. Os reflexos, como o patelar ou tirar a mão do fogo, são processados na própria medula pelo arco reflexo, antes mesmo de o cérebro saber. Os nervos aferentes (sensoriais) levam informação do corpo para dentro; os eferentes (motores) levam os comandos para os músculos e glândulas.", "papel": "Conexões: PNCP, Compras.gov, BLL, Licitanet e Portal de Compras Públicas."}];
+  const regioes = [{"id": "prefrontal", "nome": "Córtex pré-frontal", "dominio": "Estratégia", "cor": "#ffffff", "pos": [70, 30, 0], "funcao": "Função executiva: planejar, decidir, priorizar e segurar o foco.", "ciencia": "Fica na parte da frente do lobo frontal, logo atrás da testa. Comanda as funções executivas: memória de trabalho (segurar informação na cabeça), planejamento, controle de impulsos e flexibilidade para mudar de estratégia. É a última área a amadurecer (por volta dos 25 anos). O caso clássico é Phineas Gage (1848): uma barra de ferro atravessou essa região, ele sobreviveu, mas a personalidade e o julgamento mudaram.", "papel": "Decide em quais licitações entrar e até onde ir no lance."}, {"id": "recompensa", "nome": "Sistema de recompensa (dopamina)", "dominio": "Licitações ganhas", "cor": "#d7d27a", "pos": [25, -5, 22], "funcao": "Núcleo accumbens + dopamina: motivação e aprender o que dá resultado (erro de predição de recompensa).", "ciencia": "Via mesolímbica: neurônios de dopamina da área tegmental ventral (ATV) projetam para o núcleo accumbens. Wolfram Schultz mostrou nos anos 1990 que a dopamina sinaliza o erro de predição de recompensa: dispara quando o resultado é melhor que o esperado e cai quando é pior. É assim que o cérebro aprende o que vale repetir. Kent Berridge mostrou que ela tem mais a ver com 'querer' (motivação) do que com 'gostar' (prazer).", "papel": "O que venceu, por quanto e por que vale repetir."}, {"id": "orbitofrontal", "nome": "Córtex orbitofrontal", "dominio": "Financeiro", "cor": "#8fd19e", "pos": [72, -28, 0], "funcao": "Calcula valor, custo e risco antes de cada escolha.", "ciencia": "Parte de baixo do córtex pré-frontal, logo acima das órbitas dos olhos (daí o nome). Recebe sinais de todos os sentidos (paladar, olfato, visão) e das áreas emocionais, como a amígdala, e atribui um valor subjetivo a cada opção. Também atualiza esse valor quando as consequências mudam. Pacientes com lesão aqui mantêm a inteligência, mas fazem escolhas arriscadas e impulsivas: é o que mostra a Iowa Gambling Task, de Bechara e Damasio.", "papel": "Custo, BDI, margem e o preço mínimo de cada lance."}, {"id": "premotor", "nome": "Córtex pré-motor", "dominio": "Propostas", "cor": "#7fb3d5", "pos": [30, 58, 0], "funcao": "Transforma planos em sequências de ação.", "ciencia": "Faixa do lobo frontal logo à frente do córtex motor primário (área 6 de Brodmann). Prepara e organiza os movimentos antes que eles aconteçam, principalmente os guiados por estímulos externos. Junto com a área motora suplementar, encadeia ações em sequência. Foi numa área equivalente do macaco (F5) que Rizzolatti descobriu os neurônios-espelho, que disparam tanto ao fazer uma ação quanto ao ver alguém fazê-la.", "papel": "Monta proposta, planilha de preços e envio dentro do prazo."}, {"id": "social", "nome": "Cérebro social (junção temporoparietal)", "dominio": "Órgãos e pregoeiros", "cor": "#b49ce0", "pos": [-15, -12, 62], "funcao": "Entende pessoas, intenções e relacionamentos.", "ciencia": "Junção temporoparietal (JTP): o ponto em que o lobo temporal encontra o parietal. É essencial para a teoria da mente, ou seja, atribuir crenças e intenções a outras pessoas (pesquisas de Rebecca Saxe). Também ajuda a separar o 'eu' do 'outro'. Em 2002, Olaf Blanke provocou experiências de 'sair do corpo' ao estimular a JTP direita de uma paciente.", "papel": "Relação com os órgãos: esclarecimentos, impugnações e recursos."}, {"id": "linguagem", "nome": "Áreas de Broca e Wernicke", "dominio": "Editais", "cor": "#e8b15c", "pos": [18, 8, 64], "funcao": "Produz e compreende linguagem.", "ciencia": "A área de Broca fica no giro frontal inferior, quase sempre no hemisfério esquerdo, e cuida da produção da fala e da gramática; quem tem lesão ali fala pouco, devagar e em estilo telegráfico. A área de Wernicke fica no giro temporal superior, na parte de trás, e cuida da compreensão; quem tem lesão ali fala fluente, mas sem sentido. As duas são ligadas pelo fascículo arqueado. Foram descritas por Paul Broca (1861) e Carl Wernicke (1874). Hoje se sabe que a linguagem usa uma rede bem mais ampla.", "papel": "Lê o edital, separa exigências, riscos e pegadinhas."}, {"id": "hipocampo", "nome": "Hipocampo", "dominio": "Histórico de preços", "cor": "#d59bb5", "pos": [-12, -22, -30], "funcao": "Forma e consolida memórias; liga contextos e episódios.", "ciencia": "Estrutura curva no lobo temporal medial; o nome vem do grego 'cavalo-marinho', pela forma. Transforma experiências em memórias declarativas de longo prazo (fatos e episódios), e boa parte dessa consolidação acontece durante o sono. Também mapeia o espaço com as 'células de lugar' (John O'Keefe, Nobel de 2014). O paciente H.M. teve os dois hipocampos removidos em 1953: nunca mais formou memórias novas de fatos, mas continuou aprendendo habilidades motoras.", "papel": "Atas, preços praticados e quem são os concorrentes."}, {"id": "talamo", "nome": "Tálamo", "dominio": "Central (Arquiteto)", "cor": "#d8d8d8", "pos": [0, 0, 0], "funcao": "Estação de retransmissão: quase todo sinal passa por ele antes de chegar ao córtex.", "ciencia": "Duas massas ovais no centro do cérebro, no diencéfalo. Funciona como estação de retransmissão e filtro: quase toda informação sensorial (todos os sentidos, menos o olfato) e boa parte da motora passa por ele antes de chegar ao córtex. O circuito tálamo-cortical também regula o nível de alerta, o sono e a consciência.", "papel": "Recebe tudo e distribui para as abas."}, {"id": "modopadrao", "nome": "Rede de modo padrão (cingulado posterior)", "dominio": "Novos mercados", "cor": "#b8b09a", "pos": [-40, 42, 0], "funcao": "Reflexão sobre si mesmo: quem eu sou, o que vivi, para onde vou, o que os outros pensam.", "ciencia": "Conjunto de áreas que fica MAIS ativo quando a pessoa não está fazendo uma tarefa: córtex pré-frontal medial, córtex cingulado posterior, pré-cúneo e giro angular. Marcus Raichle a descreveu em 2001 ao notar que essas áreas 'desligavam' sempre que o voluntário começava uma tarefa. Ela trabalha no pensamento sobre si, na memória autobiográfica, em imaginar o futuro e em se colocar no lugar do outro, ou seja, é a rede da reflexão e da conversa interna. Conversar com alguém ajuda a organizar o que ela produz solta.", "papel": "Segmentos, regiões e órgãos para mirar em seguida."}, {"id": "hipotalamo", "nome": "Hipotálamo e ínsula", "dominio": "Prazos e certidões", "cor": "#c4a078", "pos": [28, -48, 0], "funcao": "Homeostase: sono, energia, fome e equilíbrio interno.", "ciencia": "O hipotálamo tem o tamanho de uma amêndoa e fica abaixo do tálamo. Mantém a homeostase: temperatura, fome, sede e sono (o núcleo supraquiasmático é o relógio circadiano). Também comanda a hipófise, e com ela os hormônios, e o sistema nervoso autônomo. A ínsula é um córtex escondido dentro do sulco lateral e cuida da interocepção, a percepção do estado interno do corpo (batimentos, fome, dor), além do nojo e da consciência das emoções.", "papel": "Vigência de certidões e prazos que não podem vencer."}, {"id": "cerebelo", "nome": "Cerebelo e gânglios da base", "dominio": "Automações", "cor": "#9fb0c9", "pos": [-82, -52, 0], "funcao": "Memória procedural: o que se repete vira automático, sem gastar atenção.", "ciencia": "O cerebelo fica atrás do tronco encefálico e concentra cerca de 69 dos 86 bilhões de neurônios do encéfalo. Coordena e ajusta os movimentos com precisão, mantém o equilíbrio e aprende corrigindo erros. Os gânglios da base (estriado, globo pálido, substância negra) selecionam qual ação executar e transformam repetição em hábito. No Parkinson, a perda de dopamina na substância negra prejudica justamente esse circuito.", "papel": "Busca diária de editais e alertas, sem ninguém pedir."}, {"id": "tronco", "nome": "Tronco encefálico", "dominio": "Habilitação", "cor": "#5fc9c2", "pos": [-36, -88, 0], "funcao": "Sinais vitais: mantém o corpo vivo sem precisar da consciência.", "ciencia": "Formado por mesencéfalo, ponte e bulbo, liga o cérebro à medula espinhal. Controla automaticamente a respiração, os batimentos cardíacos, a pressão arterial e a deglutição. A formação reticular, dentro dele, mantém a vigília. Dele saem 10 dos 12 pares de nervos cranianos. Uma lesão grave aqui costuma ser fatal, mesmo com o córtex intacto.", "papel": "Documentos da empresa sempre prontos e em dia."}, {"id": "medula", "nome": "Medula e nervos (n8n)", "dominio": "Portais (PNCP e outros)", "cor": "#8ac6de", "pos": [-36, -150, 0], "funcao": "Arcos reflexos + nervos aferentes (entrada) e eferentes (ação) que ligam o cérebro ao mundo.", "ciencia": "A medula espinhal conduz os sinais entre o cérebro e o corpo. Os reflexos, como o patelar ou tirar a mão do fogo, são processados na própria medula pelo arco reflexo, antes mesmo de o cérebro saber. Os nervos aferentes (sensoriais) levam informação do corpo para dentro; os eferentes (motores) levam os comandos para os músculos e glândulas.", "papel": "Conexões: PNCP, Compras.gov, BLL, Licitanet e Portal de Compras Públicas."}];
   const entities = regioes.map(r => ({
     id: 'regiao:' + r.id, title: r.nome, type: 'Domain', domain: r.dominio, regiao: r.id,
     status: 'ativo', source: 'arquitetura', created_at: agora, updated_at: agora,
@@ -1016,92 +1016,130 @@ const GEO = {
   Document: new THREE.BoxGeometry(1.2, 1.6, .25), Knowledge: new THREE.SphereGeometry(1, 18, 12), Client: new THREE.DodecahedronGeometry(1),
   Event: new THREE.TetrahedronGeometry(1.15), Goal: new THREE.TorusGeometry(.85, .3, 10, 24), Transaction: new THREE.CylinderGeometry(1, 1, .35, 6),
 };
-const GLOW = (() => {
-  const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d');
-  const gr = x.createRadialGradient(64, 64, 0, 64, 64, 64);
-  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.24, 'rgba(255,255,255,.58)'); gr.addColorStop(.58, 'rgba(255,255,255,.12)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
-  x.fillStyle = gr; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c);
-})();
-const haloBase = n => n.hub || n.id === 'centro' ? .34 : .12;
-const corReg = n => /^maestria-conquistas/.test(n.id) ? '#fbbf24' : (REG[n.regiao] || {}).cor || '#38bdf8';
+// nós, molduras e rótulos no visual inspirado em KARBYVISUALS: quadrado branco com contorno preto, cantos de câmera, placa preta
+const fontesMono = Promise.all(['500 40px "Imp Mono"', '400 40px "Imp Mono"'].map(f => document.fonts.load(f, 'Aç')));
+const telinha = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const QUAD = telinha(64, 64, x => { x.fillStyle = '#000'; x.fillRect(4, 4, 56, 56); x.fillStyle = '#fff'; x.fillRect(14, 14, 36, 36); });
+const CANTOS = telinha(128, 128, x => { x.strokeStyle = '#fff'; x.lineWidth = 6; const a = 6, b = 122, k = 28;
+  for (const [X, Y, sx, sy] of [[a, a, 1, 1], [b, a, -1, 1], [b, b, -1, -1], [a, b, 1, -1]]) { x.beginPath(); x.moveTo(X + sx * k, Y); x.lineTo(X, Y); x.lineTo(X, Y + sy * k); x.stroke(); } });
+let ORDEM_K = 0;
+const PX = h => h * 2 * Math.tan(G.camera().fov * Math.PI / 360) / innerHeight;
+function placa(n) {
+  const membros = n.hub ? [...nodes.values()].filter(m => !m.hub && !m.metadata?.sub && m.regiao === n.regiao).length : 0;
+  const mais = (membros || 0) + (SUBN[n.id] ? SUBN[n.id].length : 0);
+  let nome = CRIATIVO[n.id] ? 'Criativo ' + CRIATIVO[n.id] : n.hub ? String(n.title).replace(/\s*\([^)]*\)/g, '') : curto(n.title); if (nome.length > 28) nome = nome.slice(0, 27) + '…';
+  const a = (n.hub ? 'ÁREA ' : 'OBJETO ') + String(++ORDEM_K).padStart(3, '0'), b = nome + (mais ? '  +' + mais : ''), q = 3, h = 36;
+  const med = document.createElement('canvas').getContext('2d'); med.font = '500 11.5px "Imp Mono"'; const w = Math.ceil(Math.max(med.measureText(a).width, med.measureText(b).width)) + 14;
+  const tx = telinha(w * q, h * q, x => { x.scale(q, q); x.fillStyle = 'rgba(0,0,0,.82)'; x.fillRect(0, 0, w, h); x.textBaseline = 'top'; x.font = '500 11.5px "Imp Mono"'; x.fillStyle = '#a0a0a0'; x.fillText(a, 7, 5); x.fillStyle = corReg(n); x.fillText(b, 7, 19); });
+  tx.minFilter = THREE.LinearFilter; tx.generateMipmaps = false;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx, transparent: true, depthTest: false, depthWrite: false, sizeAttenuation: false, fog: false }));
+  s.scale.set(PX(w), PX(h), 1); s.center.set(-20 / w, .5); s.renderOrder = 12; s.__w = w; s.__h = h; return s;
+}
+function objetoMono(n) {
+  const g = new THREE.Group(); g.renderOrder = 20; const t = tamanho(n) * (n.hub || n.id === 'centro' ? 1.9 : 2.1), sp = (map, color, o, ordem) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map, color, transparent: true, opacity: o, depthTest: false, depthWrite: false, fog: false })); s.renderOrder = ordem; return s; };
+  const m = sp(QUAD, n.id === 'centro' ? '#ff4444' : '#ffffff', .95, 8); m.scale.setScalar(t); g.add(m);
+  const halo = sp(CANTOS, '#ff4444', 0, 9); halo.scale.setScalar(t * (n.hub ? 4.5 : 3.4)); g.add(halo);          // ativação = moldura vermelha
+  if (n.hub || n.id === 'centro') { const f = sp(CANTOS, n.id === 'centro' ? '#ff4444' : corReg(n), .9, 7); f.scale.setScalar(t * 2.3); g.add(f); n.__moldura = f; }
+  const lab = placa(n); lab.visible = !PREF.semNomes; g.add(lab);
+  n.__m = m; n.__halo = halo; n.__lab = lab; n.__t = t; return g;
+}
+// rótulos nunca se sobrepõem: áreas primeiro, depois os mais ligados
+setInterval(() => {
+  if (!G || document.hidden) return; const cam = G.camera(), v = new THREE.Vector3(), caixas = [], W = innerWidth, H = innerHeight;
+  const ns = [...nodes.values()].filter(n => n.__lab && n.__lab.visible && n.x != null).sort((a, b) => (b.id === sel) - (a.id === sel) || (b.hub ? 1 : 0) - (a.hub ? 1 : 0) || (b.grau || 0) - (a.grau || 0));
+  const areas = document.querySelector('#areas-k'), dir = areas && areas.offsetParent !== null ? areas.getBoundingClientRect().left - 10 : W, foco = ativ || caminho, menu = document.getElementById('hud').getBoundingClientRect();
+  for (const n of ns) {
+    v.set(n.x, n.y, n.z).project(cam); const x = (v.x + 1) * W / 2, y = (1 - v.y) * H / 2, l = n.__lab, w = l.__w, h = l.__h, dist = cam.position.distanceTo(n);
+    const px = n.__t / (dist * 2 * Math.tan(cam.fov * Math.PI / 360)) * H, folga = Math.max(12, px * (n.hub ? 1.2 : .6) + 7);
+    let achou = null;
+    for (const [cx, cy] of [[-folga / w, .5], [1 + folga / w, .5], [.5, -folga / h], [.5, 1 + folga / h], [-folga / w, -.6], [-folga / w, 1.6], [1 + folga / w, -.6], [1 + folga / w, 1.6], [-folga / w, -1.7], [-folga / w, 2.7], [1 + folga / w, -1.7], [1 + folga / w, 2.7]]) {
+      const c = [x - cx * w - 3, y - (1 - cy) * h - 3, x + (1 - cx) * w + 3, y + cy * h + 3];
+      if (c[0] < 6 || (c[0] < menu.right + 8 && c[1] < menu.bottom) || c[1] < 66 || c[2] > dir || caixas.some(o => c[0] < o[2] && c[2] > o[0] && c[1] < o[3] && c[3] > o[1])) continue; achou = [cx, cy, c]; break;
+    }
+    if (achou) { l.center.set(achou[0], achou[1]); l.scale.set(PX(w), PX(h), 1); caixas.push(achou[2]); caixas.push([x - 9, y - 9, x + 9, y + 9]); }
+    l.material.opacity = achou ? 1 : 0;
+  }
+  for (const n of nodes.values()) if (n.__moldura) n.__moldura.material.opacity = foco && n.__m.material.opacity < .5 ? .1 : .9;
+}, 90);
+// painel ÁREAS à direita, REC com relógio e chaves embaixo, como no original
+function painelMono() {
+  const corpo = document.body, el = (tag, id, html) => { const e = document.createElement(tag); e.id = id; e.innerHTML = html; corpo.appendChild(e); return e; };
+  const conta = r => [...nodes.values()].filter(n => !n.hub && n.regiao === r).length;
+  for (const c of ['tl', 'tr', 'bl', 'br']) el('i', 'canto-' + c, '').className = 'canto-k ' + c;
+  const ar = el('aside', 'areas-k', '<h6>ÁREAS DO CÉREBRO</h6>' + DB.regioes.map(r => `<button type="button" data-r="${r.id}"><i style="background:${r.cor}"></i><span>${esc(r.dominio)}</span><b>${conta(r.id)}</b></button>`).join(''));
+  ar.onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = 'regiao:' + b.dataset.r; sel === id ? global() : selecionar(id); };
+  const rec = el('div', 'rec-k', '<em>●</em> REC <time>00:00:00:00</time>'), t0 = performance.now(), d2 = v => String(v).padStart(2, '0');
+  const ch = el('div', 'chaves-k', [['bGirar', 'MOVIMENTO'], ['bNomes', 'NOMES'], ['bExpandir', 'EXPANDIR']].map(([i, n]) => `<button type="button" data-b="${i}">${n}</button>`).join(''));
+  ch.onclick = e => { const b = e.target.closest('button'); if (b) document.getElementById(b.dataset.b).click(); };
+  setInterval(() => {
+    const s = Math.floor((performance.now() - t0) / 40); rec.lastElementChild.textContent = [Math.floor(s / 90000), Math.floor(s / 1500) % 60, Math.floor(s / 25) % 60, s % 25].map(d2).join(':');
+    ar.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', sel === 'regiao:' + b.dataset.r));
+    corpo.classList.toggle('com-painel', document.getElementById('painel').classList.contains('on'));
+    ch.children[0].setAttribute('aria-pressed', PREF.girar !== false); ch.children[1].setAttribute('aria-pressed', !PREF.semNomes); ch.children[2].setAttribute('aria-pressed', EXPANDIDO);
+  }, 80);
+}
+
+const haloBase = n => 0;
+const corReg = n => /^maestria-conquistas/.test(n.id) ? '#e8b15c' : (REG[n.regiao] || {}).cor || '#c9c9c9';
 function tamanho(n) {
   if (n.id === 'centro') return 7.5;
   if (n.hub) return 6;
   if (n.metadata?.sub) return 1.3;
   return 2 + Math.min(4.5, Math.sqrt(n.grau || 0) * .9 + Math.log2(1 + (n.metadata?.ativacao || 0)) * .7);
 }
-function objetoNo(n) {
-  const g = new THREE.Group(), cor = new THREE.Color(corReg(n));
-  const mat = new THREE.MeshPhongMaterial({
-    color: cor, emissive: cor, emissiveIntensity: .38, transparent: true, opacity: .95, shininess: 90,
-    wireframe: MAL.test(n.status || '')
-  });
-  const m = new THREE.Mesh(GEO[n.type] || GEO.Knowledge, mat); const t = tamanho(n); m.scale.setScalar(t); g.add(m);
-  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW, color: cor, transparent: true, opacity: haloBase(n), depthWrite: false, blending: THREE.AdditiveBlending }));
-  halo.scale.setScalar(t * (n.hub ? 4.5 : 3.4)); g.add(halo);
-  const borda = new THREE.Mesh(GEO[n.type] || GEO.Knowledge, new THREE.MeshBasicMaterial({ color: cor.clone().lerp(new THREE.Color('#ffffff'), .55), wireframe: true, transparent: true, opacity: .16, depthWrite: false }));
-  borda.scale.setScalar(t * 1.07); g.add(borda);
-
-  const membros = n.hub ? [...nodes.values()].filter(m => !m.hub && !m.metadata?.sub && m.regiao === n.regiao).length : 0;
-  const lab = new SpriteText((n.hub ? curto(n.title).toUpperCase() + (membros ? '  ⊕ ' + membros : '') : CRIATIVO[n.id] ? 'Criativo ' + CRIATIVO[n.id] : curto(n.title)) + (SUBN[n.id] ? '  ⊕ ' + SUBN[n.id].length : ''));
-  const h = (n.hub ? 4.6 : n.id === 'centro' ? 5.2 : 2.6) * 1.4; // +40% (06/12/2026)
-  lab.textHeight = h; lab.color = n.hub ? '#ffffff' : '#dcf2fc';
-  lab.fontFace = n.hub ? 'Orbitron, sans-serif' : 'Inter, sans-serif'; lab.fontWeight = n.hub ? '700' : '500';
-  lab.strokeWidth = .4; lab.strokeColor = '#02060d';
-  lab.backgroundColor = 'rgba(4,12,24,.78)'; lab.padding = [h * .4, h * .2]; lab.borderRadius = h * .45;
-  lab.borderWidth = .22; lab.borderColor = corReg(n) + '66';
-  const folga = t * 1.35 + 1.6, alt = h + h * .4;
-  lab.center.set(.5, -folga / alt);
-  lab.material.depthWrite = false; lab.renderOrder = 10; lab.visible = !PREF.semNomes; g.add(lab);
-  n.__m = m; n.__halo = halo; n.__lab = lab; n.__t = t;
-  return g;
-}
-
+const objetoNo = objetoMono;
 // ── casca holográfica: nuvem de pontos com a forma anatômica do cérebro ──
+// 23/12/2026: cérebro de pontos do IMPERIUM (código próprio). Já nasce nas posições das regiões: x = frente, y = cima, z = lado.
+// Giros = labirinto de uma superfície giroide deformada; hemisférios e lobos temporais = elipsoides unidos.
 const casca = new THREE.Group();
 (() => {
-  // ruído determinístico (sem dependência) para as dobras do córtex
-  const dobra = (x, y, z) => Math.sin(x * .11 + Math.sin(z * .07) * 2.2) * Math.cos(y * .13 + Math.sin(x * .05) * 1.7) + .55 * Math.sin(z * .19 + y * .09) * Math.cos(x * .17);
-  let sem = 7; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
-  const pos = [], cor = [];
-  const cA = new THREE.Color('#38bdf8'), cB = new THREE.Color('#2dd4bf'), cC = new THREE.Color('#a78bfa');
-  const ponto = (x, y, z, c, brilho = 1) => { pos.push(x * S, y * S, z * S); const k = c.clone().multiplyScalar(brilho); cor.push(k.r, k.g, k.b); };
-  // hemisférios: elipsoide achatado embaixo, fissura longitudinal no meio, giros e sulcos na superfície
-  for (let n = 0; n < 16000; n++) {
-    const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-    let dx = r * Math.cos(t), dy = u, dz = r * Math.sin(t);
-    if (dy < -.25) dy = -.25 + (dy + .25) * .45;              // base achatada
-    let ax = 98, ay = 70, az = 78;
-    if (dx > .3) { ay *= 1 - (dx - .3) * .35; az *= 1 - (dx - .3) * .25; } // lobo frontal afunila
-    if (dy < 0 && dx > -.4 && dx < .45 && Math.abs(dz) > .55) dy -= .18;   // lobos temporais descem
-    let x = dx * ax + 6, y = dy * ay + 10, z = dz * az;
-    const lado = Math.sign(z) || 1;
-    if (Math.abs(z) < 9 && y > -10) { z = lado * (9 + rnd() * 2); }        // fissura entre hemisférios
-    const f = dobra(x, y, z);
-    if (f < -.15 && rnd() < .72) continue;                                  // sulco = vazio
-    const k = 1 + f * .045 - rnd() * .05;
-    x = (x - 6) * k + 6; y = (y - 10) * k + 10; z *= k;
-    ponto(x, y, z, cA.clone().lerp(cB, (y + 60) / 140), .55 + Math.max(0, f) * .55);
+  let semente = 20261223; const sorte = () => (semente = (semente * 48271) % 2147483647) / 2147483647;
+  const P = [], Nn = [], Lz = [], { sin, cos, abs, sqrt, exp, PI } = Math;
+  const por = (p, n, luz) => { const m = Math.hypot(...n) || 1; P.push(p[0] * S, p[1] * S, p[2] * S); Nn.push(n[0] / m, n[1] / m, n[2] / m); Lz.push(luz, P.length % 27 ? 0 : 1); };
+  const esfera = () => { const y = 2 * sorte() - 1, a = 2 * PI * sorte(), r = sqrt(1 - y * y); return [r * cos(a), y, r * sin(a)]; };
+  // centro e raios de cada massa (lado = +1 ou -1)
+  const MASSAS = [{ c: [4, 13, 30], r: [101, 62, 45], n: 36000 }, { c: [24, -20, 45], r: [54, 23, 27], n: 9000 }];
+  const dentro = (p, m, lado) => ((p[0] - m.c[0]) / m.r[0]) ** 2 + ((p[1] - m.c[1]) / m.r[1]) ** 2 + ((p[2] - m.c[2] * lado) / m.r[2]) ** 2;
+  const giro = (x, y, z) => {
+    const k = .17, u = x * k + 1.3 * sin(y * .071 + z * .043), v = y * k + 1.3 * sin(z * .08 - x * .037), w = z * k + 1.3 * sin(x * .061 + y * .052);
+    return abs(sin(u) * cos(v) + sin(v) * cos(w) + sin(w) * cos(u));      // 0 no fundo do sulco
+  };
+  MASSAS.forEach((m, q) => { for (let i = 0; i < m.n;) {
+    const lado = i % 2 ? 1 : -1, d = esfera(), p = [m.c[0] + d[0] * m.r[0], m.c[1] + d[1] * m.r[1], m.c[2] * lado + d[2] * m.r[2]];
+    if (p[1] < -14 && !q) p[1] = -14 + (p[1] + 14) * .45;                  // base achatada
+    if (p[2] * lado < 2.5 || dentro(p, MASSAS[1 - q], lado) < .97) { i += .02; continue; }   // fissura do meio e parte engolida pela outra massa
+    const g = giro(p[0] + (lado > 0 ? 0 : 37), p[1], p[2]), crista = Math.min(1, Math.max(0, (g - .24) / .62));
+    if (sorte() > crista ** 1.5 + .02) { i += .002; continue; }
+    const alto = 1 + .035 * (crista - .5);
+    por([p[0] * alto, p[1] * alto, p[2] * alto], [d[0] / m.r[0], d[1] / m.r[1], d[2] / m.r[2]], .1 + .72 * crista ** 1.6); i = Math.floor(i) + 1;
+  } });
+  for (let i = 0; i < 5600;) {                                             // cerebelo: lâminas quase horizontais
+    const d = esfera(), lamina = .5 + .5 * cos(d[1] * 46 + 2.2 * d[0] * d[0]);
+    if (lamina < .42 || (abs(d[2]) < .045 && d[0] < 0)) continue;
+    por([-78 + d[0] * 35, -50 + d[1] * 27, d[2] * 47], [d[0] / 35, d[1] / 27, d[2] / 47], .18 + .5 * lamina); i++;
   }
-  // cerebelo: lâminas horizontais (folia), embaixo e atrás
-  for (let n = 0; n < 4200; n++) {
-    const u = rnd() * 2 - 1, t = rnd() * Math.PI * 2, r = Math.sqrt(1 - u * u);
-    const lam = Math.sin(u * 22);
-    if (lam < -.2 && rnd() < .7) continue;
-    const k = 1 + lam * .05;
-    ponto(-80 + r * Math.cos(t) * 34 * k, -48 + u * 22 * k, r * Math.sin(t) * 48 * k, cC, .6 + Math.max(0, lam) * .4);
-  }
-  // tronco encefálico + medula descendo
-  for (let n = 0; n < 2200; n++) {
-    const v = rnd(), t = rnd() * Math.PI * 2, rr = 12 - v * 6;
-    ponto(-30 - v * 10 + Math.cos(t) * rr * .8, -40 - v * 120, Math.sin(t) * rr, cB, .45 + (1 - v) * .4);
+  for (let i = 0; i < 2100; i++) {                                         // tronco (com a ponte) descendo até a medula
+    const t = sorte(), a = 2 * PI * sorte(), r = 7 + 5 * (1 - t) + 4 * exp(-(((t - .16) / .1) ** 2));
+    por([-29 - 13 * t + cos(a) * r, -32 - 125 * t, sin(a) * r], [cos(a), 0, sin(a)], .28 + .24 * abs(cos(a * 5)) * (1 - .5 * t));
   }
   const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  g.setAttribute('color', new THREE.Float32BufferAttribute(cor, 3));
-  const pts = new THREE.Points(g, new THREE.PointsMaterial({ size: 1.5, vertexColors: true, transparent: true, opacity: .62, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }));
-  casca.add(pts);
-  let fase = 0; setInterval(() => { fase += .04; pts.material.opacity = .52 + Math.sin(fase) * .1; }, 50); // respiração leve
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(Nn, 3)); g.setAttribute('luz', new THREE.Float32BufferAttribute(Lz, 2));
+  const mat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, depthTest: false, uniforms: { alt: { value: 900 }, dim: { value: 1 } },
+    // luz de cima e da esquerda + contorno aceso; o lado de trás some (só 1 em cada 9 pontos fica, bem fraco)
+    vertexShader: `attribute vec2 luz; uniform float alt, dim; varying float brilho;
+      const vec3 SOL = vec3(-.42, .62, .66);
+      void main(){
+        vec3 n = normalize(normalMatrix * normal); vec4 olho = modelViewMatrix * vec4(position, 1.);
+        bool atras = n.z < 0.; float frente = .2 + .8 * smoothstep(-.35, 1., dot(n, SOL)), borda = .3 * smoothstep(.72, 1., 1. - abs(n.z));
+        float l = atras ? .06 : luz.x * (frente + borda);
+        gl_Position = atras && luz.y < .5 ? vec4(2., 2., 2., 1.) : projectionMatrix * olho;
+        gl_PointSize = clamp(alt * projectionMatrix[1][1] * .32 / -olho.z, .8, 2.6) * (.95 + .7 * l);
+        brilho = min(1., .08 + l) * dim; }`,
+    fragmentShader: `varying float brilho; void main(){ gl_FragColor = vec4(vec3(.8 + .2 * brilho), brilho); }`
+  });
+  const m = new THREE.Points(g, mat); m.renderOrder = -10; m.frustumCulled = false; m.raycast = () => {}; casca.add(m);
+  setInterval(() => { mat.uniforms.alt.value = innerHeight * Math.min(2, devicePixelRatio || 1); mat.uniforms.dim.value = ativ || caminho ? .55 : 1; }, 100);
 })();
 
 const poeira = (() => {
@@ -1113,7 +1151,7 @@ const poeira = (() => {
     pos[i * 3 + 2] = r * Math.cos(ph);
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  return new THREE.Points(g, new THREE.PointsMaterial({ color: '#7dd3fc', size: 2.2, transparent: true, opacity: .35, depthWrite: false }));
+  return new THREE.Points(g, new THREE.PointsMaterial({ color: '#dddddd', size: 2.2, transparent: true, opacity: .35, depthWrite: false }));
 })();
 
 // ── ativação que se espalha ──
@@ -1161,11 +1199,11 @@ function refrescar() {
     const on = a === null || a > 0;
     n.__m.material.opacity = on ? .95 : .06;
     n.__m.material.emissiveIntensity = a === null ? .38 : .25 + a * 1.15;
-    n.__halo.material.opacity = a === null ? haloBase(n) : a > 0 ? .18 + a * .38 : .02;
+    n.__halo.material.opacity = a === null ? haloBase(n) : a > .9 ? .95 : 0;
     n.__lab.visible = !PREF.semNomes && (a === null ? (n.hub || n.id === 'centro' || (n.metadata?.ativacao || 0) > 4 || n.grau >= 6) : a > 0); // 09/12/2026: botão Nomes
   }
-  G.linkVisibility(linkMostrado)
-    .linkWidth(l => linkAtivo(l) ? .7 + Math.min(2.4, Math.log2(1 + (l.peso || 1)) * .7) : l.source_id.startsWith('regiao:') && l.target_id.startsWith('regiao:') ? .2 + Math.min(1.6, (l.metadata?.feixe || 0) * .08) : 0)
+  G.linkColor(G.linkColor()).linkVisibility(linkMostrado)
+    .linkWidth(l => linkAtivo(l) ? .25 + .25 * Math.min(2.4, Math.log2(1 + (l.peso || 1)) * .7) : l.source_id.startsWith('regiao:') && l.target_id.startsWith('regiao:') ? .2 + Math.min(1.6, (l.metadata?.feixe || 0) * .08) : 0)
     .linkOpacity(caminho || ativ ? .88 : .26)
     .linkDirectionalParticles(l => linkAtivo(l) ? 2 + Math.min(4, Math.round(l.peso || 1)) : 0);
   for (const l of links) if (l.__lab) l.__lab.visible = linkMostrado(l) && (PREF.rot || linkAtivo(l)) && !(l.origem === 'arquitetura' && l.type === 'BELONGS_TO');
@@ -1575,7 +1613,7 @@ function aquecer() {
     if (!n.__usado || !n.__halo) continue;
     const idade = agora - n.__usado; if (idade > QUENTE_MS) { if (n.__quente) { n.__quente = false; refrescar(); } continue; }
     n5++; n.__quente = true;
-    if (performance.now() % 1 >= 0 && !caminho && !ativ) { const k = 1 - idade / QUENTE_MS; n.__halo.material.opacity = Math.max(n.__halo.material.opacity, .2 + .45 * k * (.75 + .25 * Math.sin(agora / 400))); n.__lab.visible = !PREF.semNomes; }
+    if (PREF.focos && !caminho && !ativ) { const k = 1 - idade / QUENTE_MS; n.__halo.material.opacity = Math.max(n.__halo.material.opacity, .2 + .45 * k * (.75 + .25 * Math.sin(agora / 400))); n.__lab.visible = !PREF.semNomes; }
   }
   const el = $('#kpiAtivos'); if (el) el.innerHTML = `<b>${n5}</b><small>ativos · 5 min</small>`;
 }
@@ -1610,6 +1648,8 @@ $('#bAjuste').onclick = ajustar;
 $('#bExpandir').onclick = expandirTodos;
 window.__cer = () => ({ G, nodes, REG, S, ABERTOS }); // 09/12: leitura para diagnóstico (só lê)
 $('#bInspirar').onclick = inspirar;
+$('#bFocos').onclick = () => { PREF.focos = !PREF.focos; salvar(); $('#bFocos').classList.toggle('on', PREF.focos); if (!PREF.focos) for (const n of nodes.values()) n.__usado = 0; refrescar(); aviso(PREF.focos ? 'Focos ligados: acendem as áreas em uso.' : 'Focos desligados.'); };
+$('#bFocos').classList.toggle('on', !!PREF.focos);
 $('#bGirar').onclick = () => { girar = !girar; PREF.girar = girar; salvar(); $('#bGirar').classList.toggle('on', girar); aviso(girar ? 'Rotação cinematográfica ligada (após 25 s parado).' : 'Rotação desligada.'); };
 $('#bGirar').classList.toggle('on', PREF.girar !== false);
 $('#bVoltar').onclick = () => { const p = pilha.pop(); if (p) selecionar(p, { empilhar: false }); else global(); };
@@ -1636,7 +1676,7 @@ const eeg = [], cx = $('#eeg').getContext('2d');
 function desenharEEG() {
   const W = 236, H = 32;
   cx.clearRect(0, 0, W, H);
-  cx.strokeStyle = 'rgba(56,189,248,0.08)';
+  cx.strokeStyle = 'rgba(201,201,201,0.08)';
   cx.lineWidth = 1;
   cx.beginPath();
   cx.moveTo(0, H / 2); cx.lineTo(W, H / 2);
@@ -1645,8 +1685,8 @@ function desenharEEG() {
   const pts = eeg.slice(-118);
   if (!pts.length) return;
   const grad = cx.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, 'rgba(56,189,248,0.28)');
-  grad.addColorStop(1, 'rgba(56,189,248,0)');
+  grad.addColorStop(0, 'rgba(201,201,201,0.28)');
+  grad.addColorStop(1, 'rgba(201,201,201,0)');
 
   cx.beginPath();
   let lastX = 0, lastY = H / 2;
@@ -1658,9 +1698,9 @@ function desenharEEG() {
   });
 
   cx.save();
-  cx.strokeStyle = '#38bdf8';
+  cx.strokeStyle = '#c9c9c9';
   cx.lineWidth = 1.5;
-  cx.shadowColor = '#38bdf8';
+  cx.shadowColor = '#c9c9c9';
   cx.shadowBlur = 8;
   cx.stroke();
   cx.lineTo(lastX, H);
@@ -1670,7 +1710,7 @@ function desenharEEG() {
   cx.fill();
   cx.restore();
 
-  cx.fillStyle = '#2dd4bf';
+  cx.fillStyle = '#8fd19e';
   cx.beginPath(); cx.arc(lastX, lastY, 2.2, 0, Math.PI * 2); cx.fill();
 }
 let atividade = 0, ultimoMtime = 0; const vistos = new Set();
@@ -1694,32 +1734,24 @@ function piscar(n) {
   };
   anim();
 }
-async function pulsar() {
-  if (MODO_DEMO) {
-    const arr = [...nodes.values()].filter(n => !n.hub);
-    if (!arr.length || !G) return;
-    const n = arr[Math.floor(Math.random() * arr.length)];
-    atividade += .42; piscar(n);
-    const vis = G.graphData().links.filter(l => sid(l.source) === n.id || sid(l.target) === n.id).slice(0, 6);
-    vis.forEach(l => G.emitParticle(l));
-    return;
-  }
-  try {
-    const r = await fetch('/api/cerebro/pulsos', { cache: 'no-store' }); const p = await r.json();
-    const frescos = p.pulsos.filter(x => { const k = x.tipo + '|' + x.alvo + '|' + (x.tipo === 'sessao' ? x.texto : x.t); if (vistos.has(k)) return false; vistos.add(k); return true; });
-    if (vistos.size > 3000) vistos.clear();
-    for (const x of frescos) {
-      const n0 = nodes.get(x.alvo); if (!n0) continue; n0.__usado = Date.now();
-      const n = nodeVisivel(n0) ? n0 : nodes.get('regiao:' + n0.regiao) || n0;
-      atividade += .35; piscar(n);
-      const vis = G.graphData().links.filter(l => sid(l.source) === n.id || sid(l.target) === n.id).slice(0, 8);
-      vis.forEach(l => G.emitParticle(l));
-    }
-    frescos.slice(0, 3).forEach(x => aviso(`${{ sinal: '⚡ sinal', sessao: '◈ sessão', producao: '▶ produção', n8n: '⚙ n8n' }[x.tipo] || x.tipo}: ${String(x.texto || '').slice(0, 60)}`));
-    if (ultimoMtime && p.grafo_mtime !== ultimoMtime) await recarregar(false);
-    ultimoMtime = p.grafo_mtime;
-  } catch { }
+// focos de uso REAL: acende a área da aba que ele abriu ou do dado que foi gravado (nunca sorteio)
+const AREA_ABA = { dinheiro: 'linguagem', edital: 'linguagem', search: 'medula', dropshipping: 'premotor', readequada: 'premotor', exequibilidade: 'premotor', garimpo: 'hipocampo', fornecedores: 'hipocampo', documentos: 'tronco', financeiro: 'orbitofrontal', marketing: 'recompensa', comercial: 'social', prospeccao: 'modopadrao', autonomia: 'talamo' };
+const AREA_DADO = { editais: 'linguagem', propostas: 'premotor', readequada: 'premotor', exequibilidade: 'premotor', garimpo: 'hipocampo', fornecedores: 'hipocampo', cotacoes: 'hipocampo', documentos: 'tronco', faturas: 'orbitofrontal', contratos: 'recompensa', historicoComercial: 'social', orgaosStats: 'social', prospeccao: 'modopadrao', empresas: 'talamo', frentes: 'talamo' };
+const USADAS = new Set(), mapaVisivel = () => { try { return !frameElement || frameElement.getClientRects().length > 0; } catch (e) { return true; } };
+function soltarUsos() {
+  if (!PREF.focos) { USADAS.clear(); return; }
+  if (!USADAS.size || !mapaVisivel() || !G) return;
+  for (const r of USADAS) { const n = nodes.get('regiao:' + r); if (!n || !n.__m) continue; atividade += .6; piscar(n); G.graphData().links.filter(l => sid(l.source) === n.id || sid(l.target) === n.id).slice(0, 8).forEach(l => G.emitParticle(l)); }
+  USADAS.clear();
 }
+function usou(r) { if (r && PREF.focos) { USADAS.add(r); setTimeout(soltarUsos, 60); } }
+try { parent !== window && parent.document.querySelectorAll('nav.abas button[data-aba]').forEach(b => b.addEventListener('click', () => usou(AREA_ABA[b.dataset.aba]))); } catch (e) {}
+addEventListener('storage', e => {
+  if (e.key !== 'imperium.v2.state' || !e.oldValue || !e.newValue || !PREF.focos) return;
+  try { if (parent.navigator.userActivity && !parent.navigator.userActivity.isActive) return; } catch (x) {}   // gravação automática de carga não é uso
+  try { const a = JSON.parse(e.oldValue), b = JSON.parse(e.newValue); for (const k in AREA_DADO) if (JSON.stringify(a[k]) !== JSON.stringify(b[k])) usou(AREA_DADO[k]); } catch (x) {}
+});
+addEventListener('message', e => { if (e.data === 'imp-volta') setTimeout(soltarUsos, 350); });
 async function recarregar(avisar) {
   try { montar(await buscarGrafo()); filtrar(); if (sel && nodes.get(sel)) painel(nodes.get(sel)); if (PREF.aba) abrirAba(PREF.aba); if (avisar) aviso('Cérebro atualizado.'); } catch (e) { aviso('Falha ao atualizar: ' + e.message); }
 }
@@ -1764,7 +1796,7 @@ async function iniciar() {
   catch (e) {
     $('#estado').innerHTML = `
       <div>NÃO CONSEGUI CONECTAR AO QG</div>
-      <small style="letter-spacing:0;color:#769bb0;font:400 18.2px Inter,sans-serif;max-width:460px;line-height:1.5">
+      <small style="letter-spacing:0;color:#a5a5a5;font:400 18.2px Inter,sans-serif;max-width:460px;line-height:1.5">
         ${esc(e.message)} — O servidor do QG  não respondeu aqui.<br>
         Você pode abrir uma prévia interativa com dados simulados agora mesmo:
       </small>
@@ -1772,16 +1804,16 @@ async function iniciar() {
 :8px"><button onclick="location.search='?demo'">Abrir prévia simulada</button></div>`;
     return;
   }
-  G = ForceGraph3D({ controlType: 'orbit' })($('#g'))
-    .backgroundColor('#02060d').showNavInfo(false)
+  await fontesMono; G = ForceGraph3D({ controlType: 'orbit' })($('#g'))
+    .backgroundColor('rgba(0,0,0,0)').showNavInfo(false)
     .nodeId('id').nodeThreeObject(objetoNo).nodeThreeObjectExtend(false)
-    .nodeLabel(n => `<div style="font:17.5px Inter,sans-serif;background:rgba(4,12,24,.92);border:1px solid rgba(56,189,248,.35);padding:8px 10px;border-radius:8px;max-width:300px"><b style="color:${corReg(n)}">${esc(n.title)}</b></div>`) // 09/12/2026: só o nome (pedido do dono)
-    .linkColor(l => l.origem === 'escritorio' ? '#f59e0b' : l.sugestao ? '#fbbf24' : REL_COR[l.type] || '#38bdf8')
+    .nodeLabel(n => `<div style="font:17.5px Inter,sans-serif;background:rgba(6,6,6,.92);border:1px solid rgba(201,201,201,.35);padding:8px 10px;border-radius:8px;max-width:300px"><b style="color:${corReg(n)}">${esc(n.title)}</b></div>`) // 09/12/2026: só o nome (pedido do dono)
+    .linkColor(l => linkAtivo(l) ? '#ff4444' : '#ffffff')
     .linkCurvature(l => l.sugestao ? .3 : 0)
     .linkDirectionalParticleWidth(2).linkDirectionalParticleSpeed(.008)
-    .linkDirectionalParticleColor(l => l.sugestao ? '#fbbf24' : '#a5f3fc')
+    .linkDirectionalParticleColor(() => '#ffffff')
     .linkThreeObjectExtend(true)
-    .linkThreeObject(l => { const s = new SpriteText(REL_PT[l.type] || l.type); s.textHeight = 1.65 * 1.4; s.color = REL_COR[l.type] || '#bae6fd'; s.visible = false; l.__lab = s; return s; })
+    .linkThreeObject(l => { const s = new SpriteText(REL_PT[l.type] || l.type); s.textHeight = 1.65 * 1.4; s.color = REL_COR[l.type] || '#eeeeee'; s.visible = false; l.__lab = s; return s; })
     .linkPositionUpdate((s, { start, end }) => { if (s) Object.assign(s.position, { x: (start.x + end.x) / 2, y: (start.y + end.y) / 2 + 1.5, z: (start.z + end.z) / 2 }); })
     .onNodeClick((n, ev) => { if (ev.shiftKey) return tracar(n.id); if (n.hub && !EXPANDIDO) { const k = n.regiao; REG_ABERTAS.has(k) ? REG_ABERTAS.delete(k) : (semearRegiao(k), REG_ABERTAS.add(k)); filtrar(); aviso(`${n.title}: ${REG_ABERTAS.has(k) ? 'neurônios abertos' : 'recolhidos'}.`); } if (ESC && n.id === ESC.agencia) { REG_ABERTAS.has(n.regiao) ? REG_ABERTAS.delete(n.regiao) : REG_ABERTAS.add(n.regiao); filtrar(); } if (SUBN[n.id]) alternarSub(n.id); selecionar(n.id); })
     .onBackgroundClick(() => { if (sel) global(); })
@@ -1790,11 +1822,11 @@ async function iniciar() {
 
   G.d3Force('regiao', forcaRegiao());
   const sc = G.scene();
-  sc.fog = new THREE.FogExp2('#02060d', 0.00055);
+  sc.fog = new THREE.FogExp2('#030303', 0.00055);
   sc.add(casca); sc.add(poeira);
-  sc.add(new THREE.AmbientLight('#274060', 1.6));
-  const l1 = new THREE.PointLight('#7dd3fc', 2.4, 0, 0); l1.position.set(120, 220, 320); sc.add(l1);
-  const l2 = new THREE.PointLight('#2dd4bf', 1.5, 0, 0); l2.position.set(-220, -140, -240); sc.add(l2);
+  sc.add(new THREE.AmbientLight('#4c4c4c', 1.6));
+  const l1 = new THREE.PointLight('#dddddd', 2.4, 0, 0); l1.position.set(120, 220, 320); sc.add(l1);
+  const l2 = new THREE.PointLight('#8fd19e', 1.5, 0, 0); l2.position.set(-220, -140, -240); sc.add(l2);
 
   aplicarLayout(false); filtrar(); controles(); filtroUI();
 
@@ -1819,7 +1851,7 @@ async function iniciar() {
     const f = $('#filtros'), gv = $('#gaveta'), W = innerWidth, H = innerHeight;
     const esq = f && !f.classList.contains('recolhido') && getComputedStyle(f).display !== 'none' ? f.getBoundingClientRect().right : 0;
     const baixo = gv && getComputedStyle(gv).display !== 'none' ? H - gv.getBoundingClientRect().top : 0;
-    const livreW = (W - esq) * .86, livreH = (H - baixo) * .66, tg = Math.tan(G.camera().fov * Math.PI / 360);
+    const livreW = (W - esq) * .86, livreH = (H - baixo) * .8, tg = Math.tan(G.camera().fov * Math.PI / 360);
     const d = Math.max((mx[1] - mn[1]) / 2 * H / livreH / tg, (mx[0] - mn[0]) / 2 * W / livreW / (tg * W / H)) + (mx[2] - mn[2]) / 3;
     G.cameraPosition({ x: c.x, y: c.y, z: c.z + d }, c, ms); G.controls().target.set(c.x, c.y, c.z);
     return { c, d };
@@ -1829,12 +1861,13 @@ async function iniciar() {
   window.caberCerebro = () => caber(900);
   G.onEngineStop(enquadrar); setTimeout(enquadrar, 3500);
 
+  painelMono();
   $('#estado').classList.add('fora');
   if (PREF.aba) abrirAba(PREF.aba); else abrirAba('capacidades');
   const hh = decodeURIComponent(location.hash.slice(1)); if (hh && nodes.get(hh)) setTimeout(() => selecionar(hh), 1500);
   const abaUrl = new URLSearchParams(location.search).get('aba'); if (abaUrl) abrirAba(abaUrl);
   setInterval(() => poeira.rotation.y += .0004, 30);
-  pulsar(); setInterval(pulsar, MODO_DEMO ? 1800 : 3000);
+  
 }
 iniciar();
 </script>

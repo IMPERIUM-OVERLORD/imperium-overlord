@@ -1,0 +1,45 @@
+body{background:radial-gradient(ellipse at 50% 48%,#0d0d0e 0%,#000 62%)!important;color:#d8d8d8}
+#g canvas{background:transparent!important}
+.canto-k{position:fixed;width:22px;height:22px;border:0 solid #777;pointer-events:none;z-index:5}
+.canto-k.tl{left:12px;top:12px;border-width:1px 0 0 1px}.canto-k.tr{right:12px;top:12px;border-width:1px 1px 0 0}.canto-k.bl{left:12px;bottom:12px;border-width:0 0 1px 1px}.canto-k.br{right:12px;bottom:12px;border-width:0 1px 1px 0}
+/* coluna esquerda: sem caixa */
+#hud{left:28px!important;top:26px!important;padding:0!important;background:none!important;box-shadow:none!important;clip-path:none!important;backdrop-filter:none!important;zoom:1!important;width:270px!important;max-height:calc(100vh - 90px)!important;scrollbar-width:none!important}
+#hud h1{font:700 22px 'Imp Grotesk',sans-serif!important;letter-spacing:-.02em!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.pulso-dot{background:#ff4444!important;box-shadow:none!important;border-radius:0!important;animation:none!important}
+#hud .eeg-wrap{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #333!important;border-radius:0;padding:4px 0}
+button,#q,.vidro,#painel dl,#painel pre,.sin,.fl{border-radius:2px!important}
+.vidro{background:rgba(0,0,0,.88);border-color:#333;box-shadow:none}
+#hud button:not(.hs-cab),#topo button{background:rgba(0,0,0,.7)!important;border:1px solid #333!important;box-shadow:none!important;color:#c4c4c4!important;font-family:'Imp Mono',monospace!important}
+#hud .hud-sec{background:none!important;box-shadow:none!important}
+#hud .hs-cab,#hud .hud-sec.menu>.hs-cab{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid #333!important;border-radius:0!important;padding:9px 0!important;font:500 12px 'Imp Mono',monospace!important;letter-spacing:.12em!important;color:#a0a0a0!important}
+#hud .hs-cab i{color:#ff4444!important;text-shadow:none!important}#hud .hs-cab:hover,#hud .hud-sec.aberta>.hs-cab{color:#fff!important}
+#hud .hs-cab small{font:400 11px 'Imp Mono',monospace!important;color:#8a8a8a!important}
+#hud .hs-corpo{border-left:0!important;margin-left:0!important;padding-left:0!important}
+#hud .menu-lista button{border:0!important;background:none!important;padding:6px 0!important;font:400 13px 'Imp Mono',monospace!important;color:#c4c4c4!important}#hud .menu-lista button:hover{color:#ff4444!important}
+#hud .fl,#hud #barra button{font-family:'Imp Mono',monospace!important;font-size:12px!important}#hud .fl .n{background:none!important}
+#hud .fl .bolinha,.bolinha{border-radius:0!important;box-shadow:none!important;width:7px!important;height:7px!important}
+#hud #stats .kpi{background:none!important;border:0!important;border-bottom:1px solid #222!important;border-radius:0!important;padding:7px 0!important}#hud #stats .kpi b{font-family:'Imp Mono',monospace!important;color:#fff!important}#hud #stats .kpi small{font-family:'Imp Mono',monospace!important;color:#a0a0a0!important}
+#hud #barra button.on{color:#fff!important;border-color:#777!important}
+/* topo: busca no meio */
+#topo{left:0!important;right:0!important;top:24px!important;justify-content:center!important}#bTopo{display:none!important}
+body.topo-min #busca{display:block!important}
+#q{height:34px;font:400 13px 'Imp Mono',monospace!important;background:rgba(0,0,0,.7)!important;border-color:#3a3a3a!important;box-shadow:none!important}#q:focus{border-color:#fff!important}
+#rec-k{position:fixed;right:28px;top:31px;z-index:6;font:500 13px 'Imp Mono',monospace;letter-spacing:.06em;color:#fff;font-variant-numeric:tabular-nums}#rec-k em{color:#ff4444;font-style:normal;animation:recK 1.6s steps(1) infinite}#rec-k time{color:#b0b0b0;margin-left:4px}@keyframes recK{60%{opacity:.15}}
+/* coluna direita */
+#areas-k{position:fixed;right:28px;top:78px;width:236px;z-index:6;max-height:calc(100vh - 170px);overflow:auto;scrollbar-width:none}
+#areas-k h6{margin:0 0 6px;padding-bottom:8px;border-bottom:1px solid #333;font:500 11px 'Imp Mono',monospace;letter-spacing:.12em;color:#a0a0a0}
+#areas-k button{display:flex;align-items:center;gap:0;width:100%;min-height:28px;padding:4px 0;background:none!important;border:0!important;box-shadow:none!important;font:400 12.5px/1.35 'Imp Mono',monospace!important;color:#c4c4c4;text-align:left}
+#areas-k i{width:7px;height:7px;margin-right:10px;flex:none}#areas-k span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#areas-k b{font-weight:500;color:#fff}
+#areas-k button:hover{color:#fff;background:rgba(255,255,255,.06)!important}#areas-k button[aria-pressed=true],#areas-k button[aria-pressed=true] b{color:#ff4444}
+.com-painel :is(#areas-k,#rec-k){display:none}
+#painel h2{font:700 24px/1.2 'Imp Grotesk',sans-serif!important;letter-spacing:-.02em!important}#painel{border-radius:0!important;box-shadow:none!important}#painel .reg,#painel h3{font:500 12px 'Imp Mono',monospace!important}
+/* rodapé */
+#dica{left:28px!important;right:auto!important;bottom:22px!important;font:400 11px 'Imp Mono',monospace!important;color:#8a8a8a!important;text-transform:uppercase;letter-spacing:.03em}
+#chaves-k{position:fixed;right:28px;bottom:24px;z-index:6;display:flex;gap:8px}
+#chaves-k button{height:28px;padding:0 12px;background:rgba(0,0,0,.7)!important;border:1px solid #333;box-shadow:none!important;color:#8a8a8a;font:400 11px 'Imp Mono',monospace;letter-spacing:.08em}
+#chaves-k button::before{content:"";width:6px;height:6px;margin-right:4px;background:#444}#chaves-k button[aria-pressed=true]{border-color:#777;color:#fff}#chaves-k button[aria-pressed=true]::before{background:#ff4444}
+.com-painel #chaves-k{right:460px}
+@media(max-width:1000px){#areas-k,#chaves-k,#rec-k{display:none}}
+@media(prefers-reduced-motion:reduce){#rec-k em{animation:none}}
+html.tema-inverte{background:#fafafa!important}
+#ao-vivo{left:316px!important;right:auto!important;top:70px!important;width:max-content;max-width:min(340px,calc(100vw - 600px));display:flex;flex-direction:column;align-items:flex-start;gap:6px;z-index:30!important}#ao-vivo div{border-radius:2px!important;background:rgba(0,0,0,.9)!important;border:1px solid #333!important;color:#d8d8d8!important}

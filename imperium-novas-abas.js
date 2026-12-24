@@ -47,9 +47,9 @@
     const base = norma || (gat === 50 ? 'IN SEGES/ME nº 73/2022, art. 34 · Lei nº 14.133/2021, art. 59' : 'Lei nº 14.133/2021, art. 59');
     if (!document.getElementById('exq-selo-css')) { const st = document.createElement('style'); st.id = 'exq-selo-css';
       st.textContent = '.exq-selo{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;font:500 12px Montserrat,system-ui,sans-serif;letter-spacing:0}'
-        + '.exq-selo b{font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid}.exq-selo .ok{color:#34d399;border-color:rgba(52,211,153,.45);background:rgba(52,211,153,.08)}'
-        + '.exq-selo .at{color:#fbbf24;border-color:rgba(251,191,36,.45);background:rgba(251,191,36,.08)}.exq-selo span{opacity:.7}'
-        + 'html.tema-claro .exq-selo .ok{color:#047857}html.tema-claro .exq-selo .at{color:#b45309}';
+        + '.exq-selo b{font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid}.exq-selo .ok{color:#8fd19e;border-color:rgba(143,209,158,.45);background:rgba(143,209,158,.08)}'
+        + '.exq-selo .at{color:#e8b15c;border-color:rgba(232,177,92,.45);background:rgba(232,177,92,.08)}.exq-selo span{opacity:.7}'
+        + 'html.tema-claro .exq-selo .ok{color:#26733c}html.tema-claro .exq-selo .at{color:#965e10}';
       document.head.appendChild(st); }
     return `<div class="exq-selo" title="Gatilho de inexequibilidade: abaixo dele o órgão presume inexequível e abre diligência (presunção relativa, TCU Acórdão 465/2024-Plenário)."><b class="${cls}">${esc(txt)}</b><span>Base: ${esc(base)}</span></div>`;
   }
@@ -322,9 +322,9 @@
   // 21/12: topo da Exequibilidade em 3 cartões (edital · parâmetros da conta · justificativa técnica)
   const EXQ_CSS = `.exq-param{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;margin:18px 0 16px}
 .exq-param>.exq-card:first-child>label{font-size:0;gap:0}   /* o título do cartão já diz "Edital em trabalho" */
-.exq-card{background:var(--bg2,rgba(6,18,36,.6));border:1px solid var(--borda,rgba(56,189,248,.22));border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.exq-card{background:var(--bg2,rgba(9,9,9,.6));border:1px solid var(--borda,rgba(201,201,201,.22));border-radius:14px;padding:14px 16px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .exq-card.exq-larga{grid-column:1/-1}
-.exq-card header{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cy,#38bdf8)}
+.exq-card header{display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--cy,#c9c9c9)}
 .exq-card header b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid currentColor;font-size:10.5px;letter-spacing:0}
 .exq-card header span{margin-left:auto;font-weight:500;letter-spacing:.04em;text-transform:none;opacity:.6;font-size:11.5px}
 .exq-card label{display:flex;flex-direction:column;gap:6px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:.92;min-width:0}

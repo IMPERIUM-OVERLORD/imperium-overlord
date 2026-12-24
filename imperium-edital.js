@@ -42,7 +42,7 @@
         let b = nav.querySelector(`button[data-aba="${CSS.escape(k)}"]`);
         if (!b) {
           b = document.createElement('button'); b.type = 'button'; b.dataset.aba = k; b.dataset.ed = e.id; b.dataset.k = 'edital';
-          b.className = 'aba-edital'; b.style.setProperty('--c', '#e8c77a');
+          b.className = 'aba-edital'; b.style.setProperty('--c', '#e8b15c');
           b.innerHTML = `${ICONE}<span class="rot"></span><i class="fechar" title="Fechar a aba (o edital continua na aba Editais)">×</i><span class="brilho"></span>`;
           b.onclick = ev => {
             if (ev.target.classList.contains('fechar')) {   // fecha só a aba; o edital fica no cérebro
@@ -453,8 +453,8 @@
 
   const css = document.createElement('style');
   css.textContent = `
-  #view-edital .drop{border:2px dashed var(--bordahi);border-radius:16px;padding:42px 20px;text-align:center;cursor:pointer;transition:.2s;background:rgba(56,189,248,.04)}
-  #view-edital .drop.sobre{background:rgba(56,189,248,.12)}#view-edital .drop b{font-size:17px;display:block;margin-bottom:6px}
+  #view-edital .drop{border:2px dashed var(--bordahi);border-radius:16px;padding:42px 20px;text-align:center;cursor:pointer;transition:.2s;background:rgba(201,201,201,.04)}
+  #view-edital .drop.sobre{background:rgba(201,201,201,.12)}#view-edital .drop b{font-size:17px;display:block;margin-bottom:6px}
   #view-edital .prog{height:6px;border-radius:9px;background:var(--bg2);overflow:hidden;margin-top:14px}#view-edital .prog i{display:block;height:100%;background:var(--cy);width:0;transition:width .2s}
   #view-edital .secao{margin-top:16px}#view-edital .secao>h2{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
   #view-edital .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
@@ -462,13 +462,13 @@
   #view-edital textarea{font:13.5px Inter,sans-serif;color:var(--fg);background:var(--bg2);border:1px solid var(--borda);border-radius:9px;padding:8px 10px;resize:vertical;min-height:62px;width:100%}
   #view-edital .fonte{font-size:10.5px;text-transform:none;letter-spacing:0;color:var(--dim);display:flex;gap:6px;align-items:center;margin-top:2px}
   #view-edital .fonte a{color:var(--cy);cursor:pointer;text-decoration:none}#view-edital .fonte.falta{color:var(--am)}
-  #view-edital label.preencher input,#view-edital label.preencher textarea{border-color:rgba(251,191,36,.6)}
+  #view-edital label.preencher input,#view-edital label.preencher textarea{border-color:rgba(232,177,92,.6)}
   #view-edital table.ed td,#view-edital table.ed th{padding:6px 6px;vertical-align:top}
   #view-edital table.ed input{padding:5px 7px;font-size:12.5px;width:100%}#view-edital table.ed td.n{text-align:right;white-space:nowrap}
   #view-edital table.ed input.num{text-align:right}
   #view-edital table.ed input[data-c=nome]{min-width:200px}#view-edital table.ed input[data-c=unidade]{min-width:58px}#view-edital table.ed input[data-c=qtd]{min-width:66px}#view-edital table.ed input[data-c=valorEstimadoUnit],#view-edital table.ed input[data-c=valorPropUnit],#view-edital table.ed input[data-c=custoUnit]{min-width:84px}#view-edital table.ed input[data-c=marca],#view-edital table.ed input[data-c=modelo]{min-width:86px}#view-edital table.ed input[data-c=lote],#view-edital table.ed input[data-c=item]{width:44px}
   #view-edital table.ed tr.fora>td{opacity:.42}   /* na célula: a animação de entrada da linha não apaga o esmaecido */
-  #view-edital .rodape-acao{position:sticky;bottom:0;z-index:5;margin-top:18px;background:linear-gradient(180deg,rgba(2,10,18,.86),rgba(2,10,18,.98));border:1px solid var(--bordahi);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
+  #view-edital .rodape-acao{position:sticky;bottom:0;z-index:5;margin-top:18px;background:linear-gradient(180deg,rgba(4,4,4,.86),rgba(4,4,4,.98));border:1px solid var(--bordahi);border-radius:14px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;backdrop-filter:blur(6px)}
   @media (min-width:760px){#view-edital .rodape-acao{padding-left:84px}}   /* o ícone do Mestre flutua no canto esquerdo */
   #view-edital .rodape-acao .pend{flex:1;min-width:240px;font-size:12.5px;color:var(--dim)}
   #view-edital button.concluir{font-weight:800;padding:12px 22px;font-size:14.5px}

@@ -1,0 +1,24 @@
+:root{--faixa:#000!important;--tb:#0a0a0a!important;--tb-borda:#1f1f1f!important}
+html body{background:#000!important}html body::before{display:none!important}
+.faixa .marca b{font:700 15px 'Imp Grotesk',sans-serif!important;letter-spacing:-.01em!important;background:none!important;color:#fff!important;-webkit-text-fill-color:#fff}
+.pulso,.faixa .marca .pulso{background:#ff4444!important;box-shadow:none!important;border-radius:0!important;animation:none!important}
+nav.abas button,nav.abas a{font:500 12px/1 'Imp Mono',monospace!important;letter-spacing:-.02em!important;border-radius:0!important;color:#999!important}
+nav.abas button.on{color:#fff!important;background:linear-gradient(#ff4444,#ff4444) top/100% 2px no-repeat,#0a0a0a!important;box-shadow:none!important}nav.abas button.on::before,nav.abas button.on::after,nav.abas .brilho{display:none!important}
+nav.abas button.on .ico.linha{color:#ff4444!important}
+.ferramentas::after{display:none!important}.omni{border-radius:2px!important;background:#000!important;border-color:#3a3a3a!important}.omni:focus-within{border-color:#fff!important;box-shadow:none!important}
+.omni .selo,.omni kbd{border-radius:2px!important;font-family:'Imp Mono',monospace!important;letter-spacing:.06em!important}.ferramentas .bt{border-radius:2px!important}
+.aba iframe,#aba-mapa iframe{border-radius:0!important;border-color:#1f1f1f!important;background:#000!important;box-shadow:none!important}
+.faixa .marca,.faixa .marca *{text-shadow:none!important;filter:none!important}
+/* claro */
+body.din-claro{--faixa:#f1f1f1!important;--tb:#fff!important;--tb-borda:#d9d9d9!important;background:#fafafa!important}
+body.din-claro .faixa .marca b{color:#000!important;-webkit-text-fill-color:#000}
+body.din-claro nav.abas button{color:#5a5a5a!important}body.din-claro nav.abas button:not(.on):hover{color:#000!important;background:rgba(0,0,0,.05)!important}
+body.din-claro nav.abas button.on{color:#000!important;background:linear-gradient(#e02f2f,#e02f2f) top/100% 2px no-repeat,#fff!important}
+body.din-claro nav.abas button.on .ico.linha{color:#e02f2f!important}
+body.din-claro .cromo{box-shadow:none!important}body.din-claro .ferramentas{background:#fff!important}body.din-claro .ferramentas .bt{color:#444!important}body.din-claro .ferramentas .bt:hover{background:rgba(0,0,0,.06)!important;color:#000!important}
+body.din-claro .omni{background:#fff!important;border-color:#c9c9c9!important}body.din-claro .omni:focus-within{border-color:#000!important}
+body.din-claro .omni input{color:#111!important}body.din-claro .omni .end{color:#8a8a8a!important}body.din-claro .omni .end b{color:#111!important}
+body.din-claro .omni .selo{color:#c62626!important;background:rgba(224,47,47,.07)!important;border-color:rgba(224,47,47,.4)!important}body.din-claro .omni .ico.linha{color:#e02f2f!important}body.din-claro .omni kbd{color:#777!important;border-color:#ccc!important}
+body.din-claro .relogio,body.din-claro .relogio *{color:#222!important}
+body.din-claro :is(.aba iframe,#aba-mapa iframe){border-color:#d9d9d9!important;background:#fafafa!important}
+body.din-claro nav.abas{background:none!important;border:0!important;box-shadow:none!important}

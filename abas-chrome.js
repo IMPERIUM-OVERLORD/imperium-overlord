@@ -4,36 +4,36 @@
   const $ = s => document.querySelector(s);
   // a = cor, b = brilho, d = sombra, c = escuro. Grade 8x8.
   const ABAS = {
-    mapa:         ['Arquiteto', '#fbbf24', '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><circle cx="19" cy="18.5" r="2.4"/><path d="M12 7.4v4.1m0 0-5.3 5.3m5.3-5.3 5.3 5.3"/>'],
-    edital:       ['Inserir Edital', '#e8c77a', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>'],   // 21/12: aba nova
-    dinheiro:     ['Editais', '#38bdf8', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h1.5"/>'],
-    dropshipping: ['Propostas', '#2dd4bf', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10"/>'],
-    marketing:    ['Contratos', '#fb7185', '<path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M13 3v5h5v2.5M8.5 9h2M8.5 13h4"/><path d="m13.5 21 6.3-6.3a1.6 1.6 0 0 0-2.3-2.3L11.3 18.7V21z"/>'],
-    autonomia:    ['Empresa', '#fbbf24', '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9.5 21v-4h5v4M8 7.5h2m4 0h2M8 11.5h2m4 0h2"/>'],
-    fornecedores: ['Fornecedores', '#fb923c', '<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
-    documentos:   ['Documentos', '#60a5fa', '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
-    comercial:    ['Comercial', '#f472b6', '<path d="M3.5 4.5h17l-6.5 7.5v5.5l-4 2v-7.5z"/>'],
-    financeiro:   ['Financeiro', '#4ade80', '<rect x="3" y="6.5" width="18" height="13.5" rx="2"/><path d="M3 10.5h18M15.5 15h2.5M7 6.5V4.5h10v2"/>'],
-    search:       ['Search', '#a78bfa', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'],
-    garimpo:      ['Garimpo', '#fbbf24', '<path d="M14 4l6 6-9 9-6-6z"/><path d="M3 21l6-6"/>'],
-    readequada:   ['Prop. Readequada', '#38bdf8', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>'],
-    exequibilidade:['Exequibilidade', '#2dd4bf', '<path d="M4 19h16M7 15v-4m5 4V7m5 8v-6"/>'],
-    prospeccao:   ['Prospecção', '#e8c77a', '<path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l6 4V5.5l-6 4H4.5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>'],   // 20/12: aba nova
-    monetizacao:  ['Monetização', '#a3e635', '.......b|......bb|.....a.b|a...a...|.a.a....|..a.....|........|aaaaaaaa'],
-    empresa:      ['Empresa', '#38bdf8', '.aaaaaa.|.abaaba.|.aaaaaa.|.abaaba.|.aaaaaa.|.abaaba.|.aa..aa.|aaaaaaaa'],
-    fabrica:      ['Fábrica', '#fb923c', '...aa...|.a.aa.a.|..aaaa..|aaa..aaa|aaa..aaa|..aaaa..|.a.aa.a.|...aa...'],
-    areas:        ['Áreas da vida', '#f472b6', '........|.aa..aa.|abaaaaaa|aaaaaaaa|.aaaaaa.|..aaaa..|...aa...|........'],
-    skills:       ['Skills', '#a78bfa', '....aaa.|...aaa..|..aab...|.aaaaaa.|...baa..|..aaa...|.aa.....|a.......'],
-    edicao:       ['Edição', '#f87171', 'abaaaaba|aaaaaaaa|ad....da|aa....aa|ad....da|aa....aa|aaaaaaaa|abaaaaba'],
-    x1:           ['X1', '#34d399', 'aaaaa...|abbba...|aaaaa...|.a.ddddd|...dbbbd|...ddddd|......d.|........'],
-    scripts:      ['Scripts', '#94a3b8', 'aaaaaaaa|a......a|a.b....a|a..b...a|a.b.bb.a|a......a|aaaaaaaa|........'],
-    lab:          ['LAB', '#22d3ee', '..aaaa..|...aa...|...aa...|..a..a..|.a....a.|abbbbbba|abbbbbba|.aaaaaa.'],
-    avatares:     ['Avatares', '#fda4af', '.aaaaaa.|aaaaaaaa|aacaacaa|aaaaaaaa|aaaaaaaa|aaccccaa|.aaaaaa.|..a..a..'],
-    vozes:        ['Vozes', '#c084fc', '...a....|...a.a..|.a.a.a..|.a.aaa.a|aaaaaaaa|.a.aaa.a|.a.a.a..|...a....'],
-    paperclip:    ['Paperclip', '#cbd5e1', '..aaaa..|.a....a.|.a.aa.a.|.a.a..a.|.a.a..a.|.a.a..a.|.a....a.|..aaaa..'],
-    n8n:          ['n8n', '#fb7185', 'aa....aa|aa....aa|..a..a..|...bb...|...aa...|...aa...|..aaaa..|..aaaa..'],
-    escritorio3d: ['Escritório 3D', '#60a5fa', '...bb...|.bbbbbb.|aabbbbdd|aaabbddd|aaaadddd|aaaadddd|.aaaddd.|...ad...'],
-    cyberdeck:    ['Cyberdeck', '#7dd3fc', '.aaaaaa.|.a....a.|.a.b..a.|.a....a.|.aaaaaa.|........|aaaaaaaa|abababab'],
+    mapa:         ['Arquiteto', '#ff4444', '<circle cx="12" cy="5" r="2.4"/><circle cx="5" cy="18.5" r="2.4"/><circle cx="19" cy="18.5" r="2.4"/><path d="M12 7.4v4.1m0 0-5.3 5.3m5.3-5.3 5.3 5.3"/>'],
+    edital:       ['Inserir Edital', '#ff4444', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14h6"/>'],   // 21/12: aba nova
+    dinheiro:     ['Editais', '#ff4444', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6M9 9h1.5"/>'],
+    dropshipping: ['Propostas', '#ff4444', '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M9 12.5l2.2 2.2L15.5 10"/>'],
+    marketing:    ['Contratos', '#ff4444', '<path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M13 3v5h5v2.5M8.5 9h2M8.5 13h4"/><path d="m13.5 21 6.3-6.3a1.6 1.6 0 0 0-2.3-2.3L11.3 18.7V21z"/>'],
+    autonomia:    ['Empresa', '#ff4444', '<rect x="4" y="3" width="16" height="18" rx="1.5"/><path d="M9.5 21v-4h5v4M8 7.5h2m4 0h2M8 11.5h2m4 0h2"/>'],
+    fornecedores: ['Fornecedores', '#ff4444', '<path d="M2.5 6.5h11v9.5h-11zM13.5 9.5h4l3 3v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>'],
+    documentos:   ['Documentos', '#ff4444', '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>'],
+    comercial:    ['Comercial', '#ff4444', '<path d="M3.5 4.5h17l-6.5 7.5v5.5l-4 2v-7.5z"/>'],
+    financeiro:   ['Financeiro', '#ff4444', '<rect x="3" y="6.5" width="18" height="13.5" rx="2"/><path d="M3 10.5h18M15.5 15h2.5M7 6.5V4.5h10v2"/>'],
+    search:       ['Search', '#ff4444', '<circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/>'],
+    garimpo:      ['Garimpo', '#ff4444', '<path d="M14 4l6 6-9 9-6-6z"/><path d="M3 21l6-6"/>'],
+    readequada:   ['Prop. Readequada', '#ff4444', '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>'],
+    exequibilidade:['Exequibilidade', '#ff4444', '<path d="M4 19h16M7 15v-4m5 4V7m5 8v-6"/>'],
+    prospeccao:   ['Prospecção', '#ff4444', '<path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l6 4V5.5l-6 4H4.5a1 1 0 0 0-1 1z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/>'],   // 20/12: aba nova
+    monetizacao:  ['Monetização', '#ff4444', '.......b|......bb|.....a.b|a...a...|.a.a....|..a.....|........|aaaaaaaa'],
+    empresa:      ['Empresa', '#ff4444', '.aaaaaa.|.abaaba.|.aaaaaa.|.abaaba.|.aaaaaa.|.abaaba.|.aa..aa.|aaaaaaaa'],
+    fabrica:      ['Fábrica', '#ff4444', '...aa...|.a.aa.a.|..aaaa..|aaa..aaa|aaa..aaa|..aaaa..|.a.aa.a.|...aa...'],
+    areas:        ['Áreas da vida', '#ff4444', '........|.aa..aa.|abaaaaaa|aaaaaaaa|.aaaaaa.|..aaaa..|...aa...|........'],
+    skills:       ['Skills', '#ff4444', '....aaa.|...aaa..|..aab...|.aaaaaa.|...baa..|..aaa...|.aa.....|a.......'],
+    edicao:       ['Edição', '#ff4444', 'abaaaaba|aaaaaaaa|ad....da|aa....aa|ad....da|aa....aa|aaaaaaaa|abaaaaba'],
+    x1:           ['X1', '#ff4444', 'aaaaa...|abbba...|aaaaa...|.a.ddddd|...dbbbd|...ddddd|......d.|........'],
+    scripts:      ['Scripts', '#ff4444', 'aaaaaaaa|a......a|a.b....a|a..b...a|a.b.bb.a|a......a|aaaaaaaa|........'],
+    lab:          ['LAB', '#ff4444', '..aaaa..|...aa...|...aa...|..a..a..|.a....a.|abbbbbba|abbbbbba|.aaaaaa.'],
+    avatares:     ['Avatares', '#ff4444', '.aaaaaa.|aaaaaaaa|aacaacaa|aaaaaaaa|aaaaaaaa|aaccccaa|.aaaaaa.|..a..a..'],
+    vozes:        ['Vozes', '#ff4444', '...a....|...a.a..|.a.a.a..|.a.aaa.a|aaaaaaaa|.a.aaa.a|.a.a.a..|...a....'],
+    paperclip:    ['Paperclip', '#ff4444', '..aaaa..|.a....a.|.a.aa.a.|.a.a..a.|.a.a..a.|.a.a..a.|.a....a.|..aaaa..'],
+    n8n:          ['n8n', '#ff4444', 'aa....aa|aa....aa|..a..a..|...bb...|...aa...|...aa...|..aaaa..|..aaaa..'],
+    escritorio3d: ['Escritório 3D', '#ff4444', '...bb...|.bbbbbb.|aabbbbdd|aaabbddd|aaaadddd|aaaadddd|.aaaddd.|...ad...'],
+    cyberdeck:    ['Cyberdeck', '#ff4444', '.aaaaaa.|.a....a.|.a.b..a.|.a....a.|.aaaaaa.|........|aaaaaaaa|abababab'],
   };
   // 19/12/2026: nome que aparece no endereço (a chave interna ficou do exemplo)
   const URL_ = { autonomia: 'empresa', mapa: 'arquiteto', dinheiro: 'editais', dropshipping: 'propostas', marketing: 'contratos', garimpo: 'garimpo', readequada: 'proposta-readequada', exequibilidade: 'exequibilidade' };
@@ -45,7 +45,7 @@
     if (grade.includes('<')) return `<svg class="ico linha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${grade}</svg>`;
     let r = '';
     grade.split('|').forEach((lin, y) => [...lin].forEach((ch, x) => {
-      const f = { a: cor, b: '#ffffff', d: cor, c: '#02060d' }[ch];
+      const f = { a: cor, b: '#ff4444', d: cor, c: '#ff4444' }[ch];
       if (f) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${f}"${ch === 'd' ? ' opacity=".5"' : ch === 'b' ? ' opacity=".85"' : ''}/>`;
     }));
     return `<svg class="ico" viewBox="0 0 8 8" shape-rendering="crispEdges">${r}</svg>`;

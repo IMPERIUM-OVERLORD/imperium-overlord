@@ -24,6 +24,11 @@ def prefixa_html(sel):
     return ','.join(out)
 
 
+# 23/12/2026: o tema preto e branco virou o oficial e o claro foi afinado à mão; regerar apagaria esses ajustes
+import sys
+if '--forcar' not in sys.argv: sys.exit('PARADO: tema-claro.css e imperium-claro.css agora são editados à mão. Só com --forcar.')
+
+
 def gera(fontes, prefixo, saida, extra, so_html=False):
     tc.P = prefixo
     if so_html: tc.prefixa = prefixa_html

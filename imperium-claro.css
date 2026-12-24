@@ -1,71 +1,71 @@
 /* GERADO por gerar_tema_claro.py (19/12/2026): não editar à mão; ajustes finos no fim */
 /* ── imperium.css ── */
-html.tema-claro{--bg:#f9fafc;--bg2:#edf1f8;--tb:#eff3f8;--fg:#09171d;--dim:#5b717d;--muted:#8699a5;--cy:#028cca;--teal:#22b9a6;--am:#cc9300;--rose:#cb011e;--ok:#1cb052;--borda:rgba(2,140,202,0.16);--bordahi:rgba(2,140,202,0.48);--vidro:rgba(235,240,246,0.64)}
-html.tema-claro ::-webkit-scrollbar-thumb{background:rgba(2,140,202,0.22)}
-html.tema-claro header.shell{background:#fbfcfd}
-html.tema-claro .marca{color:#009bcc;text-shadow:0 0 12px rgba(2,140,202,0.5)}
-html.tema-claro nav.tabs button:hover{background:rgba(2,140,202,0.07)}
+html.tema-claro{--bg:#fbfbfb;--bg2:#f2f2f2;--tb:#f3f3f3;--fg:#0a0a0a;--dim:#363636;--muted:#4b4b4b;--cy:#333333;--teal:#26733c;--am:#965e10;--rose:#d92b2b;--ok:#26733c;--borda:rgba(51,51,51,0.16);--bordahi:rgba(51,51,51,0.48);--vidro:rgba(240,240,240,0.64)}
+html.tema-claro ::-webkit-scrollbar-thumb{background:rgba(51,51,51,0.22)}
+html.tema-claro header.shell{background:#fcfcfc}
+html.tema-claro .marca{color:#333333;text-shadow:0 0 12px rgba(51,51,51,0.5)}
+html.tema-claro nav.tabs button:hover{background:rgba(51,51,51,0.07)}
 html.tema-claro nav.tabs button.on{color:#000000;background:linear-gradient(90deg,var(--c),#000000) top/100% 2px no-repeat,var(--tb)}
-html.tema-claro nav.tabs button+button:not(.on)::before{background:rgba(91,113,125,0.22)}
-html.tema-claro .end{background:#f9fafc}
-html.tema-claro .btn-mini{background:rgba(211,223,235,0.7)}
-html.tema-claro .btn-mini.destaque{border-color:rgba(204,147,0,0.45)}
-html.tema-claro .frente{border:1px solid rgba(34,185,166,0.35)}
-html.tema-claro .badge-modo{border:1px solid rgba(34,185,166,0.4);background:rgba(34,185,166,0.06)}
-html.tema-claro .pagina button{background:linear-gradient(180deg,#b3cde1,#c9dceb)}
-html.tema-claro .pagina button.ok{background:linear-gradient(180deg,#bfe4e0,#d6eeec);border-color:rgba(34,185,166,0.5);color:#0cc09d}
-html.tema-claro .pagina button.alerta{background:linear-gradient(180deg,#e5d4b7,#efe3cf);border-color:rgba(204,147,0,0.5);color:#cca300}
-html.tema-claro .pagina button.perigo{background:linear-gradient(180deg,#dbb1bb,#e9ccd3);border-color:rgba(203,1,30,0.5);color:#280b0e}
-html.tema-claro td{border-bottom:1px solid rgba(2,140,202,0.07)}
-html.tema-claro tr:hover td{background:rgba(2,140,202,0.04)}
-html.tema-claro .t-ok{border-color:rgba(34,185,166,0.42);background:rgba(34,185,166,0.07)}
-html.tema-claro .t-am{border-color:rgba(204,147,0,0.42);background:rgba(204,147,0,0.07)}
-html.tema-claro .t-rs{border-color:rgba(203,1,30,0.42);background:rgba(203,1,30,0.07)}
-html.tema-claro .t-cy{border-color:rgba(2,140,202,0.42);background:rgba(2,140,202,0.07)}
-html.tema-claro .subabas button.on{background:linear-gradient(180deg,#b3cde1,#c9dceb)}
-html.tema-claro .al-r{border-color:rgba(203,1,30,0.35);background:rgba(203,1,30,0.07);color:#280b0e}
-html.tema-claro .al-a{border-color:rgba(204,147,0,0.35);background:rgba(204,147,0,0.07);color:#cca300}
-html.tema-claro .al-v{border-color:rgba(34,185,166,0.35);background:rgba(34,185,166,0.07);color:#0cc09d}
-html.tema-claro .segs span:hover,html.tema-claro .segs span.on{background:rgba(2,140,202,0.1)}
-html.tema-claro .passo:hover{background:rgba(2,140,202,0.07)}
-html.tema-claro .linha-f{border-bottom:1px solid rgba(2,140,202,0.07)}
-html.tema-claro .n-ag{background:rgba(34,185,166,0.18)}
-html.tema-claro .n-soc{background:rgba(2,140,202,0.18)}
-html.tema-claro .n-arq{background:rgba(204,147,0,0.18)}
-html.tema-claro .auto{background:rgba(2,140,202,0.12)}
-html.tema-claro .q-arq{border-color:rgba(204,147,0,0.4)}
-html.tema-claro .q-soc{border-color:rgba(2,140,202,0.4)}
-html.tema-claro .q-ag{border-color:rgba(34,185,166,0.4)}
-html.tema-claro .card.on,html.tema-claro .prop.on{box-shadow:0 0 0 1px rgba(2,140,202,0.3) inset}
-html.tema-claro .barra{background:rgba(2,140,202,0.12)}
-html.tema-claro .chk li{border-bottom:1px solid rgba(2,140,202,0.07)}
-html.tema-claro .i.ok{background:rgba(34,185,166,0.18)}
-html.tema-claro .i.no{background:rgba(203,1,30,0.18)}
-html.tema-claro .i.at{background:rgba(204,147,0,0.18)}
-html.tema-claro .risco{background:rgba(203,1,30,0.06)}
-html.tema-claro .risco.m{background:rgba(204,147,0,0.06)}
-html.tema-claro .etapa::before{background:rgba(2,140,202,0.15)}
-html.tema-claro .etapa i{border:2px solid rgba(2,140,202,0.3)}
-html.tema-claro .etapa.agora i{box-shadow:0 0 0 4px rgba(204,147,0,0.15)}
-html.tema-claro .lance{background:linear-gradient(135deg,rgba(34,185,166,0.12),rgba(2,140,202,0.06));border:1px solid rgba(34,185,166,0.42)}
-html.tema-claro .f-bar{background:linear-gradient(90deg,rgba(2,140,202,0.58),rgba(34,185,166,0.36))}
-html.tema-claro .perda{border-bottom:1px solid rgba(2,140,202,0.07)}
-html.tema-claro #modal-regras{background:rgba(251,252,253,0.78)}
-html.tema-claro .modal-box{background:#f0f4f9}
-html.tema-claro .toast{background:#ebf1f7;box-shadow:0 10px 30px rgba(255,255,255,0.5)}
+html.tema-claro nav.tabs button+button:not(.on)::before{background:rgba(54,54,54,0.22)}
+html.tema-claro .end{background:#fbfbfb}
+html.tema-claro .btn-mini{background:rgba(223,223,223,0.7)}
+html.tema-claro .btn-mini.destaque{border-color:rgba(150,94,16,0.45)}
+html.tema-claro .frente{border:1px solid rgba(38,115,60,0.35)}
+html.tema-claro .badge-modo{border:1px solid rgba(38,115,60,0.4);background:rgba(38,115,60,0.06)}
+html.tema-claro .pagina button{background:linear-gradient(180deg,#cacaca,#dadada)}
+html.tema-claro .pagina button.ok{background:linear-gradient(180deg,#e1ebe4,#e1ebe4);border-color:rgba(38,115,60,0.5);color:#26733c}
+html.tema-claro .pagina button.alerta{background:linear-gradient(180deg,#f0e8de,#f0e8de);border-color:rgba(150,94,16,0.5);color:#965e10}
+html.tema-claro .pagina button.perigo{background:linear-gradient(180deg,#d92b2b,#fae1e1);border-color:rgba(217,43,43,0.5);color:#0d0d0d}
+html.tema-claro td{border-bottom:1px solid rgba(51,51,51,0.07)}
+html.tema-claro tr:hover td{background:rgba(51,51,51,0.04)}
+html.tema-claro .t-ok{border-color:rgba(38,115,60,0.42);background:rgba(38,115,60,0.07)}
+html.tema-claro .t-am{border-color:rgba(150,94,16,0.42);background:rgba(150,94,16,0.07)}
+html.tema-claro .t-rs{border-color:rgba(217,43,43,0.42);background:rgba(217,43,43,0.07)}
+html.tema-claro .t-cy{border-color:rgba(51,51,51,0.42);background:rgba(51,51,51,0.07)}
+html.tema-claro .subabas button.on{background:linear-gradient(180deg,#cacaca,#dadada)}
+html.tema-claro .al-r{border-color:rgba(217,43,43,0.35);background:rgba(217,43,43,0.07);color:#0d0d0d}
+html.tema-claro .al-a{border-color:rgba(150,94,16,0.35);background:rgba(150,94,16,0.07);color:#965e10}
+html.tema-claro .al-v{border-color:rgba(38,115,60,0.35);background:rgba(38,115,60,0.07);color:#26733c}
+html.tema-claro .segs span:hover,html.tema-claro .segs span.on{background:rgba(51,51,51,0.1)}
+html.tema-claro .passo:hover{background:rgba(51,51,51,0.07)}
+html.tema-claro .linha-f{border-bottom:1px solid rgba(51,51,51,0.07)}
+html.tema-claro .n-ag{background:rgba(38,115,60,0.18)}
+html.tema-claro .n-soc{background:rgba(51,51,51,0.18)}
+html.tema-claro .n-arq{background:rgba(150,94,16,0.18)}
+html.tema-claro .auto{background:rgba(51,51,51,0.12)}
+html.tema-claro .q-arq{border-color:rgba(150,94,16,0.4)}
+html.tema-claro .q-soc{border-color:rgba(51,51,51,0.4)}
+html.tema-claro .q-ag{border-color:rgba(38,115,60,0.4)}
+html.tema-claro .card.on,html.tema-claro .prop.on{box-shadow:0 0 0 1px rgba(51,51,51,0.3) inset}
+html.tema-claro .barra{background:rgba(51,51,51,0.12)}
+html.tema-claro .chk li{border-bottom:1px solid rgba(51,51,51,0.07)}
+html.tema-claro .i.ok{background:rgba(38,115,60,0.18)}
+html.tema-claro .i.no{background:rgba(217,43,43,0.18)}
+html.tema-claro .i.at{background:rgba(150,94,16,0.18)}
+html.tema-claro .risco{background:rgba(217,43,43,0.06)}
+html.tema-claro .risco.m{background:rgba(150,94,16,0.06)}
+html.tema-claro .etapa::before{background:rgba(51,51,51,0.15)}
+html.tema-claro .etapa i{border:2px solid rgba(51,51,51,0.3)}
+html.tema-claro .etapa.agora i{box-shadow:0 0 0 4px rgba(150,94,16,0.15)}
+html.tema-claro .lance{background:linear-gradient(135deg,rgba(38,115,60,0.12),rgba(51,51,51,0.06));border:1px solid rgba(38,115,60,0.42)}
+html.tema-claro .f-bar{background:linear-gradient(90deg,rgba(51,51,51,0.58),rgba(38,115,60,0.36))}
+html.tema-claro .perda{border-bottom:1px solid rgba(51,51,51,0.07)}
+html.tema-claro #modal-regras{background:rgba(252,252,252,0.78)}
+html.tema-claro .modal-box{background:#f4f4f4}
+html.tema-claro .toast{background:#f1f1f1;box-shadow:0 10px 30px rgba(255,255,255,0.5)}
 
 /* ajustes finos das abas no claro: fundos de vidro e botões com gradiente escuro */
-html.tema-claro body{background:#f4f7fb}
-html.tema-claro .pagina{background:#f4f7fb!important}
-html.tema-claro .caixa,html.tema-claro .kpi,html.tema-claro .col,html.tema-claro .passo{background:#ffffff!important;box-shadow:0 1px 3px rgba(15,23,42,.06)}
-html.tema-claro .card,html.tema-claro .prop,html.tema-claro .doc-chk{background:#f8fafc!important}
-html.tema-claro .pagina input,html.tema-claro .pagina select{background:#fff!important;color:#0f172a!important}
-html.tema-claro .pagina button{background:linear-gradient(180deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
-html.tema-claro .pagina button.leve,html.tema-claro .subabas button{background:transparent!important;color:#334155!important}
-html.tema-claro .pagina button.ok{background:linear-gradient(180deg,#ccfbf1,#99f6e4)!important;color:#115e59!important}
-html.tema-claro .pagina button.alerta{background:linear-gradient(180deg,#fef3c7,#fde68a)!important;color:#92400e!important}
-html.tema-claro .pagina button.perigo{background:linear-gradient(180deg,#ffe4e6,#fecdd3)!important;color:#9f1239!important}
-html.tema-claro .subabas button.on{background:linear-gradient(180deg,#e0f2fe,#bae6fd)!important;color:#075985!important}
+html.tema-claro body{background:#f8f8f8}
+html.tema-claro .pagina{background:#f8f8f8!important}
+html.tema-claro .caixa,html.tema-claro .kpi,html.tema-claro .col,html.tema-claro .passo{background:#ffffff!important;box-shadow:0 1px 3px rgba(14,14,14,.06)}
+html.tema-claro .card,html.tema-claro .prop,html.tema-claro .doc-chk{background:#fafafa!important}
+html.tema-claro .pagina input,html.tema-claro .pagina select{background:#ffffff!important;color:#0e0e0e!important}
+html.tema-claro .pagina button{background:linear-gradient(180deg,#efefef,#dcdcdc)!important;color:#232323!important}
+html.tema-claro .pagina button.leve,html.tema-claro .subabas button{background:transparent!important;color:#222222!important}
+html.tema-claro .pagina button.ok{background:linear-gradient(180deg,#e1ebe4,#26733c)!important;color:#26733c!important}
+html.tema-claro .pagina button.alerta{background:linear-gradient(180deg,#f0e8de,#965e10)!important;color:#965e10!important}
+html.tema-claro .pagina button.perigo{background:linear-gradient(180deg,#fae1e1,#fae1e1)!important;color:#d92b2b!important}
+html.tema-claro .subabas button.on{background:linear-gradient(180deg,#efefef,#dcdcdc)!important;color:#232323!important}
 html.tema-claro .modal-box{background:#ffffff!important}
-html.tema-claro .toast{background:#ffffff!important;color:#0f172a!important}
+html.tema-claro .toast{background:#ffffff!important;color:#0e0e0e!important}
 html.tema-claro .x{background:none!important}

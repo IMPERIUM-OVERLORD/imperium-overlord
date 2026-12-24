@@ -1,5 +1,5 @@
-/* 19/12/2026: padrão do BRAINSTORM no IMPERIUM: barra de abas em Montserrat (estilo-demo.css 15/12) e chave sol/lua do tema (tema-layout.css 15/12) */
-nav.abas button,nav.abas a{height:41px!important;max-width:none!important;padding:0 10px!important;gap:6px!important;font:600 13px/1 Montserrat,'Inter',sans-serif!important;letter-spacing:.005em}
+/* 19/12/2026: padrão do BRAINSTORM no IMPERIUM: barra de abas em Inter (estilo-demo.css 15/12) e chave sol/lua do tema (tema-layout.css 15/12) */
+nav.abas button,nav.abas a{height:41px!important;max-width:none!important;padding:0 10px!important;gap:6px!important;font:600 13px/1 Inter,'Inter',sans-serif!important;letter-spacing:.005em}
 nav.abas button img,nav.abas a img,nav.abas .ico{width:16px!important;height:16px!important}
 nav.abas>button:not(.on)+button:not(.on)::before,nav.abas>button:not(.on)+a:not(.on)::before{top:11px!important;height:19px!important}
 #temaBtn{position:relative;width:58px;height:30px;padding:0;margin:0 6px;border:0;border-radius:99px;cursor:pointer;align-self:center;flex:none;background:none;outline:none;-webkit-tap-highlight-color:transparent}
@@ -22,11 +22,11 @@ nav.abas>button:not(.on)+button:not(.on)::before,nav.abas>button:not(.on)+a:not(
 nav.abas #temaBtn{flex:none!important;width:58px!important;min-width:58px!important;height:30px!important;padding:0!important;margin:0 8px!important;border-radius:99px!important;background:none!important;box-shadow:none!important;transform:none!important;align-self:center!important;animation:none!important}
 nav.abas #temaBtn::before,nav.abas #temaBtn::after{display:none!important}
 nav.abas #temaBtn:active .tb-bola{transform:scale(.88)}
-.faixa .marca b{font-family:Orbitron,Montserrat,sans-serif}
+.faixa .marca b{font-family:Imp Grotesk,Inter,sans-serif}
 /* 19/12/2026: ícones de traço fino (profissionais) no lugar dos de pixel: cinza neutro, só a aba aberta ganha a cor; sem brilho nem flutuar */
 nav.abas button .ico.linha,.omni .ico.linha,.sugest .ico.linha{image-rendering:auto!important;stroke:currentColor!important;fill:none!important;width:16px!important;height:16px!important}
-nav.abas button .ico.linha{color:#8b9bb0;opacity:1!important;filter:none!important;animation:none!important}
-nav.abas button:hover .ico.linha{color:#cbd5e1}
+nav.abas button .ico.linha{color:#b0b0b0;opacity:1!important;filter:none!important;animation:none!important}
+nav.abas button:hover .ico.linha{color:#f0f0f0}
 nav.abas button.on .ico.linha{color:var(--c)}
-.omni .ico.linha{color:var(--c-ativa,#38bdf8)}.sugest .ico.linha{color:#8b9bb0}
-body.din-claro nav.abas button .ico.linha{color:#64748b}body.din-claro nav.abas button:hover .ico.linha{color:#1e293b}body.din-claro nav.abas button.on .ico.linha{color:var(--c)}
+.omni .ico.linha{color:var(--c-ativa,#c9c9c9)}.sugest .ico.linha{color:#b0b0b0}
+body.din-claro nav.abas button .ico.linha{color:#3c3c3c}body.din-claro nav.abas button:hover .ico.linha{color:#161616}body.din-claro nav.abas button.on .ico.linha{color:var(--c)}

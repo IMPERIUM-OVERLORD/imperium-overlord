@@ -1,0 +1,29 @@
+:root{--bg:#000!important;--bg2:#0a0a0a!important;--vidro:#080808!important;--borda:#1f1f1f!important;--bordahi:#4a4a4a!important;--fg:#d8d8d8!important;--dim:#999!important;--cy:#fff!important;--teal:#8fd19e!important;--ok:#8fd19e!important;--am:#e8b15c!important;--rose:#ff4444!important}
+html.om.om body,html.om.om body *:not(code,pre,kbd,samp,code *,pre *,.mono,.mono *){font-family:Inter,'Segoe UI',sans-serif!important}
+html.om.om.om body :is(h1,.kpi b,h2){font-family:'Imp Grotesk',sans-serif!important}
+html.om.om.om body :is(button,.tag,.kpi small,th,label,.num,.org,.linha,.linha *,.pe,.pe *,.mini,.frente,.badge-modo,h3,h3 *,.subabas *,.alerta b,.chk,select,input,textarea){font-family:'Imp Mono',monospace!important;letter-spacing:-.01em}
+html.om.om h1{color:#fff!important;text-transform:uppercase;letter-spacing:-.02em!important;font-weight:700!important}
+html.om.om h2{color:#fff!important;font-weight:700!important}html.om.om h3{color:#a0a0a0!important;font-weight:500!important}
+html.om :is(.caixa,.kpi,.col,.card,.prop,.exq-card,button,input,select,textarea,.tag,.pagina,.badge-modo,.frente,.alerta,.imp-selo *,.exq-selo b,.drop,.rodape-acao){border-radius:2px!important}
+html.om :is(.caixa,.kpi,.col,.exq-card){background:#080808!important;box-shadow:none!important}
+/* indicadores com moldura de câmera */
+html.om .kpi{border-color:transparent!important;--k:#8a8a8a;background:linear-gradient(var(--k) 0 0) 0 0/12px 1px,linear-gradient(var(--k) 0 0) 0 0/1px 12px,linear-gradient(var(--k) 0 0) 100% 0/12px 1px,linear-gradient(var(--k) 0 0) 100% 0/1px 12px,linear-gradient(var(--k) 0 0) 0 100%/12px 1px,linear-gradient(var(--k) 0 0) 0 100%/1px 12px,linear-gradient(var(--k) 0 0) 100% 100%/12px 1px,linear-gradient(var(--k) 0 0) 100% 100%/1px 12px,#080808!important;background-repeat:no-repeat!important}
+html.om :is(.card,.prop){background:#0a0a0a!important}html.om :is(.card,.prop).on{border-color:#ff4444!important;box-shadow:none!important}
+html.om button{background:#0a0a0a!important;border:1px solid #3a3a3a!important;color:#e6e6e6;box-shadow:none!important;font-weight:500!important}html.om button:hover{border-color:#fff!important;color:#fff}
+html.om :is(button.on,.subabas button.on){border-color:#ff4444!important;color:#fff!important}
+html.om #mestre-bt{background:none!important;border:0!important}
+html.om :is(input,select,textarea):focus{border-color:#fff!important;box-shadow:none!important}
+::selection{background:rgba(255,68,68,.32);color:#fff}
+html.om .topo button,html.om .topo .tag{font-size:.9em!important}
+/* claro */
+html.tema-claro{--bg:#fafafa!important;--bg2:#fff!important;--vidro:#fff!important;--borda:#dcdcdc!important;--bordahi:#a8a8a8!important;--fg:#1a1a1a!important;--dim:#5f5f5f!important;--muted:#777!important;--cy:#000!important;--teal:#26733c!important;--ok:#26733c!important;--am:#8f5a0f!important;--rose:#d02626!important}
+html.tema-claro.om.om :is(body,.pagina){background:#fafafa!important;color:#1a1a1a}
+html.tema-claro.om.om :is(h1,h2){color:#000!important}html.tema-claro.om.om h3{color:#5f5f5f!important}
+html.tema-claro.om.om :is(.caixa,.col,.exq-card){background:#fff!important}
+html.tema-claro.om.om .kpi{--k:#6a6a6a;background-color:#fff!important}
+html.tema-claro.om.om :is(.card,.prop){background:#fff!important}html.tema-claro.om.om :is(.card,.prop).on{border-color:#e02f2f!important}
+html.tema-claro.om.om body button{background:#fff!important;border-color:#bdbdbd!important;color:#1a1a1a!important}html.tema-claro.om.om body button:hover{border-color:#000!important;color:#000!important}
+html.tema-claro.om.om body button.ok{color:#26733c!important}html.tema-claro.om.om body button.alerta{color:#8f5a0f!important}html.tema-claro.om.om body button.perigo{color:#d02626!important}
+html.tema-claro.om.om body button.on{border-color:#e02f2f!important;color:#000!important}
+html.tema-claro.om.om body #mestre-bt{background:none!important;border:0!important}
+html.tema-claro.om.om body :is(input,select,textarea){background-color:#fff!important;border-color:#c9c9c9!important;color:#1a1a1a!important}html.tema-claro.om.om body :is(input,select,textarea):focus{border-color:#000!important}
